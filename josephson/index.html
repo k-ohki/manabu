@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ジョセフソン電流 | manabu</title>
+<meta name="description" content="電圧ゼロで絶縁体を越えて流れる電流の理由を、2本の矢印を動かして理解する教材">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+b.l{color:var(--L)}b.r{color:var(--Rt)}b.f{color:var(--F)}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;min-height:4.6em}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px 0;font-weight:700;line-height:1.5}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+pre{margin:0;padding:18px;overflow-x:auto;font:400 14.5px/1.75 ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;tab-size:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.num td,.num th{text-align:right;padding:7px 18px}
+.bar{padding:12px 18px 4px}.bar p{margin:0;line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:700;max-width:none}
+.bar i{display:block;height:20px;margin-top:4px;min-width:3px}
+.note{color:var(--sub);font-size:.95rem}
+[data-drag]{cursor:grab;touch-action:none}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.lab>svg text{font-size:24px!important}.two{grid-template-columns:1fr}.two>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.1rem}
+#ev thead{display:none}#ev tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#ev td,#ev th{display:block;border:0;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>押していないのに、<wbr>流れる。</h1>
+<p>2つの超伝導体の間に、薄い絶縁体をはさみます。電圧はゼロです。それでも電流が流れることがあります。これがジョセフソン電流です。</p>
+<p>電流を決めるのは、2本の矢印の<b>角度の差</b>です。まず矢印の先を回して、下の粒の流れを見てください。</p>
+<div class="lab">
+<svg id="hero" viewBox="0 0 640 310" role="img" aria-label="絶縁体をはさんだ2つの超伝導体と、それぞれの矢印。角度差に応じて粒が絶縁体を通り抜ける"></svg>
+<div class="ctl">
+<label><b class="l">左の矢印</b><input type="range" id="hL" min="-180" max="180" value="0"><output id="hLo"></output></label>
+<label><b class="r">右の矢印</b><input type="range" id="hR" min="-180" max="180" value="40"><output id="hRo"></output></label>
+<div class="btns"><button id="hBoth">両方を同じだけ回す</button><button id="hSame">向きをそろえる</button></div>
+</div>
+<div class="read"><div><span>電圧</span><strong>0 V</strong></div><div><span>角度の差</span><strong id="hd"></strong></div><div><span>電流(最大を1)</span><strong id="hi"></strong></div></div>
+<p class="say" id="hs" aria-live="polite"></p>
+</div>
+<p>ここから、この図に隠れている4つの疑問を順に解きます。なぜ金属のかたまりが矢印1本なのか。なぜ角度の差で粒子が動くのか。90度回すという規則はどこから来るのか。なぜ専門家のバーディーンが信じなかったのか。</p>
+</header>
+
+<section id="one">
+<h2>なぜ、かたまり全体が矢印1本になるのか</h2>
+<p>量子の世界では、粒子の状態は「長さと向きを持つ矢印」で表されます。同じ場所に届いた矢印は、つなげて<b>足し算</b>します。粒子の数が決まるのは、足し終わったあとの長さからです。</p>
+<p>下の120本は、120組の電子のペアが持つ矢印です。右側では、それを順につないでいます。</p>
+<div class="lab">
+<svg id="chain" viewBox="0 0 640 320" role="img" aria-label="左に120本の小さな矢印、右にそれを順につないだ線と合計の矢印"></svg>
+<div class="ctl">
+<label>向きのそろい具合<input type="range" id="cs" min="0" max="100" value="0"><output id="cso"></output></label>
+<label>全体を回す<input type="range" id="cr" min="-180" max="180" value="20"><output id="cro"></output></label>
+</div>
+<p class="say" id="cm" aria-live="polite"></p>
+</div>
+<p>そろっていないと、合計は打ち消し合ってほとんど残りません。そろっていれば、120本は<b>1本の長い矢印</b>と同じです。1本ずつ記録する必要がなくなります。矢印1本というのは大胆な省略ではなく、全員が同じ向きなので1本で足りる、という意味です。</p>
+<h3>なぜ、そろうのか</h3>
+<p>超伝導体の中では、電子が2個ずつペアを組みます。ペアは小さな粒ではなく大きく広がっていて、1組の範囲に約100万組が重なります。これだけ重なると、1組だけが違う状態でいるより、全員が同じ状態でいるほうがエネルギーが低くなります。だから冷やすと一斉にそろいます。</p>
+<p class="note">電子は1個だと同じ状態に2個入れません(フェルミ粒子)。スピンが逆向きの2個が組むと合計スピンが0になり、多数が同じ状態に入れるボース粒子に似た性質を持ちます。ただし互いに深く重なっているので、独立したボース粒子の集まりではありません。</p>
+<h3>1本だけでは、向きに意味がない</h3>
+<p>「全体を回す」を動かしても、合計の長さは変わりません。超伝導体が1つだけなら、向きを測る方法はありません。意味を持つのは、2つ目の超伝導体と比べた<b>差</b>だけです。</p>
+</section>
+
+<section id="two">
+<h2>なぜ、角度の差で粒子が動くのか</h2>
+<p>壁が薄いと、相手の矢印がごく小さくなって届きます。届くときに、時計回りに90度向きが変わります(理由は次の節)。届いた小さな矢印は、自分の矢印の先に足されます。</p>
+<p>見るところは1つです。<b>足したあとの先端が、元の円の外に出るか、内に入るか。</b>外なら粒子が増え、内なら減っています。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap"><b class="l">左</b>に、右の小さな矢印が届く</div><svg id="aL" viewBox="0 0 320 300" role="img" aria-label="左の矢印の先に、右から届いた小さな矢印を足した図"></svg></div>
+<div><div class="cap"><b class="r">右</b>に、左の小さな矢印が届く</div><svg id="aR" viewBox="0 0 320 300" role="img" aria-label="右の矢印の先に、左から届いた小さな矢印を足した図"></svg></div>
+</div>
+<div class="ctl">
+<label>右が進んでいる角度<input type="range" id="ad" min="-180" max="180" value="0"><output id="ado"></output></label>
+<div class="btns" id="ab"><button data-v="0">0°</button><button data-v="30">30°</button><button data-v="90">90°</button><button data-v="180">180°</button><button data-v="-90">−90°</button></div>
+</div>
+<p class="say" id="am" aria-live="polite"></p>
+</div>
+<p>届いた矢印を分解すると、<b class="f">長さを変える成分</b>と、向きだけを変える成分になります。長さを変える成分の割合が sin(角度の差) です。ここから有名な式が出ます。</p>
+<p class="key">電流 = 最大値 × sin(角度の差)</p>
+<p class="note">届く矢印は、見やすいように大きく描いています。実際の接合では外の回路が粒子を補うので、左右の粒子数はほとんど変わらず、電流だけが流れ続けます。</p>
+</section>
+
+<section id="ninety">
+<h2>「90度」は魔法の規則なのか</h2>
+<p>違います。<b>粒子が無から湧かない</b>という条件を満たすには、90度しかありません。もし別の角度だったらどうなるか、自分で確かめてください。</p>
+<div class="lab">
+<svg id="cons" viewBox="0 0 640 325" role="img" aria-label="角度の差に対する、左の増減、右の増減、合計の増減のグラフ"></svg>
+<div class="ctl"><label>届くときに回る角度<input type="range" id="na" min="0" max="180" step="5" value="30"><output id="nao"></output></label></div>
+<p class="say" id="nm" aria-live="polite"></p>
+</div>
+<p>太い線は左右の合計です。壁を越えただけで粒子の総数が増減するのはおかしいので、合計はいつもゼロでなければなりません。それが成り立つのは、線が平らになる90度のときだけです。</p>
+<p>角度の差が0のときに電流が流れないことも、同じように納得できます。左右がまったく同じ状態なら、どちらへ流れるべきかを決めるものがありません。</p>
+</section>
+
+<section id="bardeen">
+<h2>バーディーンは、なぜ信じなかったのか</h2>
+<p>電子1個が壁を抜ける確率が、100億分の1だとします。ペアで抜けるには2個分の幸運が必要に見えます。すると確率はその2乗で、100億分の1の、さらに100億分の1。観測できるはずがありません。ジョセフソンの指導教員ピパードも、当初こう論じていました。</p>
+<p>見落としは<b>計算の順番</b>にあります。壁の向こうに、すでに向きのそろった長い矢印があるかどうかで、結果が変わります。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap">相手がいない場所に届く</div><svg id="bA" viewBox="0 0 320 150" role="img" aria-label="小さな矢印だけがある"></svg></div>
+<div><div class="cap">長い矢印の先に届く</div><svg id="bB" viewBox="0 0 320 150" role="img" aria-label="長い矢印の先に小さな矢印が足され、増えた面積が帯になる"></svg></div>
+</div>
+<div class="ctl"><label>電子1個が抜ける確率<input type="range" id="bp" min="2" max="10" value="10"><output id="bpo"></output></label></div>
+<div class="bar"><p><span>電子1個</span><span id="b1"></span></p><i id="b1b" style="background:#7b8b9b"></i></div>
+<div class="bar"><p><span>ペア、向きがばらばら</span><span id="b2"></span></p><i id="b2b" style="background:#7b8b9b"></i></div>
+<div class="bar" style="padding-bottom:16px"><p><span>ペア、向きがそろっている</span><span id="b3"></span></p><i id="b3b" style="background:var(--F)"></i></div>
+<p class="say" id="bm" aria-live="polite"></p>
+</div>
+<p>具体的な数で考えます。長さ1000の矢印に、長さ0.001の矢印が届くとします。</p>
+<div class="scroll"><table>
+<thead><tr><th>計算の順番</th><th>式</th><th>増える粒子</th></tr></thead>
+<tr><td>2乗してから足す</td><td>0.001²</td><td>0.000001</td></tr>
+<tr><td>足してから2乗する</td><td>1000.001² − 1000²</td><td><b class="f">約2</b></td></tr>
+</table></div>
+<p style="margin-top:1.2rem">届いたものは同じなのに、200万倍違います。長い矢印が、小さな矢印の効果を拡大するからです。増え方は「小ささの2乗」ではなく「小ささそのもの」に比例します。そのためペアの電流は、電子1個ずつの電流と同じくらいの大きさになります。</p>
+<p>向きがばらばらなら、伸びる場合と縮む場合が打ち消し合い、ごく小さい2乗の分だけが残ります。<b>そろっていることが、すべてを変えています。</b></p>
+<h3>バーディーン自身の反論</h3>
+<p>超伝導理論(BCS理論)をつくったバーディーンの反論は、別の点にありました。「ペアを組む働きは壁の中まで及ばない。だから、そのような流れは存在しない」というものです。壁の中では電子はペアになっていない、という見方でした。</p>
+<p>実際には、壁の中に引き合う力がなくても、両側のペアの<b>関係</b>は壁を越えて弱く残ります。1962年9月、ロンドンの国際会議で2人は直接議論しました。ジョセフソンは22歳の大学院生でした。バーディーンが反論を取り下げたのは、実験で確認されたあとです。</p>
+</section>
+
+<section id="push">
+<h2>角度の差は、誰が決めるのか</h2>
+<p>実験では矢印を手で回せません。代わりに、外から電流を流し込みます。すると角度の差が、その電流をちょうど運べる値へ<b>自分で動いて</b>止まります。</p>
+<div class="lab">
+<svg id="pu" viewBox="0 0 640 300" role="img" aria-label="左は2本の矢印の角度差、右は角度差と電流の曲線"></svg>
+<div class="ctl"><label>流し込む電流<input type="range" id="pi" min="0" max="1.6" step="0.05" value="0.5"><output id="pio"></output></label></div>
+<div class="read"><div><span>角度の差</span><strong id="pd"></strong></div><div><span>矢印</span><strong id="pst"></strong></div><div><span>電圧</span><strong id="pv"></strong></div></div>
+<p class="say" id="pm" aria-live="polite"></p>
+</div>
+<p>差が止まっていれば電圧はゼロ、差が回り続けると電圧が出ます。回る速さと電圧は厳密に比例し、1マイクロボルトで毎秒約4億8360万回転です。これが交流ジョセフソン効果で、電圧の精密な基準に使われています。</p>
+</section>
+
+<section id="code">
+<h2>オブジェクトとして書く</h2>
+<p>ここまでの内容は、数2つを持つオブジェクトと、関数1つで書けます。複素数は使いません。下に表示しているのは、このページの電流を<b>実際に計算しているコードそのもの</b>です。</p>
+<div class="lab"><pre id="src" tabindex="0" aria-label="モデルのコード"></pre></div>
+<p>このコードに sin は電流の規則としては出てきません。矢印を置くときに角度を2つの数へ直すだけです。それでも、1回足して粒子の増え方を測ると、sin の形が現れます。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th>角度の差</th><th>左の増え方(実測)</th><th>右の増え方(実測)</th><th>sin の値</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section id="evidence">
+<h2>何が、この話を事実にしたのか</h2>
+<p>矢印は便利な絵にすぎない、という疑いを消したのは実験です。特に強い証拠が、磁束の量子化です。超伝導体の輪に沿って矢印の向きを追うと、1周して戻ったとき元の向きにつながる必要があります。</p>
+<div class="lab">
+<svg id="ring" viewBox="0 0 640 320" role="img" aria-label="輪に沿って並んだ矢印"></svg>
+<div class="ctl"><label>1周で回る回数<input type="range" id="rn" min="0" max="3" step="0.05" value="0.6"><output id="rno"></output></label></div>
+<p class="say" id="rm" aria-live="polite"></p>
+</div>
+<p>つながるのは整数回だけです。だから輪に閉じ込められる磁束も、とびとびの値になります。1961年の測定で、その1段は h/2e でした。<b>2e</b> は、電気を運ぶ単位が電子2個であることを示します。</p>
+<table id="ev">
+<thead><tr><th>年</th><th>実験</th><th>確かになったこと</th></tr></thead>
+<tr><th>1950</th><td>水銀の同位体で、超伝導になる温度が変わった</td><td>原子の振動が関わっている。電子どうしを引き合わせる仕組みの手がかり</td></tr>
+<tr><th>1960</th><td>ジェーバーが、絶縁体を抜ける電子の電流を測った</td><td>ペアを壊すには決まったエネルギーが要る</td></tr>
+<tr><th>1961</th><td>ディーバーとフェアバンク、ドルとネーバウアーが磁束を測った</td><td>輪全体で矢印がつながっている。単位は電子2個</td></tr>
+<tr><th>1963</th><td>アンダーソンとローウェルが、スズと鉛の接合で電圧ほぼゼロの電流を観測した</td><td>角度の差が電流を生む。弱い磁場で電流が変わり、単なる金属の接触では説明しにくい</td></tr>
+<tr><th>1963</th><td>シャピロがマイクロ波を当て、電圧の階段を見た</td><td>電圧がかかると角度の差が回る</td></tr>
+</table>
+<h3>ジョセフソンのひらめき</h3>
+<p>1962年の時点で、部品はほぼ出そろっていました。彼が踏み込んだのは、「1本では測れない矢印の向きも、2本を弱くつなげば<b>差</b>が測れるはずだ」という点です。そして、その差は電流として現れると計算で示しました。</p>
+</section>
+
+<section id="limits">
+<h2>この説明が省いていること</h2>
+<p>2本の矢印のモデルは、ファインマンが講義で使った簡略版と同じ中身です。ファインマン自身は複素数の式で書いており、ここではそれを実数2つに置き換えました。</p>
+<p>最大電流の大きさは、このモデルからは決まりません。それには材料と壁を含む計算が必要です。また、時計回りか反時計回りかは結合の符号で決まります。どちらでも粒子は保存され、流れる向きだけが逆になります。普通の接合は反時計回りにあたり、ペアは矢印の角度が進んでいる側へ流れます。この教材は元の説明に合わせて時計回りにしています。</p>
+<p>「流し込む電流」の図は、接合に抵抗が並んだ単純なモデルです。バーディーンの節の棒グラフは、桁の違いを示す目安です。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://www.feynmanlectures.caltech.edu/III_21.html">The Feynman Lectures on Physics, Vol. III, 第21章</a></li>
+<li><a href="https://physicstoday.aip.org/features/the-nobel-laureate-versus-the-graduate-student">The Nobel Laureate Versus the Graduate Student(Physics Today)</a></li>
+<li><a href="https://physics.umd.edu/courses/Phys798C/AnlageSpring24/Rowell_JJ_Observation_ASC_2012.pdf">ローウェルによる初観測の記録</a></li>
+<li><a href="https://www.osti.gov/biblio/4843900">Experimental Evidence for Quantized Flux in Superconducting Cylinders</a></li>
+<li><a href="https://ui.adsabs.harvard.edu/abs/1963PhRvL..11...80S/abstract">シャピロの論文(1963年)</a></li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script id="model">
+// 超伝導体まるごと1個。持っているのは数2つだけ
+class SC {
+  constructor(a, b) { this.a = a; this.b = b; }
+
+  // 角度(度)と長さから矢印を置く
+  static at(deg, len = 1) {
+    const t = deg * Math.PI / 180;
+    return new SC(len * Math.cos(t), len * Math.sin(t));
+  }
+
+  // 粒子の数 = 長さの2乗
+  particles() { return this.a * this.a + this.b * this.b; }
+
+  // 時計回りに90度回した矢印
+  turn90() { return new SC(this.b, -this.a); }
+
+  // 相手の矢印を k 倍に縮めて足す
+  add(other, k) { return new SC(this.a + k * other.a, this.b + k * other.b); }
+}
+
+// 薄い壁を1回通す: 相手が90度回り、小さくなって届く
+function tunnel(L, R, k) {
+  return [L.add(R.turn90(), k), R.add(L.turn90(), k)];
+}
+
+// 1回通したとき、左の粒子がどれだけ増えたか(最大が1になるように割る)
+function current(L, R, k = 0.0001) {
+  const [L2] = tunnel(L, R, k);
+  return (L2.particles() - L.particles()) / (2 * k);
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), C={L:'#1c4fd6',R:'#c98600',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73'};
+const NS='http://www.w3.org/2000/svg', rad=d=>d*Math.PI/180;
+const wrap=d=>{d=((d+180)%360+360)%360-180;return d===-180?180:d};
+const deg=d=>(Math.round(d)<0?'−':'')+Math.abs(Math.round(d))+'°';
+const num=(x,n=2)=>{let s=Math.abs(x).toFixed(n);return (x<0&&+s!==0?'−':'')+s};
+const line=(x1,y1,x2,y2,c,w=2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const circ=(x,y,r,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" ${ex}/>`;
+const text=(x,y,s,ex='')=>`<text x="${x}" y="${y}" font-size="16" fill="${C.ink}" ${ex}>${s}</text>`;
+// 数学の向き(上が正)の矢印 (dx,dy) を (x,y) から描く
+function arrow(x,y,dx,dy,c,w=6){
+  const l=Math.hypot(dx,dy); if(l<.5) return '';
+  const h=Math.min(w*2.6,l*.6), ux=dx/l, uy=-dy/l, ex=x+dx, ey=y-dy, bx=ex-ux*h, by=ey-uy*h, s=h*.52;
+  return line(x,y,bx+ux,by+uy,c,w)+`<path fill="${c}" d="M${ex} ${ey}L${bx-uy*s} ${by+ux*s}L${bx+uy*s} ${by-ux*s}Z"/>`;
+}
+const on=(id,f)=>$(id).addEventListener('input',f);
+// 画面内にあるときだけ動かす
+function animate(el,f){let v=false,last=0,raf=0;
+  const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;f(dt);if(v)raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(e=>{const n=e[e.length-1].isIntersecting;if(n&&!v){v=true;last=0;raf=requestAnimationFrame(loop)}else if(!n){v=false;cancelAnimationFrame(raf)}}).observe(el)}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 1. 導入 */
+{
+  const s=$('hero'), X=[150,490], Y=118, r=88;
+  s.innerHTML=`<path fill="#c9d8f7" d="M0 0h304v310H0z"/><path fill="#f8e2b2" d="M336 0h304v310H336z"/><path fill="#f8fafb" d="M304 0h32v310h-32z"/>
+  ${text(320,70,'絶縁体',`style="writing-mode:vertical-rl" dominant-baseline="middle"`)}<g id="hdots"></g>
+  ${circ(X[0],Y,r+12,'fill="#f8fafb" opacity=".65"')}${circ(X[1],Y,r+12,'fill="#f8fafb" opacity=".65"')}<g id="harr"></g>
+  ${circ(X[0],Y,r+16,'fill="transparent" data-drag="hL"')}${circ(X[1],Y,r+16,'fill="transparent" data-drag="hR"')}`;
+  const dots=Array.from({length:44},(_,i)=>({x:(i*640/44+(i%3)*4)%640,y:236+(i*29%58)}));
+  $('hdots').innerHTML=dots.map(()=>`<g><circle r="4.5" cx="-4"/><circle r="4.5" cx="4"/></g>`).join('');
+  const g=[...$('hdots').children]; let I=0;
+  const place=()=>dots.forEach((d,i)=>{g[i].setAttribute('transform',`translate(${d.x},${d.y})`);g[i].setAttribute('fill',Math.abs(I)>.01?C.F:'#6c7d8e')});
+  function draw(){
+    const a=+$('hL').value,b=+$('hR').value,d=wrap(b-a);
+    I=current(SC.at(a),SC.at(b)); if(Math.abs(I)<.001)I=0;
+    $('harr').innerHTML=[[X[0],a,C.L],[X[1],b,C.R]].map(([x,t,c])=>arrow(x,Y,r*Math.cos(rad(t)),r*Math.sin(rad(t)),c,9)+circ(x,Y,6,`fill="${c}"`)).join('');
+    $('hLo').textContent=deg(a);$('hRo').textContent=deg(b);$('hd').textContent=deg(d);$('hi').textContent=num(Math.abs(I));
+    $('hs').textContent=I===0?(Math.abs(d)<1?'向きが同じ。粒は止まったままです。':'ちょうど反対向き。差は最大でも、流れません。')
+      :`粒は${I>0?'右から左':'左から右'}へ流れています。${Math.abs(I)>.98?'これが最大です。':'角度の差を変えると、速さと向きが変わります。'}`;
+    place();
+  }
+  ['hL','hR'].forEach(i=>on(i,draw));
+  $('hBoth').onclick=()=>{for(const i of['hL','hR'])$(i).value=wrap(+$(i).value+30);draw();$('hs').textContent='両方を30°回しました。差は同じなので、電流も変わりません。'};
+  $('hSame').onclick=()=>{$('hR').value=$('hL').value;draw()};
+  s.querySelectorAll('[data-drag]').forEach((el,k)=>{
+    const mv=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());$(el.dataset.drag).value=Math.atan2(Y-p.y,p.x-X[k])*180/Math.PI;draw()};
+    el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);mv(e)};el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))mv(e)};
+  });
+  draw();
+  if(!still)animate(s,dt=>{if(!I)return;dots.forEach(d=>d.x=((d.x-I*110*dt)%640+640)%640);place()});
+}
+
+/* 2. 矢印をつなぐ */
+{
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const N=120,off=Array.from({length:N},()=>(rnd()*2-1)*180);
+  function draw(){
+    const s=+$('cs').value/100,r=+$('cr').value; let x=0,y=0,h='',path='M480 160';
+    const step=1.2;
+    off.forEach((o,i)=>{
+      const t=rad(o*(1-s)+r),c=Math.cos(t),n=Math.sin(t);
+      h+=arrow(26+(i%12)*24-8*c,34+Math.floor(i/12)*28+8*n,16*c,16*n,C.L,2.4);
+      x+=c;y+=n;path+=`L${480+x*step} ${160-y*step}`;
+    });
+    const l=Math.hypot(x,y);
+    $('chain').innerHTML=h+line(322,0,322,320,C.line,1.5)+circ(480,160,N*step,`fill="none" stroke="${C.line}" stroke-width="1.5" stroke-dasharray="4 5"`)
+      +`<path d="${path}" fill="none" stroke="${C.L}" stroke-width="1.6" opacity=".6"/>`+arrow(480,160,x*step,y*step,C.F,7)+circ(480,160,5,`fill="${C.F}"`);
+    $('cso').textContent=$('cs').value+'%';$('cro').textContent=deg(r);
+    $('cm').textContent=`120本をつないだ合計の長さは ${l.toFixed(0)}。`+(s>.97?'矢印1本で、全員を代表できます。':l<30?'ほとんど打ち消し合っていて、全体としての向きがありません。':'全体としての向きが現れてきました。');
+  }
+  on('cs',draw);on('cr',draw);draw();
+}
+
+/* 3. 届いた矢印を足す */
+{
+  const cx=140,cy=160,r=112,k=.25;
+  function one(id,me,inc,cMe,cIn){
+    const l=me.a*inc.a+me.b*inc.b, tx=cx+r*me.a, ty=cy-r*me.b, nx=tx+r*k*inc.a, ny=ty-r*k*inc.b;
+    const big=me.add(inc,k), rr=r*Math.sqrt(big.particles());
+    const flat=Math.abs(l)<.01;
+    $(id).innerHTML=circ(cx,cy,r,`fill="none" stroke="${C.ink}" stroke-width="1.5" stroke-dasharray="5 5"`)
+      +arrow(cx,cy,r*me.a,r*me.b,cMe,8)+circ(cx,cy,5,`fill="${cMe}"`)
+      +(flat?'':line(tx,ty,tx+r*k*l*me.a,ty-r*k*l*me.b,C.F,12,'opacity=".35"')
+      +line(tx+r*k*l*me.a,ty-r*k*l*me.b,nx,ny,C.sub,1.5,'stroke-dasharray="3 4"'))
+      +arrow(tx,ty,r*k*inc.a,r*k*inc.b,cIn,5)+circ(nx,ny,5,`fill="${C.F}"`)
+      +text(312,26,flat?'長さは変わらない':l>0?'伸びる(増える)':'縮む(減る)',`text-anchor="end" font-weight="700" style="fill:${flat?C.sub:C.F}"`);
+  }
+  function draw(){
+    const d=+$('ad').value,L=SC.at(0),R=SC.at(d),I=current(L,R);
+    one('aL',L,R.turn90(),C.L,C.R);one('aR',R,L.turn90(),C.R,C.L);
+    $('ado').textContent=deg(d);
+    $('am').textContent=Math.abs(I)<.01?(Math.abs(d)<5?'どちらも真横から届きます。向きが少し変わるだけで、長さは変わりません。だから電流はゼロです。':'反対向きでも、届く向きはやはり真横です。だから電流はゼロです。')
+      :`${I>0?'左が伸び、右が同じだけ縮みます。粒子は右から左へ':'右が伸び、左が同じだけ縮みます。粒子は左から右へ'}移りました。長さを変える成分は ${Math.round(Math.abs(I)*100)}% です。`;
+  }
+  on('ad',draw);$('ab').onclick=e=>{const v=e.target.dataset.v;if(v!=null){$('ad').value=v;draw()}};draw();
+}
+
+/* 4. 90度の理由 */
+{
+  const X=d=>70+(d+180)/360*540,Y=v=>140-v*52;
+  function draw(){
+    const a=+$('na').value,fl=d=>Math.cos(rad(d-a)),fr=d=>Math.cos(rad(d+a));
+    const p=(f,c,w,ex='')=>{let s='';for(let d=-180;d<=180;d+=4)s+=(s?'L':'M')+X(d).toFixed(1)+' '+Y(f(d)).toFixed(1);return `<path d="${s}" fill="none" stroke="${c}" stroke-width="${w}" ${ex}/>`};
+    $('cons').innerHTML=line(70,Y(0),610,Y(0),C.ink,1.5)+line(X(0),25,X(0),255,C.line,1.5)
+      +[-180,-90,0,90,180].map(d=>text(X(d),282,deg(d),'text-anchor="middle"')).join('')
+      +text(340,314,'角度の差(右が進んでいる角度)','text-anchor="middle"')+text(60,Y(1.6),'増','text-anchor="end"')+text(60,Y(0)+6,'0','text-anchor="end"')+text(60,Y(-1.6)+8,'減','text-anchor="end"')
+      +p(fl,C.L,3)+p(fr,C.R,3)+p(d=>fl(d)+fr(d),C.F,7)
+      +[['左',C.L],['右',C.R],['合計',C.F]].map(([t,c],i)=>line(430+i*62,16,448+i*62,16,c,5)+text(453+i*62,22,t)).join('');
+    $('nao').textContent=a+'°';
+    $('nm').textContent=a===90?'合計がどこでもゼロになりました。左が増えた分だけ右が減ります。粒子は移動しただけです。'
+      :`角度の差が0のとき、左右の両方が同時に${a<90?'増えて':'減って'}います。粒子が${a<90?'無から湧いた':'消えた'}ことになり、あり得ません。`;
+  }
+  on('na',draw);draw();
+}
+
+/* 5. 確率の2乗 */
+{
+  $('bA').innerHTML=circ(160,80,9,`fill="${C.F}" opacity=".35"`)+arrow(152,80,18,0,C.R,4)+text(160,130,'増えるのは、この点の面積だけ','text-anchor="middle"');
+  $('bB').innerHTML=`<path d="M150 5A160 160 0 0 1 150 115L164 119A174 174 0 0 0 164 1Z" fill="${C.F}" opacity=".35"/>`+arrow(-10,60,160,0,C.L,8)+arrow(150,60,18,0,C.R,4)+text(160,142,'増えるのは、帯の全体','text-anchor="middle"');
+  const sup=n=>'10<sup>−'+n+'</sup>', w=n=>(100*(1-n/22))+'%';
+  function draw(){const n=+$('bp').value;
+    $('bpo').innerHTML=$('b1').innerHTML=$('b3').innerHTML=sup(n);$('b2').innerHTML=sup(2*n);
+    $('b1b').style.width=$('b3b').style.width=w(n);$('b2b').style.width=w(2*n);
+    $('bm').innerHTML=`そろっているだけで、流れやすさが ${'10<sup>'+n+'</sup>'} 倍になります。(棒の長さは桁数の目盛り)`;
+  }
+  on('bp',draw);draw();
+}
+
+/* 6. 電流を流し込む */
+{
+  let d=0,shown='';const s=$('pu'),X=v=>330+v/360*275,Y=i=>160-i*78;
+  let curve='';for(let v=0;v<=360;v+=5)curve+=(v?'L':'M')+X(v)+' '+Y(current(SC.at(0),SC.at(v)));
+  function frame(dt){
+    const i=+$('pi').value;
+    for(let n=0;n<10;n++)d+=(i-current(SC.at(0),SC.at(d)))*dt*18;
+    d%=360;
+    const v=(d+360)%360,I=current(SC.at(0),SC.at(v));
+    s.innerHTML=circ(150,150,112,`fill="none" stroke="${C.line}" stroke-width="1.5"`)
+      +(i<=1?`<path d="M150 150L190 150A40 40 0 ${v>180?1:0} 0 ${150+40*Math.cos(rad(v))} ${150-40*Math.sin(rad(v))}Z" fill="${C.F}" opacity=".25"/>`:'')
+      +arrow(150,150,104,0,C.L,8)+arrow(150,150,104*Math.cos(rad(v)),104*Math.sin(rad(v)),C.R,8)+circ(150,150,6,`fill="${C.ink}"`)
+      +line(330,Y(0),605,Y(0),C.ink,1.5)+`<path d="${curve}" fill="none" stroke="${C.ink}" stroke-width="3"/>`
+      +line(330,Y(i),605,Y(i),C.F,2.5,'stroke-dasharray="7 5"')+text(605,Y(i)-8,'流し込む電流','text-anchor="end" style="fill:#c21f62" font-weight="700"')
+      +circ(X(v),Y(I),8,`fill="${C.F}"`)+[0,90,180,270,360].map(t=>text(X(t),276,deg(t),'text-anchor="middle" font-size="14"')).join('');
+    const over=i>1, key=over?'o'+i:Math.round(v)+'_'+i; if(key===shown)return; shown=key;
+    $('pio').textContent=num(i);$('pd').textContent=over?'定まらない':deg(v>359.5?0:v);$('pst').textContent=over?'回り続ける':'止まる';$('pv').textContent=over?'発生':'0 V';
+    const m=over?'最大値の1を超えました。どの角度でも運びきれないので、差が回り続け、電圧が現れます。':i===0?'電流を流さなければ、2本はそろいます。':'曲線と点線が交わる角度で止まります。電圧ゼロのまま、流し込んだ電流を運べます。';
+    if($('pm').textContent!==m)$('pm').textContent=m;
+  }
+  on('pi',()=>frame(0));frame(0);animate(s,frame);
+}
+
+/* 7. コードと実測 */
+$('src').textContent=$('model').textContent.trim();
+$('tb').innerHTML=[-90,-30,0,30,60,90,150,180].map(d=>{const L=SC.at(0),R=SC.at(d);
+  return `<tr><td>${deg(d)}</td><td>${num(current(L,R),3)}</td><td>${num(current(R,L),3)}</td><td>${num(Math.sin(rad(d)),3)}</td></tr>`}).join('');
+
+/* 8. 輪 */
+{
+  function draw(){
+    const n=+$('rn').value,M=28;let h=circ(320,160,112,`fill="none" stroke="#c9d8f7" stroke-width="44"`);
+    for(let i=0;i<=M;i++){const p=Math.PI/2-i/M*2*Math.PI,t=rad(90)-n*i/M*2*Math.PI,x=320+112*Math.cos(p),y=160-112*Math.sin(p),e=i===0||i===M;
+      h+=e?arrow(x,y,34*Math.cos(t),34*Math.sin(t),C.F,4.5):arrow(x-13*Math.cos(t),y+13*Math.sin(t),26*Math.cos(t),26*Math.sin(t),C.L,3)}
+    const ok=Math.abs(n-Math.round(n))<.01;
+    $('ring').innerHTML=h+text(320,155,ok?'つながる':'食い違う',`text-anchor="middle" font-weight="700" style="font-size:22px;fill:${ok?C.ink:C.F}"`)+text(320,180,'(上の赤い矢印)','text-anchor="middle" style="font-size:14px"');
+    $('rno').textContent=n.toFixed(2)+'回';
+    $('rm').textContent=ok?`${Math.round(n)}回転。出発点の向きにぴったり戻るので、この状態は存在できます。`:'同じ場所なのに、出発時と1周後で向きが2つあります。この状態は存在できません。';
+  }
+  on('rn',draw);draw();
+}
+</script>
+</body>
+</html>
