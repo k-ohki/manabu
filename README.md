@@ -13,6 +13,8 @@
 - `symmetry/` … 結晶の対称性(ノイマンの原理とキュリーの原理)
 - `toeic-part5/` … TOEIC Part 5(短文穴埋め)。問題は `questions.js` に追加する
 - `distillation/` … AIの蒸留攻撃を英語で読む(英語教材)
+- `design-of-experiments/` … 実験計画法
+- `neko-narabe/` … ねこならべ(ゲーム。実験計画法の考え方が役に立つ)
 
 ## 教材を増やすとき
 
