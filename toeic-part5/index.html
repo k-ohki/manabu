@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TOEIC Part 5 | manabu</title>
-<meta name="description" content="短文穴埋め問題を、英文を全部訳さずに解く手順を、触って身につける教材。練習問題60問つき">
+<meta name="description" content="短文穴埋め問題を、英文を全部訳さずに解く手順を、触って身につける教材。練習問題72問つき">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
 <style>
@@ -177,7 +177,7 @@ footer{padding:80px 0 60px}
 </section>
 
 <section id="practice">
-<h2>60問で練習する</h2>
+<h2>72問で練習する</h2>
 <p>選択肢を見る。型を決める。見る場所を開く。この順番で解いてください。答えると、4つの選択肢すべてについて、選べる理由と選べない理由が出ます。</p>
 <div class="lab">
 <div class="row set">
@@ -189,7 +189,7 @@ footer{padding:80px 0 60px}
 </div>
 <div id="record"></div>
 <h3>時間のめやす</h3>
-<p>本番のリーディングは75分で100問です。Part 5は30問で、あとに長文を読むPart 6が16問、Part 7が54問続きます。Part 5を1問平均20秒で解くと10分で終わり、残り70問に65分使えます。</p>
+<p>本番のリーディングは75分で100問です。Part 5は30問で、あとに長文を読む<a href="../toeic-part6/">Part 6</a>が16問、<a href="../toeic-part7/">Part 7</a>が54問続きます。Part 5を1問平均20秒で解くと10分で終わり、残り70問に65分使えます。</p>
 </section>
 
 <section id="limits">
@@ -293,7 +293,7 @@ function paint(box,s){
 
 /* 2. 型当て(選択肢だけでは型を決めにくい問題は除く) */
 {
-  const skip=['600-link-4','730-link-4','860-link-3','860-link-4'];
+  const skip=['600-link-4','730-link-4','730-ref-4','860-link-3','860-link-4'];
   const all=QUESTIONS.filter(q=>!skip.includes(q.id));
   let deck=[],cur,right=0,total=0,done;
   function load(){
