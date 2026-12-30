@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC Part 6 | manabu</title>
+<meta name="description" content="長文穴埋め問題を、空所の文の外にある手がかりから解く手順を、触って身につける教材。練習問題32問つき">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62;--Fbg:#f7d3e1}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.row{padding:14px 18px;border-top:1px solid var(--line)}
+.lab>.row:first-child{border-top:0}
+.row>p{margin:0 0 8px;font-weight:700;line-height:1.5}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:9px 14px;border:2px solid var(--ink);border-radius:0;background:var(--panel);color:var(--ink);cursor:pointer;text-align:left}
+select{max-width:100%}
+button:hover:not(:disabled),button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:disabled{cursor:default}
+.btns button:disabled:not(.ok):not(.ng){opacity:.4}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.en{font-size:clamp(1.1rem,2.8vw,1.35rem);line-height:1.8;padding:16px 18px;margin:0;max-width:none;font-weight:700}
+.gap{display:inline-block;min-width:3.2em;line-height:1.4;text-align:center;border-bottom:3px solid var(--F);color:var(--F);font-weight:700}
+.gap.in{display:inline;min-width:0;color:inherit}
+.gap.ok{border-color:var(--L)}
+mark{background:var(--Rbg);color:inherit;padding:.1em .2em;margin:0 -.1em}
+mark.b{background:var(--Lbg)}mark.f{background:var(--Fbg)}
+mark sup{font-size:.7em;font-weight:700;line-height:0;margin-left:.2em;color:var(--Rt)}
+.ok{color:var(--L);border-color:var(--L)}.ng{color:var(--F);border-color:var(--F)}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:12px 18px 0;color:var(--sub);font-weight:700}
+.note{color:var(--sub);font-size:.95rem}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+.read{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.25rem;line-height:1.5;display:block;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+thead th{border-bottom:2px solid var(--ink)}
+footer{padding:80px 0 60px}
+
+/* 文書 */
+.doc{padding:18px;line-height:1.75;font-size:1.05rem}
+.doc+.doc{border-top:2px solid var(--ink)}
+.doc p{margin:0 0 .9rem;max-width:none}.doc p:last-child{margin-bottom:0}
+.doc .ln,.doc .sp{display:block}.doc .sp{font-weight:700}
+.doc table{font-size:.95rem;margin:0 0 .9rem}
+.doc .t{cursor:pointer}
+.doc .t:hover{text-decoration:underline dotted 2px var(--sub);text-underline-offset:.24em}
+.doc .ja{display:block;background:var(--Lbg);padding:6px 10px;margin:4px 0;font-size:.95rem}
+
+/* 練習 */
+.set{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.set label{font-weight:700;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;max-width:100%}
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.docs{border-right:2px solid var(--ink)}
+.docs>div{position:sticky;top:0;max-height:100vh;overflow-y:auto}
+.q{padding:14px 18px;border-bottom:1px solid var(--line)}
+.q>p{margin:0 0 8px;font-weight:700;line-height:1.6;white-space:pre-line}
+.ch{display:grid;gap:7px}
+.ch button{font-weight:400;font-size:1rem;border-color:var(--line);background:#fff;padding:8px 12px;width:100%}
+.ch button:disabled{color:var(--sub)}
+.ch button[aria-pressed=true]:disabled{background:#fff}
+.ch button:disabled.ok{border-color:var(--L);background:var(--Lbg);color:var(--ink)}
+.ch button:disabled.ng{border-color:var(--F);color:var(--ink)}
+.ch b{font-weight:700}
+.ch small{display:block;font-size:.9rem;line-height:1.6;color:var(--ink)}
+.q .ev{margin:10px 0 0;font-size:.95rem;font-weight:400;padding-left:12px;border-left:4px solid #e39a00}
+.bar{height:14px;background:var(--line);min-width:60px;margin-top:.4em}.bar i{display:block;height:100%;background:var(--L)}
+@media(max-width:760px){
+.work{grid-template-columns:minmax(0,1fr)}.docs{border-right:0;border-bottom:2px solid var(--ink)}.docs>div{position:static;max-height:none}
+}
+@media(max-width:620px){
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.doc table{font-size:.85rem}.doc th,.doc td{padding-right:7px}
+.lab svg text{font-size:34px}
+}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>空所の文だけでは、<wbr>決まらない。</h1>
+<p>TOEICのPart 6は、短い文書にある4つの空所を埋める問題です。Part 5と似ていますが、空所のある文だけを読んでも、答えが1つに決まらない問題が混ざっています。</p>
+<p>下の3問は、<b>空所のある文がどれも同じ</b>です。前後の文を開いて、答えてください。</p>
+<div class="lab">
+<div class="top"><span id="hn"></span></div>
+<p class="en" id="hs" lang="en"></p>
+<div class="row"><div class="btns"><button id="hp">前の文を開く</button><button id="hf">後ろの文を開く</button></div></div>
+<div class="row"><div class="btns" id="hc" lang="en"></div></div>
+<p class="say" id="hm" aria-live="polite"></p>
+<div class="row" id="hx" hidden><button id="hnext"></button></div>
+</div>
+<p>同じ文なのに、答えは3回とも違いました。決め手は空所の文の外にあります。では、外のどこを見ればよいのでしょうか。見る場所は、問われるものによって変わります。</p>
+</header>
+
+<section id="time">
+<h2>時制は、文書の日付で決まる</h2>
+<p>お知らせやメールには、たいてい日付があります。<b>書いた日が「今」</b>です。書いた日を動かして、同じ工事の説明がどう変わるか見てください。</p>
+<div class="lab">
+<svg viewBox="0 0 900 150" role="img" aria-label="4月の時間軸。工事は15日から17日。お知らせを書いた日の印が動く"><path stroke="#14263d" stroke-width="4" d="M40 90h820"/><rect x="431" y="70" width="85" height="40" fill="#f8e2b2" stroke="#875800" stroke-width="3"/><g font-size="22" font-weight="700" fill="#14263d" text-anchor="middle"><text x="474" y="140" fill="#875800">工事 15〜17日</text><text x="60" y="140">4月1日</text><text x="830" y="140">30日</text></g><g id="tp"><path fill="#1c4fd6" d="M-12 40h24L0 66z"/><path stroke="#1c4fd6" stroke-width="5" d="M0 60v50"/><text id="tt" y="28" text-anchor="middle" font-size="22" font-weight="700" fill="#1c4fd6">書いた日</text></g></svg>
+<div class="ctl"><label>お知らせを書いた日<input type="range" id="td" min="1" max="30" value="2"><output id="to"></output></label></div>
+<p class="en" id="ts" lang="en" aria-live="polite"></p>
+<p class="say" id="tm"></p>
+</div>
+<p>日付がないときは、前後の文の動詞や、<span lang="en">recently</span>、<span lang="en">upcoming</span> のような語が代わりになります。</p>
+</section>
+
+<section id="link">
+<h2>つなぐ語は、2つの文の関係で決まる</h2>
+<p><span lang="en">However</span> や <span lang="en">Therefore</span> が並んだら、空所の文だけを読んでも選べません。前の文との関係を考えます。つなぐ語と、うしろの文を組み合わせてみてください。</p>
+<div class="lab">
+<div class="row"><p>つなぐ語</p><div class="btns" id="l1" lang="en"></div></div>
+<div class="row"><p>うしろの文</p><div class="btns" id="l2"></div></div>
+<p class="en" id="ls" lang="en" aria-live="polite"></p>
+<p class="say" id="lm"></p>
+</div>
+<p class="key">選択肢を見る前に、「逆・結果・追加・例」のどれかを自分で決める。</p>
+<p>先に関係を決めておくと、訳すと何となく通じる語に引っかかりにくくなります。</p>
+</section>
+
+<section id="sent">
+<h2>文を入れる問題は、両側で確かめる</h2>
+<p>4つの空所のうち1つは、文をまるごと選ぶ問題です。前とつながるだけでは足りません。<b>うしろの文の It、They、Those が、何を指すか</b>まで確かめます。4つの文を順に入れてみてください。</p>
+<div class="lab">
+<div class="row"><div class="btns" id="s1" lang="en"></div></div>
+<p class="en" id="ss" lang="en" aria-live="polite"></p>
+<div class="read"><div><span>前の文とのつながり</span><strong id="sa"></strong></div><div><span>うしろの文とのつながり</span><strong id="sb"></strong></div></div>
+<p class="say" id="sm"></p>
+</div>
+<p>間違いの選択肢は、片側だけ合うように作られることがよくあります。前だけを見て選んだら、必ずうしろも読んでください。</p>
+<p class="note">文を入れる問題は、ほかの3つを埋めたあとに解くと楽です。文書全体の話がつかめているからです。</p>
+</section>
+
+<section id="practice">
+<h2>8つの文書で練習する</h2>
+<p>32問あります。選んだ語はその場で文書に入るので、<b>入れて読み直して</b>確かめられます。答え合わせをすると、4つの選択肢すべての理由と、根拠の場所が出ます。</p>
+<div class="lab">
+<div class="row set"><label>文書<select id="ps"></select></label></div>
+<div id="play" style="border-top:2px solid var(--ink)"></div>
+</div>
+<div id="record"></div>
+<h3>時間のめやす</h3>
+<p>本番のPart 6は、文書4つで16問です。1問30秒で解くと、文書1つが2分、全体で8分になります。文の中だけで決まる問題は、<a href="../toeic-part5/">Part 5</a>の解き方がそのまま使えます。残った時間は<a href="../toeic-part7/">Part 7</a>に回します。</p>
+</section>
+
+<section id="limits">
+<h2>この教材が省いていること</h2>
+<p>5つの型は、見る場所を覚えやすくするための分類です。公式の分類ではありません。</p>
+<p>問題はすべてこの教材のための自作で、過去の試験問題ではありません。600、730、860という難しさもめやすで、スコアを予測するものではありません。</p>
+<p>学習の記録は、このブラウザの中だけに保存されます。別の端末には引き継がれません。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://www.iibc-global.org/toeic/test/lr/about/format.html">テストの形式と構成(IIBC公式サイト)</a></li>
+<li><a href="https://www.iibc-global.org/toeic/toeic_program/sample_all.html">TOEIC Programのサンプル問題(IIBC公式サイト)</a></li>
+</ul>
+<p class="note">TOEICはETSの登録商標です。この教材はETSやIIBCの承認や推奨を受けたものではありません。</p>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script src="./questions.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+// 1つだけ選べるボタンの列
+function pick(box,items,start,onPick){
+  const bs=items.map((t,i)=>el('button',{textContent:t,onclick:()=>choose(i)}));
+  const choose=i=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));onPick(i)};
+  box.replaceChildren(...bs);if(start>=0)choose(start);
+}
+// [青] <黄> (赤) で囲んだ部分に色をつける
+function paint(box,s){
+  const cls={'[':'b','<':'','(':'f'};
+  box.replaceChildren(...s.split(/(\[[^\]]*\]|<[^>]*>|\([^)]*\))/).filter(Boolean).map(t=>t[0] in cls?el('mark',{className:cls[t[0]]},t.slice(1,-1)):t));
+}
+const KEY='manabu-toeic-part6-v1',PACE=30;
+const TYPE={form:'文の中で決まる',time:'時制',word:'語彙',link:'つなぐ語',sent:'文を入れる'};
+
+/* 1. 導入: 同じ文、違う答え */
+{
+  const S='The north entrance _ closed for repairs.',A=['was','has been','will be'];
+  const Q=[
+    {p:'Workers will begin replacing the doors next Monday.',f:'Until then, you can use it as usual.',a:'will be',why:'工事は来週の月曜からで、それまでは使えます。閉まるのはこれからなので will be です。'},
+    {p:'The new doors were installed last week.',f:'Thank you for using the south entrance during the work.',a:'was',why:'取りつけは先週終わり、協力にお礼を述べています。もう済んだことなので was です。'},
+    {p:'Workers began replacing the doors on Monday.',f:'It is still not open, so please use the south entrance.',a:'has been',why:'月曜に始まり、まだ開いていません。過去から今まで続くので has been です。'},
+  ];
+  let n=0,op,done;
+  function load(){
+    op={p:false,f:false};done=false;$('hx').hidden=true;
+    $('hc').replaceChildren(...A.map(o=>el('button',{textContent:o,onclick:e=>answer(o,e.currentTarget)})));
+    $('hm').textContent='この文だけなら、3つとも文法に合います。';draw();
+  }
+  function draw(){
+    const q=Q[n],[a,b]=S.split('_'),show=(k)=>op[k]||done?el('mark',{},q[k]):el('span',{style:'color:var(--sub)'},'……');
+    $('hs').replaceChildren(show('p'),' ',a,el('span',{className:'gap'+(done?' ok':'')},done?q.a:'?'),b,' ',show('f'));
+    $('hn').textContent=`${n+1} / ${Q.length} 問目`;
+    $('hp').disabled=op.p||done;$('hf').disabled=op.f||done;
+  }
+  function answer(o,b){
+    if(done)return;
+    const q=Q[n],ok=o===q.a,blind=!op.p&&!op.f;done=true;
+    for(const c of $('hc').children){c.disabled=true;if(c.textContent===q.a)c.className='ok'}
+    if(!ok)b.className='ng';
+    $('hm').textContent=(ok?(blind?'正解。ただし、前後を開かずに選んだので偶然です。':'正解。'):`正解は ${q.a} です。`)+q.why;
+    draw();$('hnext').textContent=n<Q.length-1?'次の問題':'もう一度';$('hx').hidden=false;
+  }
+  $('hp').onclick=()=>{op.p=true;draw()};$('hf').onclick=()=>{op.f=true;draw()};
+  $('hnext').onclick=()=>{n=(n+1)%Q.length;load()};
+  load();
+}
+
+/* 2. 書いた日と時制 */
+{
+  const F=[
+    ['will be closed','will be installed','工事はこれからなので、どちらの動詞も未来の形です。'],
+    ['is closed','are being installed','工事の最中です。今の状態は is closed、進行中の作業は are being installed です。'],
+    ['was closed','were installed','工事は終わりました。どちらの動詞も過去形です。'],
+  ];
+  function draw(){
+    const d=+$('td').value,i=d<15?0:d<=17?1:2,f=F[i];
+    $('to').textContent=`4月${d}日`;$('tp').setAttribute('transform',`translate(${60+(d-1)*27.6},0)`);
+    $('tt').setAttribute('text-anchor',d<4?'start':d>27?'end':'middle');
+    paint($('ts'),`<April ${d}>  The cafeteria (${f[0]}) [from April 15 to 17]. New ovens (${f[1]}) during this time.`);
+    $('tm').textContent=f[2];
+  }
+  $('td').oninput=draw;draw();
+}
+
+/* 3. つなぐ語と関係 */
+{
+  const W=[['However','逆'],['Therefore','結果'],['In addition','追加'],['For example','例']];
+  const N=[['逆','some employees have asked for training'],['結果','no training will be necessary'],['追加','it costs less than the old one'],['例','you can change a shift with one click']];
+  const WHY={逆:'使いやすいのに、研修を求める人がいる。予想と逆の内容です。',結果:'使いやすいから、研修は要らない。前の文が理由です。',追加:'使いやすいうえに、安い。良い点をもう1つ足しています。',例:'ワンクリックで変えられるのは、使いやすさの具体例です。'};
+  let w=0,n=0,ready=false;
+  function draw(){
+    if(!ready)return;
+    const ok=W[w][1]===N[n][0];
+    paint($('ls'),`[The new scheduling system is very easy to use.] (${W[w][0]}), <${N[n][1]}>.`);
+    $('lm').className='say '+(ok?'ok':'ng');
+    $('lm').textContent=(ok?'○ つながる。':`× つながらない。${W[w][0]} は「${W[w][1]}」を示す語ですが、この2文の関係は「${N[n][0]}」です。`)+WHY[N[n][0]];
+  }
+  pick($('l1'),W.map(x=>x[0]),0,i=>{w=i;draw()});
+  pick($('l2'),['研修を求める人がいる','研修は要らない','前のより安い','ワンクリックで変更できる'],1,i=>{n=i;draw()});
+  ready=true;draw();
+}
+
+/* 4. 文を入れて両側を確かめる */
+{
+  const S=[
+    ['The lot was last repaved ten years ago.',1,0,'同じ駐車場の話なので、前とはつながります。しかし、うしろの Those(複数)が指すものがありません。'],
+    ['Vehicles are inspected once a year.',0,1,'Those は vehicles を指せます。しかし、週末の舗装工事のあとに、年1回の点検の話は唐突です。'],
+    ['Several new employees will start on Monday.',0,0,'工事の話と関係がなく、Those が新入社員を指すと、社員が運び出されることになります。'],
+    ['Please remove all vehicles by Friday evening.',1,1,'工事があるから車を出す。そして Those left there は「残された車」。両側ともつながります。'],
+  ];
+  pick($('s1'),S.map(x=>x[0]),0,i=>{
+    const [s,a,b,why]=S[i];
+    paint($('ss'),`[The staff parking lot will be repaved this weekend.] (${s}) <Those> left there will be moved at the owner's expense.`);
+    for(const [id,v] of [['sa',a],['sb',b]]){$(id).textContent=v?'○ つながる':'× 切れる';$(id).className=v?'ok':'ng'}
+    $('sm').textContent=why;
+  });
+}
+
+/* 練習 */
+{
+  const nums=s=>s.split(',').map(Number);
+  // 英文1つ分。fill があれば [1] などを空所として扱い、marks なら根拠に色をつける
+  function inline(s,{fill,marks}){
+    return s.split(/(\{[\d,]+:[^}]*\}|\[\d\])/).filter(Boolean).map(t=>{
+      const m=t.match(/^\{([\d,]+):([^}]*)\}$/);
+      if(m)return marks?el('mark',{},m[2],el('sup',{},m[1])):m[2];
+      const g=fill&&t.match(/^\[(\d)\]$/);
+      if(g){const v=fill[g[1]];return el('span',{className:'gap'+(v?' in':'')+(marks?' ok':'')},v||`[${g[1]}]`)}
+      return t;
+    });
+  }
+  // 文書の文字列を画面の部品にする
+  function render(text,o){
+    const box=el('div',{className:'doc',lang:'en'});
+    for(const block of text.trim().split(/\n\s*\n/)){
+      const lines=block.split('\n').map(l=>l.trim()).filter(Boolean);
+      const rows=lines.filter(l=>l[0]==='|');
+      if(rows.length){
+        const cells=rows.map(r=>r.slice(1,-1).split('|').map(c=>c.trim()));
+        const tr=(r,tag)=>el('tr',{},...r.map(c=>el(tag,{},...inline(c,o))));
+        box.append(el('table',{},el('thead',{},tr(cells[0],'th')),el('tbody',{},...cells.slice(1).map(r=>tr(r,'td')))));
+        continue;
+      }
+      const p=el('p');
+      for(const l of lines){
+        const [en,ja='']=l.split(' //').map(s=>s.trim()),own=/^[>@] /.test(en);
+        const s=el('span',{className:own?(en[0]==='@'?'sp':'ln'):''},...inline(own?en.slice(2):en,o));
+        if(o.marks&&ja){
+          s.classList.add('t');s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-expanded','false');
+          let j;const flip=()=>{if(j){j.remove();j=null}else s.after(j=el('span',{className:'ja',lang:'ja'},ja));s.setAttribute('aria-expanded',!!j)};
+          s.onclick=flip;s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+        }
+        p.append(s,' ');
+      }
+      box.append(p);
+    }
+    return box;
+  }
+  const docsOf=s=>s.docs||[s.text];
+  const evidence=(s,n)=>docsOf(s).flatMap(d=>[...d.matchAll(/\{([\d,]+):([^}]*)\}/g)]).filter(m=>nums(m[1]).includes(n)).map(m=>m[2]);
+
+  // 学習記録: s[id]=[前回の正解数, 問題数, 回数], t[型]=[正解数, 回答数]
+  const Store={
+    data:{s:{},t:{}},
+    load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.s&&d.t)this.data=d}catch{}},
+    save(){try{localStorage.setItem(KEY,JSON.stringify(this.data))}catch{}},
+  };
+  let cur,ans,began,clock;
+  const label=s=>{const r=Store.data.s[s.id];return `${s.lv} ${s.name}${r?` … ${r[0]}/${r[1]}`:''}`};
+  function menu(){
+    $('ps').replaceChildren(...SETS.map((s,i)=>el('option',{value:i,textContent:label(s),selected:s===cur})));
+  }
+  // まだ解いていないもの → 前回の正解率が低いもの、の順
+  function nextSet(){
+    const v=s=>{const r=Store.data.s[s.id];return r?1+r[0]/r[1]+r[2]/100:0};
+    return SETS.filter(s=>s!==cur).sort((a,b)=>v(a)-v(b))[0];
+  }
+  function open(s,scroll){
+    cur=s;ans={};menu();clearInterval(clock);
+    const docs=el('div'),qs=el('div'),timer=el('span'),gaps=!!s.text;
+    const draw=marks=>docs.replaceChildren(...docsOf(s).map(d=>render(d,{fill:gaps&&ans,marks})));
+    draw(false);
+    const goal=s.qs.length*PACE,sec=()=>Math.round((performance.now()-began)/1000);
+    const fmt=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+    began=performance.now();
+    const tick=()=>timer.textContent=`${fmt(sec())}(めやす ${fmt(goal)})`;
+    tick();clock=setInterval(tick,1000);
+    const go=el('button',{textContent:'答え合わせをする',disabled:true,onclick:grade});
+    const msg=el('p',{className:'say',tabIndex:-1},'すべて選ぶと、答え合わせができます。');
+    const items=s.qs.map((q,i)=>{
+      let opts=q.a.map(([w,why],k)=>({w,why,ok:k===(q.ans??0)}));
+      if(q.ans===undefined)opts=shuffle(opts);
+      const bs=opts.map(o=>el('button',{lang:'en',onclick:()=>{
+        ans[i+1]=o.w;bs.forEach((b,k)=>b.setAttribute('aria-pressed',opts[k]===o));
+        if(gaps)draw(false);
+        go.disabled=Object.keys(ans).length<s.qs.length;
+      }},el('span',{},o.w)));
+      const box=el('div',{className:'q'},el('p',{lang:'en'},gaps?`[${i+1}]`:`${i+1}. ${q.q}`),el('div',{className:'ch'},...bs));
+      qs.append(box);return {q,opts,bs,box};
+    });
+    function grade(){
+      clearInterval(clock);const t=sec();let right=0;
+      items.forEach(({q,opts,bs,box},i)=>{
+        const ok=ans[i+1]===opts.find(o=>o.ok).w;if(ok)right++;
+        const r=Store.data.t[q.t]||(Store.data.t[q.t]=[0,0]);r[1]++;if(ok)r[0]++;
+        opts.forEach((o,k)=>{const b=bs[k];b.disabled=true;b.className=o.ok?'ok':ans[i+1]===o.w?'ng':'';
+          b.firstChild.replaceWith(el('b',{},(o.ok?'○ ':'× ')+o.w));b.append(el('small',{lang:'ja'},o.why))});
+        box.firstChild.append(el('span',{lang:'ja',className:ok?'ok':'ng'},`${gaps?' ':'\n'}${ok?'正解':'不正解'}。型は「${TYPE[q.t]}」`));
+        const ev=evidence(s,i+1);
+        if(ev.length)box.append(el('p',{className:'ev'},'根拠: ',el('span',{lang:'en'},ev.join(' … '))));
+        if(gaps)ans[i+1]=opts.find(o=>o.ok).w;
+      });
+      const old=Store.data.s[s.id];Store.data.s[s.id]=[right,s.qs.length,(old?old[2]:0)+1];Store.save();
+      draw(true);menu();record();
+      msg.textContent=`${s.qs.length}問中 ${right}問正解。${fmt(t)} かかりました(めやす ${fmt(goal)})。色のついた所が根拠で、小さい数字が問題の番号です。英文を押すと訳が出ます。`;
+      foot.replaceChildren(el('button',{textContent:'次のセットへ',onclick:()=>open(nextSet(),true)}),el('button',{textContent:'もう一度解く',onclick:()=>open(s,true)}));
+      msg.focus({preventScroll:true});$('play').scrollIntoView();
+    }
+    const foot=el('div',{className:'btns'},go),live=el('div',{ariaLive:'polite'},msg);
+    $('play').replaceChildren(el('div',{className:'top',style:'padding-bottom:10px'},el('span',{},`${s.lv}点めやす・${s.qs.length}問`),timer),live,
+      el('div',{className:'work'},el('div',{className:'docs'},docs),qs),el('div',{className:'row',style:'border-top:2px solid var(--ink)'},foot));
+    if(scroll)$('play').scrollIntoView();
+  }
+  function record(){
+    const d=Store.data,seen=SETS.filter(s=>d.s[s.id]).length;
+    if(!seen){$('record').replaceChildren();return}
+    $('record').replaceChildren(el('h3',{},`これまでの記録(${SETS.length}セット中 ${seen}セットに挑戦)`),
+      el('table',{},el('tbody',{},...Object.entries(TYPE).map(([k,name])=>{
+        const [r,n]=d.t[k]||[0,0],p=n?Math.round(r/n*100):0;
+        return el('tr',{},el('th',{},name),el('td',{style:'width:40%'},el('div',{className:'bar'},el('i',{style:`width:${p}%`}))),el('td',{},n?`${p}%(${n}問)`:'まだ'));
+      }))),
+      el('p',{style:'margin-top:1rem'},el('button',{textContent:'記録を消す',onclick:()=>{if(confirm('学習の記録をすべて消しますか?')){Store.data={s:{},t:{}};Store.save();record();menu()}}})));
+  }
+  Store.load();
+  $('ps').onchange=e=>open(SETS[e.target.value]);
+  record();open(nextSet());
+}
+</script>
+</body>
+</html>
