@@ -5,6 +5,7 @@
 - `index.html` … 教材を選ぶメニュー
 - `josephson/` … ジョセフソン電流
 - `phase-number/` … 位相と個数(ジョセフソン電流の続き。数学の構造)
+- `spectra-to-spin/` … 線の数とスピン
 - `spin-statistics/` … スピンと統計
 - `quantum-supercomputer/` … 量子スーパーコンピュータのつくり方
 - `s-parameter/` … Sパラメータ
@@ -13,6 +14,8 @@
 - `toeic-part5/` … TOEIC Part 5(短文穴埋め)。問題は `questions.js` に追加する
 - `distillation/` … AIの蒸留攻撃を英語で読む(英語教材)
 - `chunks/` … 英語はかたまりで話す(決まった言い回し80個)。表現は `chunks.js` に追加する
+- `design-of-experiments/` … 実験計画法
+- `neko-narabe/` … ねこならべ(ゲーム。実験計画法の考え方が役に立つ)
 
 ## 教材を増やすとき
 

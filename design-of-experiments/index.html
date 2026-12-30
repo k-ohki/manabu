@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実験計画法 | manabu</title>
+<meta name="description" content="同じ回数の実験から、より多くを知る方法。まとめて変えるとよくわかる理由を、動かして理解する教材">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+b.l{color:var(--L)}b.r{color:var(--Rt)}b.f{color:var(--F)}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;min-height:4.6em}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px 0;font-weight:700;line-height:1.5}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.num td,.num th{text-align:right;padding:7px 18px}
+.bar i{display:block;height:20px;margin-top:4px;min-width:3px}
+.note{color:var(--sub);font-size:.95rem}
+footer{padding:80px 0 60px}
+.ctl label[hidden]{display:none}
+.btns button[aria-pressed=true]{background:var(--ink);color:#fff}
+ol.steps{padding-left:1.6em;max-width:40em}ol.steps li{margin:0 0 .7rem}
+@media(max-width:620px){
+.lab svg text{font-size:24px!important}.two{grid-template-columns:1fr}.two>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.1rem}
+#ev thead{display:none}#ev tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#ev td,#ev th{display:block;border:0;padding:2px 0}
+}
+
+.plan{width:auto;margin:10px auto}.plan th,.plan td{border:0;padding:3px 5px;text-align:center;vertical-align:middle;line-height:1.4}.plan thead th{border:0;font-size:.9rem}
+.tg{min-width:52px;min-height:40px;padding:4px 10px;border-color:var(--line);background:#fff;color:var(--sub)}
+.tg[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.tg:hover{background:#fff;color:var(--ink);border-color:var(--ink)}.tg[aria-pressed=true]:hover{background:var(--c);color:#fff}
+.plan .p{font-weight:900}.plan .m{color:var(--sub)}.ng{color:var(--F);font-weight:700}.zero{color:#74859a}
+.eqs{border-top:2px solid var(--ink);padding:12px 18px}.eqs p{margin:0;max-width:none;line-height:1.75}
+.mx{display:block;width:100%;border:0;text-align:left;padding:6px 18px;font-weight:700}.mx span{display:flex;justify-content:space-between}.mx em{font-style:normal;font-variant-numeric:tabular-nums}.mx i{display:block;height:12px;min-width:2px}
+.mx:hover,.mx[aria-pressed=true]{background:var(--Lbg);color:var(--ink)}
+.gwrap{padding:14px 8px}.gg{display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px;align-items:center;max-width:360px;margin:auto;font-size:.88rem;font-weight:700;text-align:center}
+.gc{display:grid;gap:3px}.gc button{padding:5px 0;min-height:36px;background:#fff}.gc .g0{border-color:var(--L);color:var(--L)}.gc .g1{border-color:var(--R);color:var(--Rt)}.gc button:hover{background:#eaf0f3}
+.walls{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-evenly;gap:10px;padding:8px 14px 14px}.walls small{display:block;text-align:center;font-weight:700;line-height:1.5}
+.wl{display:grid;grid-template-columns:repeat(3,24px);gap:3px}.wl i{height:24px;border:1px solid var(--line);background:#fff;font:700 14px/22px sans-serif;text-align:center;color:#fff}.wl .o{background:var(--L);border-color:var(--L)}.wl .x{background:var(--F);border-color:var(--F)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px 18px}.chips button{background:#fff;min-height:44px}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}.chips .out{opacity:.4;text-decoration:line-through}
+button:disabled{cursor:default}#hgo:disabled{opacity:.4;background:transparent;color:inherit}.chips button:disabled:hover{background:#fff;color:var(--ink)}
+.fit{width:auto}.fit th{white-space:nowrap}#ht th{font-size:.78rem;font-weight:400}#ht th.ng{font-weight:900}#bg{cursor:crosshair}
+@media(max-width:620px){.eqs{padding:10px 12px;font-size:.95rem}.num.fit td,.num.fit th{padding:7px 9px}#ht th,#ht td{padding:2px 3px;font-size:.72rem}#ht thead th{writing-mode:vertical-rl}}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>まとめて変えると、<wbr>よくわかる。</h1>
+<p>3つの荷物の重さを知りたいとします。ところが、はかりが安物です。何も載せなくても0を指さず、量るたびに10gほど、でたらめにくるいます。しかも、<b>量れるのは4回だけ</b>です。</p>
+<p>素直に考えれば、1回目は空のまま、残りの3回で1つずつ量ります。下の表が、その計画です。<b>荷物を載せたり降ろしたりして、3つとも誤差を減らしてください。</b>同じ4回で、もっと正確に量れます。</p>
+<div class="lab">
+<div class="scroll"><table class="plan" id="wt"></table></div>
+<svg id="wg" viewBox="0 0 640 200" role="img" aria-label="同じ計画を60回やり直したときの、重さの推定値の散らばり"></svg>
+<div class="read"><div><span><b class="l">荷物A</b>の誤差</span><strong id="w0"></strong></div><div><span><b class="r">荷物B</b>の誤差</span><strong id="w1"></strong></div><div><span><b class="f">荷物C</b>の誤差</span><strong id="w2"></strong></div></div>
+<div class="ctl"><div class="btns"><button id="wone">1つずつ量る計画に戻す</button><button id="wans">答えを見る</button></div></div>
+<p class="say" id="ws" aria-live="polite"></p>
+</div>
+<p class="note">点の1つ1つは、この計画で4回量り、連立方程式を解いて出した重さです。60回やり直した分を重ねています。縦の線が本当の重さです。</p>
+<h3>なぜ、同じ4回で差がつくのか</h3>
+<p>1つずつ量ると、荷物Aの重さは「Aを載せた回」と「空の回」の<b>2回だけ</b>で決まります。残りの2回は、Aについて何も教えてくれません。</p>
+<p>答えの計画では、どの荷物も2回載り、2回降りています。Aの重さは「載せた2回の平均」から「降ろした2回の平均」を引いて出します。<b>4回すべてが、Aのために働きます。</b>しかも同じ4回が、BのためにもCのためにも働きます。</p>
+<p class="key">1回の実験を、<wbr>1つの疑問だけに使うのは、<wbr>もったいない。</p>
+<p>荷物を「条件」に、重さを「結果への効き目」に読み替えると、これは料理にも、工場にも、薬の試験にも使える話になります。この読み替えを学問にしたものが、<b>実験計画法</b>です。</p>
+</header>
+
+<section id="cancel">
+<h2>ほかの条件は、<wbr>打ち消し合わせる</h2>
+<p>ホットケーキを厚く焼きたい。変えられるのは、<b class="l">牛乳</b>(少ない・多い)、<b class="r">火加減</b>(弱い・強い)、<b class="f">寝かせ</b>(なし・あり)の3つです。組み合わせは8通りありますが、焼けるのは4回だけです。</p>
+<p>まとめて変えると、心配なことがあります。牛乳を多くした回が、たまたま強火の回ばかりだったら、厚くなったのはどちらのおかげでしょうか。</p>
+<p>8つの玉が、8通りの焼き方です。<b>4つ選んで、下の3つの式から「混ざりもの」を消してください。</b></p>
+<div class="lab">
+<svg id="cb" viewBox="0 0 640 430" role="group" aria-label="8通りの条件を立方体の頂点に置いた図。玉に触れると選べる"></svg>
+<div class="eqs" id="ce"></div>
+<div class="ctl"><div class="btns"><button id="c0">全部はずす</button><button id="c1">牛乳を変えた回が強火に偏る例</button></div></div>
+<p class="say" id="cs" aria-live="polite"></p>
+</div>
+<p>壁と床に落ちているのは、選んだ玉の<b>影</b>です。床の影を見ると、高さ(寝かせ)の違いが消えて、牛乳と火加減の組み合わせだけが残ります。床の4か所に影が1つずつあれば、牛乳の多い側にも少ない側にも、弱火と強火が1回ずつ入っています。差をとると、火加減の効き目は両側で同じなので消えます。</p>
+<p>3つの面すべてで、影が4か所に1つずつ落ちる。これが<b>直交</b>している状態です。どの2つの条件を取り出しても、組み合わせに偏りがありません。</p>
+<p class="note">正解は2通りあります。どちらも、選んだ4つの玉を結ぶと正四面体になります。冒頭の荷物の答えも、実はこの形です。</p>
+<h3>条件が4つ以上になったら</h3>
+<p>4つの条件は4次元の立方体になり、描けません。でも困りません。確かめたかったのは玉の位置ではなく、<b>どの2つを取り出しても偏りがないこと</b>だからです。それなら、表を見て数えれば済みます。実験計画が図ではなく表で書かれるのは、このためです。</p>
+</section>
+
+<section id="twist">
+<h2>1つずつ変えると、<wbr>山頂を見落とす</h2>
+<p>誤差がなければ、1つずつ変えても構わないのでしょうか。今度は、くるいのない世界で試します。変えるのは、火の温度と焼き時間です。</p>
+<p><b>まず、時間は動かさずに、温度だけを動かして</b>一番厚くなるところを探してください。次に、温度をそこで止めて、時間だけを動かします。</p>
+<div class="lab">
+<svg id="tw" viewBox="0 0 640 380" role="img" aria-label="温度と時間の地図。試したところに点が残る"></svg>
+<div class="ctl">
+<label>火の温度<input type="range" id="tu" min="-150" max="150" value="110"><output id="tuo"></output></label>
+<label>焼き時間<input type="range" id="tv" min="-150" max="150" value="125"><output id="tvo"></output></label>
+<div class="btns"><button id="to">温度だけ→時間だけ、を自動で1周</button><button id="tm" aria-pressed="false">地図を見る</button><button id="tr">最初から</button></div>
+<label>条件どうしのからみ<input type="range" id="tk" min="0" max="95" step="5" value="90"><output id="tko"></output></label>
+</div>
+<div class="read"><div><span>いまの厚さ</span><strong id="t1"></strong></div><div><span>見つけた最高</span><strong id="t2"></strong></div><div><span>本当の最高</span><strong id="t3">40.0mm</strong></div></div>
+<p class="say" id="ts" aria-live="polite"></p>
+</div>
+<p>どちらを動かしても厚さが減るので、頂上に着いたと思ってしまいます。地図を見ると、そこは斜めに走る尾根の途中です。登るには、温度を上げながら時間を短くする必要があります。<b>両方を同時に変えないと、道が見つかりません。</b></p>
+<p>「からみ」を0にすると、山はまっすぐになり、1周で頂上に着きます。からみの正体は、こういうことです。</p>
+<div class="scroll"><table class="num fit"><thead><tr><th></th><th>短く焼く</th><th>長く焼く</th><th>長くした効き目</th></tr></thead>
+<tr><th>弱火</th><td>14mm</td><td>30mm</td><td><b class="l">+16mm</b></td></tr><tr><th>強火</th><td>32mm</td><td>12mm</td><td><b class="f">−20mm</b></td></tr></table></div>
+<p style="margin-top:1.2rem">「長く焼くと厚くなるか」という問いに、ひとことでは答えられません。火加減によって、効き目が逆になるからです。これを<b>交互作用</b>と呼びます。4つの組み合わせを全部試して、初めて見えるものです。</p>
+</section>
+
+<section id="price">
+<h2>回数を減らした代金は、<wbr>どこで払うのか</h2>
+<p>8通りを4回に減らしても、混ざりものは消せました。うますぎる話です。どこかで何かを失っているはずです。</p>
+<p>条件を1つ増やして確かめます。牛乳・火加減・寝かせの8通りを全部焼くことにして、そこへ4つめの条件、<b>ふた</b>(なし・あり)を足します。回数は8回のままです。<b>どの回でふたをするかを選んでください。</b></p>
+<div class="lab"><div class="two">
+<div class="scroll"><table class="plan" id="pt"></table></div>
+<div><div class="cap">「ふた」の差に混ざるもの</div><div id="pb"></div></div>
+</div>
+<p class="say" id="ps" aria-live="polite"></p>
+</div>
+<p>「牛乳×火加減」は、牛乳と火加減の交互作用です。2つが<b>同じ側</b>(両方−、または両方+)の回と、違う側の回を比べると出てきます。右の棒に触れると、その並びが表に出ます。ふたの並びとまったく同じなら、データの上では区別がつきません。</p>
+<p>この「見分けがつかない」状態を<b>交絡</b>と呼びます。上の7本の棒を<b>全部0にすることはできません</b>。8回の結果から取り出せる差は7種類までで、その7つはもう埋まっているからです。できるのは、どこに混ぜるかを選ぶことです。</p>
+<p class="key">減らした回数の代金は、<wbr>「見分けられない組」で払う。<wbr>払う先は、選べる。</p>
+<p>ふつうは、いちばん起こりそうにない「3つの条件が同時にからむ効果」に混ぜます。計画の質は、混ざる相手で3段階に分けて呼びます。</p>
+<div class="scroll"><table><thead><tr><th>分解能</th><th>1つの条件の効き目は</th><th>向いている場面</th></tr></thead>
+<tr><td>III</td><td>2つの条件のからみと混ざる</td><td>候補が多く、まず絞りたい</td></tr>
+<tr><td>IV</td><td>3つの条件のからみとだけ混ざる。ただし、2つのからみどうしは混ざる</td><td>効き目を確実に知りたい</td></tr>
+<tr><td>V</td><td>4つの条件のからみとだけ混ざる。2つのからみも見分けられる</td><td>からみまで知りたい</td></tr></table></div>
+<p class="note" style="margin-top:1rem">立方体から玉を4つ選んだ計画は、分解能IIIです。混ざりものの式に出していませんでしたが、牛乳の差には「火加減×寝かせ」がまるごと混ざっていました。</p>
+</section>
+
+<section id="nine">
+<h2>81通りを、<wbr>9回で済ませる</h2>
+<p>少ない・ふつう・多い、のように3段階で試したいこともあります。条件が4つなら、全部で3×3×3×3=81通りです。これを9回にします。</p>
+<p>牛乳を縦、火加減を横に置くと、9つのマスができます。1マスが1回の実験です。各マスに<b class="l">寝かせ</b>と<b class="r">ふた</b>の段階を入れて、<b>どの2つの条件の組み合わせも、9通りが1回ずつ</b>出るようにしてください。手ごわいパズルです。</p>
+<div class="lab"><div class="two">
+<div class="gwrap"><div class="gg" id="gg"></div></div>
+<div><div class="cap">2つの条件の組み合わせ <span id="gn"></span></div><div class="walls" id="gw"></div></div>
+</div>
+<div class="ctl"><div class="btns"><button id="g0">全部1に戻す</button><button id="g1">ヒント: 寝かせだけ完成</button><button id="g2">答えを見る</button></div></div>
+<p class="say" id="gs" aria-live="polite"></p>
+</div>
+<p>まず寝かせを、どの行にも、どの列にも、1・2・3が1つずつになるように並べます。これを<b>ラテン方格</b>と呼びます。ふたも同じように並べます。ただし、2枚を重ねたときに「1と1」「1と2」…の9組が全部違わなければなりません。</p>
+<p>この9回の表は<b>直交表L9</b>として知られています。試行錯誤は要りません。段階を0・1・2と数え、3になったら0に戻す足し算で作れます。</p>
+<ul><li>寝かせ = 牛乳 + 火加減</li><li>ふた = 牛乳 + 2×火加減</li></ul>
+<p>足し算の係数が違うので、2枚の並びは重なりません。</p>
+<h3>5つめの条件は入るか</h3>
+<p>入りません。数えるだけでわかります。9回の結果から取り出せる情報は9個。全体の平均に1個、3段階の条件1つにつき2個(ふつうとの差が2つ)使います。1+2×4=9で、使い切りです。実験の回数は、知りたい数より少なくできません。</p>
+</section>
+
+<section id="order">
+<h2>表の上から順に<wbr>やってはいけない</h2>
+<p>よい表ができました。上から順に焼きたくなりますが、ここに落とし穴があります。フライパンは、焼くたびに温まっていきます。</p>
+<p>牛乳の少ない回と多い回を4回ずつ焼きます。<b>この世界では、牛乳はまったく効きません。</b>正しい答えは0mmです。焼く順番の決め方を変えて、結果がどう見えるかを確かめてください。</p>
+<div class="lab">
+<svg id="og" viewBox="0 0 640 260" role="img" aria-label="焼いた順に並べた8回の厚さ"></svg>
+<div class="cap" style="padding-bottom:4px;border-top:1px solid var(--line)">同じやり方を300回くり返したときの「牛乳の効き目」</div>
+<svg id="oh" viewBox="0 0 640 150" role="img" aria-label="見かけの効き目の分布"></svg>
+<div class="ctl">
+<div class="btns" id="ob"><button data-o="0">表の順</button><button data-o="1">くじ引き</button><button data-o="2">2回ずつの組にして、組の中でくじ引き</button></div>
+<label>フライパンの温まり<input type="range" id="od" min="0" max="12" value="8"><output id="odo"></output></label>
+<div class="btns"><button id="or">もう一度焼く</button></div>
+</div>
+<div class="read"><div><span>今回の見かけの効き目</span><strong id="o1"></strong></div><div><span>300回の平均</span><strong id="o2"></strong></div><div><span>300回のばらつき</span><strong id="o3"></strong></div></div>
+<p class="say" id="os" aria-live="polite"></p>
+</div>
+<p>表の順では、効かない牛乳が、毎回「効いた」と出ます。何度くり返しても直りません。くじ引きにすると、温まりの影響は両側に散らばり、平均すれば消えます。これが<b>無作為化</b>です。</p>
+<p>くじ引きには、<b>自分が気づいていない原因まで散らしてくれる</b>という強みがあります。すでに気づいている原因なら、もっとよい手があります。続けて焼く2回を1組にすれば、組の中では温まり具合がほとんど同じです。これを<b>ブロック化</b>と呼びます。</p>
+<h3>2万人で失敗した実験</h3>
+<p>1930年、スコットランドのラナークシャーで、子ども約2万人が参加する実験が行われました。半分に毎日牛乳を飲ませ、体重と身長の伸びを比べたのです。ところが割り当ては、くじ引きだけでは決まりませんでした。釣り合いをとるために教師が手を加えられる仕組みで、栄養の足りない子が牛乳の側に多く入ったのです。</p>
+<p>翌年、統計学者のゴセット(筆名ステューデント)が、この問題を指摘しました。人数を増やすと、でたらめな誤差は減ります。<b>偏りは、2万人集めても減りません。</b></p>
+</section>
+
+<section id="half">
+<h2>よい質問は、<wbr>答えが半々に割れる</h2>
+<p>ここまでは、表を先に決めてから実験しました。結果を見てから次を決めると、もっと速くなることがあります。</p>
+<p>8つの材料のうち、<b>1つだけ</b>がホットケーキを厚くします。混ぜる材料を選んで焼くと、「厚くなった」「変わらない」のどちらかがわかります。できるだけ少ない回数で、当たりを見つけてください。</p>
+<div class="lab">
+<div class="chips" id="hc"></div>
+<div class="ctl"><div class="btns"><button id="hgo">選んだ材料を入れて焼く</button><button id="hr">新しい問題</button></div></div>
+<div class="read"><div><span>焼いた回数</span><strong id="h1"></strong></div><div><span>残る候補</span><strong id="h2"></strong></div><div><span>この1回で得る情報(平均)</span><strong id="h3"></strong></div></div>
+<p class="say" id="hs" aria-live="polite"></p>
+<div class="scroll"><table class="plan" id="ht"></table></div>
+</div>
+<p>残った候補の半分を入れると、答えは五分五分です。どちらに転んでも候補が半分に減り、3回で必ず見つかります。1つだけ入れると、たいてい「変わらない」と出ます。聞く前から予想がつく質問なので、教わることも少ないのです。</p>
+<p>この「教わる量」を測る単位が<b>ビット</b>です。五分五分の質問の答えが1ビット。8つから1つを選ぶには3ビット要るので、3回より速い方法はありません。</p>
+<p>3回で当てたら、下の表を縦に読んでください。材料ごとに、+と−の並びが全部違います。8つの材料に、3桁の名札をつけたのと同じです。そしてこの8種類の並びは、<b>3つの条件の8通りの組み合わせ</b>と同じものです。まとめて変える計画と、半々に割る質問は、同じ考えの表と裏でした。</p>
+<p class="note">1956年に統計学者リンドレーは、実験の値打ちを「どれだけ不確かさを減らすか」で測ることを提案しました。誤差が正規分布に従い、効き目が足し算で決まる場合、この物差しで最もよいのも、直交した計画です。</p>
+</section>
+
+<section id="bayes">
+<h2>計算機があれば、<wbr>1回ごとに計画を立て直せる</h2>
+<p>直交表には、もう1つの長所がありました。平均の引き算だけで答えが出るので、紙と鉛筆で足りたのです。計算が一瞬で終わるようになると、別の道が開けます。<b>1回焼くたびに、次に試すべき点を計算し直す</b>方法です。</p>
+<p>火の温度と厚さの関係を、何も知らずに探ります。青い帯は「これまでの結果からすると、本当の曲線はこのあたり」という見込みです。測った点のそばでは細く、離れると太くなります。<b>図に触れて、好きな温度で焼いてください。</b>頂上は40mmです。8回以内に、38mmを超えられるでしょうか。</p>
+<div class="lab">
+<svg id="bg" viewBox="0 0 640 360" role="group" aria-label="温度と厚さの見込み。触れた温度で焼く"></svg>
+<div class="ctl">
+<div class="btns"><button id="b1">計算機のおすすめで焼く</button><button id="b2" aria-pressed="false">本当の曲線を見る</button><button id="b3">新しい問題</button></div>
+<label>まだ知らない場所を<input type="range" id="bk" min="0" max="4" step="0.5" value="2"><output id="bko"></output></label>
+</div>
+<div class="read"><div><span>焼いた回数</span><strong id="q1"></strong></div><div><span>見つけた最高</span><strong id="q2"></strong></div><div><span>本当の最高</span><strong id="q3"></strong></div></div>
+<p class="say" id="bs" aria-live="polite"></p>
+</div>
+<p>おすすめの点は、「見込みの高さ」に「帯の太さ」を何割か足した値が一番大きいところです。よさそうな場所を攻めることと、知らない場所を調べることを、1つの数で天びんにかけています。スライダーを一番左にすると、知っている山の近くだけを掘り続け、別の山を見落とします。</p>
+<p>これが<b>ベイズ最適化</b>です。2017年にGoogleの研究者は、この方法でチョコチップクッキーの配合を探し、144回の実験を報告しました。評価の高い配合には、砂糖を大きく減らしたものや、唐辛子を入れたものがありました。</p>
+<h3>では、直交表は古くなったのか</h3>
+<p>使いどころが違います。1回ごとに立て直す方法は、結果がすぐ出て、順番に進められるときに強い方法です。畑の実験のように結果が出るまで半年かかるなら、まとめて植えるしかありません。変わらないこともあります。順番に進める実験ほど、時間とともに変わる原因が紛れ込みやすいので、くじ引きとブロックの考え方は、むしろ重要になります。</p>
+</section>
+
+<section id="use">
+<h2>自分の実験で使うなら</h2>
+<div class="scroll"><table><thead><tr><th>いまの状況</th><th>始め方</th></tr></thead>
+<tr><td>条件が2〜3個</td><td>2段階ずつの全組み合わせ(4回か8回)。からみも見える</td></tr>
+<tr><td>候補が5個以上あり、どれが効くか不明</td><td>減らした計画で絞る。効いたものだけ、からみを調べ直す</td></tr>
+<tr><td>効く条件はわかった。一番よい値を探したい</td><td>3段階以上で試すか、ベイズ最適化</td></tr>
+<tr><td>結果が毎回ばらつく</td><td>同じ条件も何回かくり返し、ばらつきの大きさを先に知る</td></tr></table></div>
+<p style="margin-top:1.4rem">どの場合も、やることは3つです。</p>
+<ol class="steps">
+<li><b>まとめて変える。</b>ただし、どの2つを取り出しても偏らないように。</li>
+<li><b>見分けられない組を、先に知っておく。</b>あとで驚かないために。</li>
+<li><b>順番はくじで決める。</b>気づいている原因は、組にして分ける。</li>
+</ol>
+<h3>遊びで試す</h3>
+<p><a href="../neko-narabe/">ねこならべ</a>は、人気の隠れた36匹のねこを、相手と交互に取り合うゲームです。人気は、種類・毛の色・かざりの3つの条件で決まります。同じ特徴のねこばかり選ぶと、何が人気なのか、いつまでも見分けられません。この教材の考え方が、そのまま効きます。</p>
+</section>
+
+<section id="evidence">
+<h2>この考えは、どこから来たのか</h2>
+<p>始まりは畑でした。土の肥え方は場所ごとに違い、結果が出るのは年に1度。1回の実験から、できるだけ多くを引き出す必要があったのです。</p>
+<table id="ev"><thead><tr><th>年</th><th>人</th><th>したこと</th></tr></thead>
+<tr><th>1782</th><td>オイラー</td><td>36人の士官の並べ方を問う。6×6では2枚のラテン方格がうまく重ならない、と予想した</td></tr>
+<tr><th>1919〜1926</th><td>フィッシャー</td><td>イギリスのロザムステッド農事試験場で、くじ引き、くり返し、ブロック化と、まとめて変える実験を広めた</td></tr>
+<tr><th>1944</th><td>ホテリング</td><td>複数の物をまとめて量ると正確になることを、冒頭のような「量り方の問題」として論じた</td></tr>
+<tr><th>1946〜1947</th><td>プラケットとバーマン、ラオ</td><td>少ない回数で多くの条件を調べる表と、直交表の一般理論を作った</td></tr>
+<tr><th>1956</th><td>リンドレー</td><td>実験の値打ちを、情報の量で測った</td></tr>
+<tr><th>1959〜1960</th><td>ボース、シュリカンデ、パーカー</td><td>重ねられる10×10のラテン方格を作り、オイラーの予想を広げた説を覆した。できないのは2×2と6×6だけだった</td></tr>
+</table>
+</section>
+
+<section id="limits">
+<h2>この説明が省いていること</h2>
+<p><b>数値はすべて作りものです。</b>ホットケーキの厚さも、温まり方も、考え方を示すための模型です。</p>
+<p><b>「効いた」と言い切る基準を扱っていません。</b>差が誤差より十分に大きいかどうかは、分散分析や信頼区間で判断します。くり返しのない計画では誤差の大きさ自体がわからないので、別の工夫が要ります。</p>
+<p><b>冒頭のはかりは、くるいの大きさが重さによらないとしています。</b>重いほどくるうはかりでは、まとめて載せる利点は小さくなります。</p>
+<p><b>ベイズ最適化の帯は、曲線のなめらかさを仮定して計算しています。</b>この仮定が外れると、おすすめも外れます。条件の数が多くなると、必要な回数も急に増えます。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-17/issue-4/On-Hotellings-Weighing-Problem/10.1214/aoms/1177730883.full">On Hotelling's Weighing Problem(ムード、1946年。量り方の問題)</a></li>
+<li><a href="https://repository.rothamsted.ac.uk/item/8v61q/the-arrangement-of-field-experiments">The Arrangement of Field Experiments(フィッシャー、1926年)</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9867657/">Student and the Lanarkshire milk experiment(牛乳の実験の再検討、2022年)</a></li>
+<li><a href="https://webspace.maths.qmul.ac.uk/r.a.bailey/biometrika.html">実験計画の歴史を論文でたどる一覧(ベイリー)</a></li>
+<li><a href="https://arxiv.org/abs/2505.15032">Orthogonal Arrays: A Review(直交表の総説)</a></li>
+<li><a href="https://arxiv.org/pdf/1907.00861">Thirty-six Officers and their Code(オイラーの問題とその後)</a></li>
+<li><a href="https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-27/issue-4/On-a-Measure-of-the-Information-Provided-by-an-Experiment/10.1214/aoms/1177728069.full">On a Measure of the Information Provided by an Experiment(リンドレー、1956年)</a></li>
+<li><a href="https://research.google/pubs/bayesian-optimization-for-a-better-dessert/">Bayesian Optimization for a Better Dessert(クッキーの実験、2017年)</a></li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+<script>
+const $=id=>document.getElementById(id), C={L:'#1c4fd6',R:'#c98600',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73',Lbg:'#c9d8f7',bg:'#e6edf0'};
+const COL=[C.L,C.R,C.F], sum=a=>a.reduce((x,y)=>x+y,0), mean=a=>sum(a)/a.length;
+const sgn=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1), pm=v=>v?'+':'−';
+const T=(x,y,t,ex='')=>`<text x="${x}" y="${y}" font-size="17" fill="${C.ink}" ${ex}>${t}</text>`;
+const Ln=(a,b,c,d,ex)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${ex}/>`;
+function rng(s){return()=>(s=s*16807%2147483647)/2147483647}
+const gauss=r=>Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(2*Math.PI*r());
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const press=(box,f)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',f(b)));
+// 描き直しても、キーボードの位置を失わない
+const paint=(el,h)=>{const k=el.contains(document.activeElement)&&document.activeElement.dataset.k;el.innerHTML=h;if(k)el.querySelector(`[data-k="${k}"]`)?.focus()};
+const hit=(el,f)=>{const g=e=>{const t=e.target.closest('[data-k]');if(t){e.preventDefault();f(t.dataset.k)}};el.addEventListener('click',g);el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[role=button]'))g(e)})};
+function inv(A){const n=A.length,M=A.map((r,i)=>[...r,...r.map((_,j)=>+(i===j))]);
+  for(let i=0;i<n;i++){let p=i;for(let k=i;k<n;k++)if(Math.abs(M[k][i])>Math.abs(M[p][i]))p=k;if(Math.abs(M[p][i])<1e-9)return null;[M[i],M[p]]=[M[p],M[i]];
+    const d=M[i][i];M[i]=M[i].map(x=>x/d);for(let k=0;k<n;k++)if(k!==i){const f=M[k][i];M[k]=M[k].map((x,j)=>x-f*M[i][j])}}
+  return M.map(r=>r.slice(n))}
+
+/* 1. 荷物 */
+{const ONE=[[0,0,0],[1,0,0],[0,1,0],[0,0,1]],BEST=[[1,0,0],[0,1,0],[0,0,1],[1,1,1]],NAME='ABC',W=[120,200,280];
+let P=ONE.map(r=>[...r]);const r0=rng(77),noise=Array.from({length:60},()=>[0,1,2,3].map(()=>10*gauss(r0)));
+function weigh(P){ // 計画の表から、推定の誤差と、推定に使う重みを出す
+  const X=P.map(r=>[1,...r]),XtX=[0,1,2,3].map(i=>[0,1,2,3].map(j=>sum(X.map(r=>r[i]*r[j])))),V=inv(XtX);
+  if(!V){ // 全部は決まらない。荷物ごとに、決まるかどうかを調べる
+    return [1,2,3].map(()=>null)}
+  return [1,2,3].map(i=>({sd:10*Math.sqrt(V[i][i]),w:X.map(r=>sum(r.map((x,j)=>V[i][j]*x)))}))}
+function draw(){
+  paint($('wt'),`<thead><tr><th></th>${[...NAME].map((n,i)=>`<th style="color:${['var(--L)','var(--Rt)','var(--F)'][i]}">荷物${n}</th>`).join('')}</tr></thead>`+P.map((r,i)=>`<tr><th>${i+1}回目</th>${r.map((v,j)=>`<td><button class="tg" data-k="${i}${j}" aria-pressed="${!!v}" aria-label="${i+1}回目 荷物${NAME[j]}" style="--c:${COL[j]}">${v?'載せる':'降ろす'}</button></td>`).join('')}</tr>`).join(''));
+  const E=weigh(P),X=g=>40+(g-80)*2.33;let s='';
+  for(let g=100;g<=320;g+=20)s+=Ln(X(g),8,X(g),168,`stroke="${C.line}"`)+(g%40?'':T(X(g),190,g+'g','text-anchor="middle"'));
+  E.forEach((e,i)=>{const y=34+i*54;if(!e)s+=T(320,y+6,'決められない','text-anchor="middle" fill-opacity=".6"');
+    else noise.forEach((n,k)=>{const x=X(W[i]+sum(n.map((z,q)=>z*e.w[q])));s+=`<circle cx="${Math.max(6,Math.min(634,x)).toFixed(1)}" cy="${y+(k*7%23)-11}" r="4" fill="${COL[i]}" fill-opacity=".5"/>`});
+    s+=Ln(X(W[i]),y-20,X(W[i]),y+20,`stroke="${C.ink}" stroke-width="3"`);$('w'+i).textContent=e?'±'+e.sd.toFixed(1)+'g':'わからない'});
+  $('wg').innerHTML=s;
+  const bad=E.some(e=>!e),mx=bad?99:Math.max(...E.map(e=>e.sd));
+  $('ws').textContent=bad?'この4回では、3つの重さを1通りに決められません。どの荷物も、載せる回と降ろす回の両方が必要です。同じ載せ方をくり返しても、新しいことはわかりません。':mx<10.01?'これが最良です。誤差は14.1gから10.0gになりました。1つずつ量る方法で同じ正確さを出すには、2倍の回数が要ります。':String(P)===String(ONE)?'1つずつ量る計画です。どの荷物も±14.1g。はかりのくるい(10g)より大きいのは、「空の回」のくるいも足されるからです。':`一番大きい誤差は±${mx.toFixed(1)}gです。3つとも±10.0gにできます。`}
+hit($('wt'),k=>{P[k[0]][k[1]]^=1;draw()});$('wone').onclick=()=>{P=ONE.map(r=>[...r]);draw()};$('wans').onclick=()=>{P=BEST.map(r=>[...r]);draw()};draw()}
+
+/* 2. 立方体と影 */
+{const N=['牛乳','火加減','寝かせ'],LV=[['少','多'],['弱','強'],['なし','あり']],CT=['var(--L)','var(--Rt)','var(--F)'];let S=new Set(['000','100']),last=null;
+const P=(a,b,c)=>[235+a*150+b*92,318-c*150-b*58];
+const poly=(q,ex)=>`<polygon points="${q.map(p=>P(...p).map(x=>x.toFixed(1)).join()).join(' ')}" ${ex}/>`;
+const A0=-.95,B1=1.75,C0=-.42; // 左の壁、奥の壁、床の位置
+const pt=[];for(let c=0;c<2;c++)for(let b=1;b>=0;b--)for(let a=0;a<2;a++)pt.push([a,b,c]);
+const mixOf=(R,i,j)=>{const h=R.filter(p=>p[i]),l=R.filter(p=>!p[i]);return h.length&&l.length?mean(h.map(p=>p[j]))-mean(l.map(p=>p[j])):null};
+function draw(){
+  const R=pt.filter(p=>S.has(p.join(''))),m=.38,q=.17;let s='';
+  const F=[[(u,v)=>[u,v,C0],0,1],[(u,v)=>[u,B1,v],0,2],[(u,v)=>[A0,u,v],1,2]];
+  F.forEach(([f,i,j])=>{s+=poly([f(-m,-m),f(1+m,-m),f(1+m,1+m),f(-m,1+m)],`fill="#fff" stroke="${C.line}" stroke-width="2"`);
+    s+=poly([f(.5,-m),f(.5,1+m)],`stroke="${C.line}" fill="none"`)+poly([f(-m,.5),f(1+m,.5)],`stroke="${C.line}" fill="none"`);
+    for(const u of[0,1])for(const v of[0,1]){const n=R.filter(p=>p[i]===u&&p[j]===v).length,[x,y]=P(...f(u,v));
+      s+=poly([...Array(20).keys()].map(k=>f(u+q*Math.cos(k*.3142),v+q*Math.sin(k*.3142))),n?`fill="${n>1?C.F:'#5f7185'}"`:`fill="none" stroke="${C.sub}" stroke-dasharray="4 4"`);
+      if(n>1)s+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${n}</text>`}});
+  if(last&&S.has(last)){const p=[...last].map(Number);[[p[0],p[1],C0],[p[0],B1,p[2]],[A0,p[1],p[2]]].forEach(w=>{const a=P(...p),b=P(...w);s+=Ln(...a,...b,`stroke="${C.ink}" stroke-width="2" stroke-dasharray="3 5"`)})}
+  for(const p of pt)for(const d of[0,1,2])if(!p[d]){const o=[...p];o[d]=1;s+=Ln(...P(...p),...P(...o),`stroke="${COL[d]}" stroke-width="3" stroke-opacity=".75"`)}
+  for(const p of pt){const [x,y]=P(...p),k=p.join(''),o=S.has(k);s+=`<g data-k="${k}" role="button" tabindex="0" aria-pressed="${o}" aria-label="${p.map((v,i)=>N[i]+LV[i][v]).join(' ')}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle cx="${x}" cy="${y}" r="${o?17:12}" fill="${o?C.ink:'#fff'}" stroke="${C.ink}" stroke-width="3"/></g>`}
+  const e=P(.5,-.0,0),t=(x,y,w,i,an)=>`<text x="${x}" y="${y}" font-size="17" font-weight="700" fill="${['#1c4fd6','#875800','#c21f62'][i]}" text-anchor="${an}">${w}</text>`;
+  s+=t(12,418,'床: 牛乳×火加減',0,'start')+t(628,300,'奥の壁: 牛乳×寝かせ',2,'end')+t(12,34,'左の壁: 火加減×寝かせ',1,'start');
+  paint($('cb'),s);
+  let bad=0;$('ce').innerHTML=[0,1,2].map(i=>{const o=[0,1,2].filter(j=>j!==i),c=o.map(j=>mixOf(R,i,j));if(c[0]===null){bad++;return `<p><b style="color:${CT[i]}">${N[i]}</b>の差 = <span class="ng">比べられない(片側しか焼いていない)</span></p>`}
+    if(c.some(x=>Math.abs(x)>1e-9))bad++;
+    return `<p><b style="color:${CT[i]}">${N[i]}</b>の差 = ${N[i]}の効き目${o.map((j,k)=>Math.abs(c[k])<1e-9?`<span class="zero"> + 0×${N[j]}</span>`:`<span class="ng"> ${c[k]<0?'−':'+'} ${+Math.abs(c[k]).toFixed(2)}×${N[j]}</span>`).join('')}</p>`}).join('');
+  $('cs').textContent=R.length>4?`${R.length}つ選んでいます。4つに減らしてください。`:R.length<4?`いま${R.length}つです。あと${4-R.length}つ選んでください。選んだ玉から伸びる点線の先に、影が落ちます。`:bad?'赤い字が、混ざりものです。影が2つ重なったところと、影のないところ(破線の丸)が手がかりになります。':'完成です。3つの差から、ほかの条件が消えました。どの面にも、影が1つずつ落ちています。'}
+hit($('cb'),k=>{S.has(k)?S.delete(k):S.add(k);last=k;draw()});$('c0').onclick=()=>{S.clear();last=null;draw()};$('c1').onclick=()=>{S=new Set(['000','001','110','101']);last=null;draw()};draw()}
+
+/* 3. 尾根 */
+{let U=1.1,V=1.25,K=.9,map=false,log=[],best=0;
+const f=(u,v,k=K)=>8+32*Math.exp(-3*(u*u+v*v+2*k*u*v)),X=u=>70+(u+1.5)*180,Y=v=>330-(v+1.5)*103;
+const shade=h=>{const t=(h-8)/32,a=[225,232,238],b=[227,154,0],c=[194,31,98];const [p,q,w]=t<.6?[a,b,t/.6]:[b,c,(t-.6)/.4];return `rgb(${p.map((x,i)=>Math.round(x+(q[i]-x)*w))})`};
+const deg=u=>Math.round(170+u*20),min=v=>(3+v).toFixed(1);
+function add(){const h=f(U,V),l=log[log.length-1];if(!l||Math.hypot(l[0]-U,l[1]-V)>.04)log.push([U,V,h]);if(log.length>400)log.shift();best=Math.max(best,h)}
+function draw(){let s='';
+  if(map){for(let i=0;i<54;i++)for(let j=0;j<31;j++){const u=-1.5+(i+.5)/18,v=-1.5+(j+.5)*3/31;s+=`<rect x="${70+i*10}" y="${(330-(j+1)*309/31).toFixed(1)}" width="10.5" height="10.500" fill="${shade(f(u,v))}"/>`}s+=`<path d="M${X(0)} ${Y(0)-13}l4 9h10l-8 6 3 10-9-6-9 6 3-10-8-6h10z" fill="#fff" stroke="${C.ink}" stroke-width="2"/>`}
+  else s+=`<rect x="70" y="21" width="540" height="309" fill="#fff"/>`;
+  s+=`<rect x="70" y="21" width="540" height="309" fill="none" stroke="${C.ink}" stroke-width="2"/>`;
+  log.forEach(([u,v,h])=>s+=`<circle cx="${X(u).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="5" fill="${shade(h)}" stroke="${C.ink}" stroke-opacity=".5"/>`);
+  s+=Ln(X(U),21,X(U),330,`stroke="${C.ink}" stroke-dasharray="4 6"`)+Ln(70,Y(V),610,Y(V),`stroke="${C.ink}" stroke-dasharray="4 6"`)+`<circle cx="${X(U)}" cy="${Y(V)}" r="11" fill="${shade(f(U,V))}" stroke="${C.ink}" stroke-width="4"/>`;
+  s+=T(70,354,'140℃')+T(610,354,'200℃','text-anchor="end"')+T(340,354,'温度','text-anchor="middle"')+T(60,38,'4.5分','text-anchor="end"')+T(60,330,'1.5分','text-anchor="end"');
+  $('tw').innerHTML=s;$('tu').value=U*100;$('tv').value=V*100;$('tuo').value=deg(U)+'℃';$('tvo').value=min(V)+'分';$('tko').value=K?K.toFixed(2):'なし';
+  $('t1').textContent=f(U,V).toFixed(1)+'mm';$('t2').textContent=best.toFixed(1)+'mm'}
+const say=t=>$('ts').textContent=t;
+function hint(){const h=f(U,V),top=h>39.5;
+  say(top?'頂上です。40mmに届きました。':'いまの厚さを見ながら、スライダーを動かしてください。通ったところに、厚さの色をした点が残ります。')}
+$('tu').oninput=e=>{U=e.target.value/100;add();draw();hint()};$('tv').oninput=e=>{V=e.target.value/100;add();draw();hint()};
+$('tk').oninput=e=>{K=e.target.value/100;log=[];best=0;add();draw();say(K?'山の形が変わりました。からみが強いほど、尾根は細く、斜めになります。':'からみのない山です。自動で1周させると、一度で頂上に着きます。')};
+$('to').onclick=()=>{const v0=V,u0=U,u1=Math.max(-1.5,Math.min(1.5,-K*V));for(let i=0;i<=20;i++){U=u0+(u1-u0)*i/20;add()}U=u1;const v1=Math.max(-1.5,Math.min(1.5,-K*U));for(let i=0;i<=20;i++){V=v0+(v1-v0)*i/20;add()}V=v1;add();draw();
+  const h=f(U,V);say(h>39.5?'頂上に着きました。':`温度を${deg(U)}℃に決め、時間を${min(V)}分に決めました。時間だけを動かしても、もう厚くなりません。でも、まだ${h.toFixed(1)}mmです。もう1周すると、少しだけ登ります。`)};
+$('tm').onclick=e=>{map=!map;e.currentTarget.setAttribute('aria-pressed',map);draw()};
+$('tr').onclick=()=>{U=1.1;V=1.25;log=[];best=0;add();draw();hint()};add();draw();hint()}
+
+/* 4. 交絡 */
+{const B=[];for(let i=0;i<8;i++)B.push([i>>2&1,i>>1&1,i&1]);const EF=[[0],[1],[2],[0,1],[0,2],[1,2],[0,1,2]],N=['牛乳','火加減','寝かせ'],nm=e=>e.map(i=>N[i]).join('×');
+let D=[0,0,0,0,1,1,1,1],sel=null;const col=e=>B.map(r=>e.reduce((s,i)=>s*(r[i]?1:-1),1));
+function draw(){const d=D.map(x=>x?1:-1),n=sum(D),mixv=EF.map(e=>{const c=col(e),h=c.filter((_,i)=>D[i]),l=c.filter((_,i)=>!D[i]);return n%8?(mean(h)-mean(l))/2:null}),sc=sel===null?null:col(EF[sel]);
+  paint($('pt'),`<thead><tr><th></th><th>牛乳</th><th>火加減</th><th>寝かせ</th><th>ふた</th>${sc?`<th>${nm(EF[sel])}</th>`:''}</tr></thead>`+B.map((r,i)=>`<tr><th>${i+1}</th>${r.map(v=>`<td class="${v?'p':'m'}">${pm(v)}</td>`).join('')}<td><button class="tg" data-k="d${i}" style="--c:${C.ink}" aria-pressed="${!!D[i]}" aria-label="${i+1}回目のふた">${pm(D[i])}</button></td>${sc?`<td class="${sc[i]>0?'p':'m'}">${pm(sc[i]>0)}</td>`:''}</tr>`).join(''));
+  paint($('pb'),EF.map((e,i)=>{const v=mixv[i],a=v===null?0:Math.abs(v);return `<button class="mx" data-k="${i}" aria-pressed="${sel===i}"><span>${nm(e)}<em>${v===null?'—':Math.round(a*100)+'%'}</em></span><i style="width:${a*100}%;background:${e.length===1?C.F:e.length===2?C.R:'#7c8ea0'}"></i></button>`}).join(''));
+  let t;const a=mixv.map(v=>Math.abs(v||0)>1e-9),same=mixv.findIndex(v=>Math.abs(Math.abs(v||0)-1)<1e-9);
+  if(!(n%8))t='ふたが、全部同じです。比べる相手がいないので、効き目はわかりません。';
+  else if(a[6]&&!a.slice(0,6).some(Boolean))t='見事です。混ざるのは「3つが同時にからむ効果」だけになりました。ふたをするのは、+が奇数個の回か、偶数個の回です。';
+  else if(same>=0&&same<3)t=`ふたの並びが「${nm(EF[same])}」と同じです。どちらのおかげで厚くなったのか、まったく見分けられません。`;
+  else if(same>=3)t=`ふたの並びが「${nm(EF[same])}」と同じです。1つずつの条件とは混ざりませんが、2つのからみをふたの手柄と取り違えます。もっとよい置き方があります。`;
+  else if(a.slice(0,3).some(Boolean))t='1つの条件の効き目(赤い棒)が混ざっています。まず、赤い棒を3本とも消してください。';
+  else t='赤い棒は消えました。次は、2つのからみ(黄色の棒)を消してください。';
+  $('ps').textContent=t}
+hit($('pt'),k=>{if(k[0]==='d'){D[k[1]]^=1;draw()}});hit($('pb'),k=>{sel=sel===+k?null:+k;draw()});draw()}
+
+/* 5. 9回の表 */
+{const O=()=>[0,1,2].map(()=>[0,0,0]),L=k=>[0,1,2].map(a=>[0,1,2].map(b=>(a+k*b)%3)),N=['牛乳','火','寝','ふた'];let G=[O(),O()];
+const lat=M=>[0,1,2].every(i=>new Set(M[i]).size===3&&new Set(M.map(r=>r[i])).size===3);
+function draw(){const R=[];for(let a=0;a<3;a++)for(let b=0;b<3;b++)R.push([a,b,G[0][a][b],G[1][a][b]]);
+  paint($('gg'),'<span></span>'+[1,2,3].map(x=>`<span>火${x}</span>`).join('')+[0,1,2].map(a=>`<span>牛乳${a+1}</span>`+[0,1,2].map(b=>`<div class="gc">${[0,1].map(w=>`<button data-k="${w}${a}${b}" class="g${w}" aria-label="牛乳${a+1} 火加減${b+1} の${['寝かせ','ふた'][w]}、いま${G[w][a][b]+1}">${['寝','ふた'][w]}${G[w][a][b]+1}</button>`).join('')}</div>`).join('')).join(''));
+  let c=0,h='';for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){h+=`<div><small>${N[i]}×${N[j]}</small><div class="wl">`;for(let v=2;v>=0;v--)for(let u=0;u<3;u++){const n=R.filter(r=>r[i]===u&&r[j]===v).length;c+=n>0;h+=`<i class="${n?n>1?'x':'o':''}">${n>1?n:''}</i>`}h+='</div></div>'}
+  $('gw').innerHTML=h;$('gn').textContent=`${c} / 54`;
+  $('gs').textContent=c===54?'完成です。6つの表のどのマスも、ちょうど1回ずつ。重なりも、空きもありません。':lat(G[0])&&lat(G[1])?'寝かせもふたも、行と列に1つずつ並びました。でも、寝かせとふたの組み合わせが重なっています。ふたを、逆の向きにずらしてみてください。':lat(G[0])?'寝かせは完成です。次は、ふた。':'数字に触れると、1→2→3と変わります。赤いマスは重なり、白いマスは空きです。まず、寝かせだけを考えてください。'}
+hit($('gg'),k=>{const [w,a,b]=[...k].map(Number);G[w][a][b]=(G[w][a][b]+1)%3;draw()});$('g0').onclick=()=>{G=[O(),O()];draw()};$('g1').onclick=()=>{G=[L(1),O()];draw()};$('g2').onclick=()=>{G=[L(1),L(2)];draw()};draw()}
+
+/* 6. 順番 */
+{let mode=0,drift=8,seed=1;const seq=m=>m===0?[0,0,0,0,1,1,1,1]:m===1?shuffle([0,0,0,0,1,1,1,1]):[0,1,2,3].flatMap(()=>shuffle([0,1]));
+let runs=null,cur=null;
+const make=()=>{const o=seq(mode);return {o,z:o.map(()=>gauss(Math.random))}},ys=r=>r.z.map((z,i)=>25+drift*i/7+z),eff=r=>{const y=ys(r);return mean(y.filter((_,i)=>r.o[i]))-mean(y.filter((_,i)=>!r.o[i]))};
+function fresh(){cur=make();runs=Array.from({length:300},make)}
+function draw(){const y=ys(cur),X=i=>70+i*74,Y=h=>225-(h-20)*10.500;let s='';
+  for(const h of[20,25,30,35])s+=Ln(40,Y(h),620,Y(h),`stroke="${C.line}"`)+T(34,Y(h)+6,h,'text-anchor="end"');
+  [0,1].forEach(k=>{const m=mean(y.filter((_,i)=>cur.o[i]===k));s+=Ln(40,Y(m),620,Y(m),`stroke="${COL[k]}" stroke-width="3" stroke-dasharray="8 6"`)});
+  y.forEach((h,i)=>{const k=cur.o[i];s+=k?`<rect x="${X(i)-11}" y="${Y(h)-11}" width="22" height="22" fill="${C.R}" stroke="#fff" stroke-width="2"/>`:`<circle cx="${X(i)}" cy="${Y(h)}" r="12" fill="${C.L}" stroke="#fff" stroke-width="2"/>`;s+=T(X(i),252,(i+1),'text-anchor="middle"')});
+  s+=`<circle cx="60" cy="16" r="8" fill="${C.L}"/>`+T(74,22,'牛乳が少ない')+`<rect x="322" y="8" width="16" height="16" fill="${C.R}"/>`+T(346,22,'牛乳が多い');$('og').innerHTML=s;
+  const E=runs.map(eff),B=Array(41).fill(0);E.forEach(e=>B[Math.max(0,Math.min(40,Math.round(e*2)+20))]++);const mx=Math.max(...B),Q=v=>320+v*29;s='';
+  B.forEach((n,i)=>{if(n)s+=`<rect x="${Q((i-20)/2)-6.500}" y="${118-n/mx*100}" width="13" height="${n/mx*100}" fill="#7c8ea0"/>`});
+  s+=Ln(20,118,620,118,`stroke="${C.ink}" stroke-width="2"`)+Ln(Q(0),8,Q(0),118,`stroke="${C.F}" stroke-width="3"`);[-10,-5,0,5,10].forEach(v=>s+=T(Q(v),140,(v>0?'+':v<0?'−':'')+Math.abs(v),'text-anchor="middle"'));$('oh').innerHTML=s;
+  const m=mean(E),sd=Math.sqrt(mean(E.map(e=>(e-m)**2)));$('o1').textContent=sgn(eff(cur))+'mm';$('o2').textContent=sgn(Math.abs(m)<.05?0:m)+'mm';$('o3').textContent='±'+sd.toFixed(1)+'mm';$('odo').value=drift+'mm';press($('ob'),b=>+b.dataset.o===mode);
+  $('os').textContent=!drift?'温まりがなければ、順番はどう決めても同じです。でも、温まりがないことを、実験の前に知る方法はありません。':['牛乳の多い回が、すべて後半に来ました。効き目に見えるものの正体は、フライパンの温まりです。','くじ引きです。1回ずつ見れば外れることもありますが、赤い線(正しい答えの0)を中心に散らばります。','隣どうしで比べるので、温まりの影響がほとんど残りません。中心は0のまま、ばらつきも小さくなりました。'][mode]}
+$('ob').onclick=e=>{const b=e.target.closest('button');if(b){mode=+b.dataset.o;fresh();draw()}};$('od').oninput=e=>{drift=+e.target.value;draw()};$('or').onclick=()=>{cur=make();draw()};fresh();draw()}
+
+/* 7. 半々 */
+{const M=['はちみつ','ヨーグルト','酢','塩','みりん','豆腐','マヨネーズ','炭酸水'];let win,left,S,log;
+const H=p=>p<=0||p>=1?0:-(p*Math.log2(p)+(1-p)*Math.log2(1-p));
+function reset(){win=Math.floor(Math.random()*8);left=[0,1,2,3,4,5,6,7];S=new Set();log=[];draw()}
+function draw(note){const done=left.length===1;paint($('hc'),M.map((m,i)=>`<button data-k="${i}" aria-pressed="${S.has(i)}" class="${left.includes(i)?'':'out'}" ${done?'disabled':''}>${m}</button>`).join(''));
+  const k=left.filter(i=>S.has(i)).length,b=H(k/left.length);$('h1').textContent=log.length+'回';$('h2').textContent=left.length+'個';$('h3').textContent=done?'—':b.toFixed(2)+'ビット';$('hgo').disabled=done||!S.size;
+  $('ht').innerHTML=log.length?`<thead><tr><th></th>${M.map((m,i)=>`<th class="${done&&i===win?'ng':''}">${m}</th>`).join('')}<th>結果</th></tr></thead>`+log.map((l,j)=>`<tr><th>${j+1}</th>${M.map((_,i)=>`<td class="${l.s.has(i)?'p':'m'}">${pm(l.s.has(i))}</td>`).join('')}<td style="white-space:nowrap">${l.up?'厚い':'同じ'}</td></tr>`).join(''):'';
+  $('hs').textContent=done?`当たりは「${M[win]}」。${log.length}回で見つけました。`+(log.length<=3?'':'毎回、残りの半分を入れれば、3回で必ず見つかります。'):S.size?(b>.999?'答えは五分五分。最も多くを教わる質問です。':b<.001?'答えはもう決まっています。焼いても、何もわかりません。':`残る${left.length}個のうち、${k}個を入れます。`):log.length?(log[log.length-1].up?'厚くなりました。':'変わりませんでした。')+'消えた材料は、候補から外れています。':'材料に触れて選んでください。いくつ選んでも構いません。'}
+hit($('hc'),k=>{k=+k;S.has(k)?S.delete(k):S.add(k);draw()});$('hgo').onclick=()=>{const up=S.has(win);log.push({s:S,up});left=left.filter(i=>S.has(i)===up);S=new Set();draw()};$('hr').onclick=reset;reset()}
+
+/* 8. ベイズ最適化 */
+{let F,D,show,k=2;const n=120,LS=.12,SC=11;
+function reset(){const b=[{c:.12+Math.random()*.25,w:.11,h:.65},{c:.62+Math.random()*.25,w:.08,h:1},{c:.4+Math.random()*.2,w:.08,h:.25}];if(Math.random()<.5)b.forEach(q=>q.c=1-q.c);
+  const g=x=>sum(b.map(q=>q.h*Math.exp(-((x-q.c)**2)/(2*q.w*q.w)))),mx=Math.max(...Array.from({length:501},(_,i)=>g(i/500)));F=x=>10+30*g(x)/mx;D=[];show=false;$('b2').setAttribute('aria-pressed',false);draw()}
+const ker=(a,b)=>Math.exp(-((a-b)**2)/(2*LS*LS));
+function belief(){if(!D.length)return()=>[20,SC];const V=inv(D.map((p,i)=>D.map((q,j)=>ker(p[0],q[0])+(i===j?1e-4:0)))),al=V.map(r=>sum(r.map((v,j)=>v*(D[j][1]-20))));
+  return x=>{const c=D.map(p=>ker(x,p[0]));return [20+sum(c.map((v,i)=>v*al[i])),SC*Math.sqrt(Math.max(0,1-sum(c.map((v,i)=>v*sum(V[i].map((w,j)=>w*c[j]))))))]}}
+const X=x=>56+x*560,Y=h=>300-(Math.max(0,Math.min(46,h)))*6;
+function next(){const f=belief();let b=-1e9,x=0;for(let i=0;i<=n;i++){const u=(i*53%(n+1))/n;if(D.some(p=>Math.abs(p[0]-u)<.012))continue;const [m,s]=f(u),v=m+k*s;if(v>b+1e-9){b=v;x=u}}return x}
+function draw(){const f=belief(),G=Array.from({length:n+1},(_,i)=>{const x=i/n;return [x,...f(x)]});let s=`<rect x="56" y="24" width="560" height="276" fill="#fff"/>`;
+  for(const h of[0,10,20,30,40])s+=Ln(56,Y(h),616,Y(h),`stroke="${C.line}"`)+T(48,Y(h)+6,h,'text-anchor="end"');
+  s+=`<path d="M${G.map(g=>X(g[0]).toFixed(1)+' '+Y(g[1]+2*g[2]).toFixed(1)).join('L')}L${[...G].reverse().map(g=>X(g[0]).toFixed(1)+' '+Y(g[1]-2*g[2]).toFixed(1)).join('L')}z" fill="${C.Lbg}"/><path d="M${G.map(g=>X(g[0]).toFixed(1)+' '+Y(g[1]).toFixed(1)).join('L')}" fill="none" stroke="${C.L}" stroke-width="3"/>`;
+  if(show)s+=`<path d="M${G.map(g=>X(g[0]).toFixed(1)+' '+Y(F(g[0])).toFixed(1)).join('L')}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-dasharray="7 6"/>`;
+  const nx=next();s+=Ln(X(nx),24,X(nx),300,`stroke="${C.F}" stroke-width="3" stroke-dasharray="3 5"`)+`<path d="M${X(nx)} 302l-9 15h18z" fill="${C.F}"/>`;
+  D.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="9" fill="${C.R}" stroke="#fff" stroke-width="3"/>`);
+  s+=T(56,342,'140℃')+T(616,342,'200℃','text-anchor="end"')+T(48,16,'mm','text-anchor="end"');$('bg').innerHTML=s;
+  const b=D.length?Math.max(...D.map(p=>p[1])):0;$('q1').textContent=D.length+'回';$('q2').textContent=D.length?b.toFixed(1)+'mm':'—';$('q3').textContent='40.0mm';$('bko').value=k===0?'見ない':k<2?'少し':k<3?'ほどほど':'よく見る';
+  $('bs').textContent=!D.length?'まだ何も知らないので、帯はどこも同じ太さです。赤い三角は、計算機のおすすめです。':b>38?`${D.length}回で38mmを超えました。頂上は、もうすぐそこです。`:D.length>=8?`${D.length}回焼きました。頂上はまだ見つかっていません。`:'焼いた点のそばで、帯が細くなりました。帯の太いところには、まだ何が隠れているかわかりません。'}
+const bake=x=>{D.push([x,F(x)]);draw()};
+$('bg').addEventListener('click',e=>{const r=$('bg').getBoundingClientRect(),x=((e.clientX-r.left)/r.width*640-56)/560;if(x>=0&&x<=1&&D.length<30)bake(x)});
+$('b1').onclick=()=>{if(D.length<30)bake(next())};$('b2').onclick=e=>{show=!show;e.currentTarget.setAttribute('aria-pressed',show);draw()};$('b3').onclick=reset;$('bk').oninput=e=>{k=+e.target.value;draw()};reset()}
+</script>
+</body>
+</html>
