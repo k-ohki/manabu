@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>結晶の対称性 | manabu</title>
+<meta name="description" content="回しても見分けがつかない、というだけで結晶の性質と育つ形が決まる理由を、動かして理解する教材">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+b.l{color:var(--L)}b.r{color:var(--Rt)}b.f{color:var(--F)}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;min-height:4.6em}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px 0;font-weight:700;line-height:1.5}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+pre{margin:0;padding:18px;overflow-x:auto;font:400 14.5px/1.75 ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;tab-size:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.num td,.num th{text-align:right;padding:7px 18px}
+.bar{padding:12px 18px 4px}.bar p{margin:0;line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:700;max-width:none}
+.bar i{display:block;height:20px;margin-top:4px;min-width:3px}
+.note{color:var(--sub);font-size:.95rem}
+[data-drag]{cursor:grab;touch-action:none}
+footer{padding:80px 0 60px}
+.ctl label[hidden]{display:none}
+.btns button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ops td,.ops th{padding:6px 10px;text-align:center;font-weight:400}.ops th:first-child{text-align:left;padding-left:18px}.ops thead th{font-weight:700}
+.ops .no{color:var(--F);font-weight:900}.ops .hit th,.ops .hit td{background:#fff;font-weight:700}
+.grid{border-collapse:separate;border-spacing:4px;width:auto;margin:14px auto}
+.grid td{border:0;min-width:56px;height:42px;padding:0 6px;text-align:center;vertical-align:middle;font-weight:700}
+.grid td.z{color:var(--sub);font-weight:400;opacity:.6}.grid th{border:0;padding:0 4px;font-weight:400;font-size:.85rem;color:var(--sub);text-align:center;vertical-align:middle}
+select{font:inherit;padding:6px 8px;border:2px solid var(--ink);background:#fff;color:var(--ink);width:100%;border-radius:0}
+.ctl label.sel{grid-template-columns:11em 1fr}
+ol.steps{padding-left:1.6em;max-width:40em}ol.steps li{margin:0 0 .7rem}
+@media(max-width:620px){
+.ctl label.sel{grid-template-columns:1fr}.ctl label.sel select{grid-column:1;grid-row:auto}
+.grid{border-spacing:3px;margin:12px auto}.grid td{min-width:43px;height:38px;padding:0 2px;font-size:.88rem}
+.lab>svg text{font-size:24px!important}.two{grid-template-columns:1fr}.two>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.1rem}
+#ev thead{display:none}#ev tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#ev td,#ev th{display:block;border:0;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>回しても同じ、<wbr>だけで決まる。</h1>
+<p>三角の模様が並んだ結晶の板があります。120度回すと、元とまったく見分けがつきません。この板に薄くろうを塗り、中心に熱い針を当てます。</p>
+<p>溶けたろうは、どんな形に広がるでしょうか。<b>先に予想を選んでから</b>、熱してください。</p>
+<div class="lab">
+<svg id="hero" viewBox="0 0 640 330" role="img" aria-label="三角の模様が並ぶ結晶の板。中心の針から、ろうが溶けた範囲が広がる"></svg>
+<div class="ctl">
+<div class="btns" id="hg"><button data-g="tri">三角形</button><button data-g="ell">楕円</button><button data-g="cir">円</button></div>
+<div class="btns"><button id="hgo">針で熱する</button></div>
+</div>
+<p class="say" id="hs" aria-live="polite"></p>
+</div>
+<p>結果は計算で出しています。ただし「3回なら円」とは、どこにも書いていません。熱が通る細い道を3方向に並べて、熱を少しずつ流しただけです。120度回すと3本の道は入れ替わるので、見分けがつかない以上、太さは3本とも同じにしてあります。</p>
+<p>この教材では、次の4つを順に解きます。なぜ三角の結晶から円が出るのか。同じ結晶なのに、円では済まない性質があるのはなぜか。結晶が育つ形も、同じ理屈で決まるのか。そして、外から見た形で中身がわかるのか。</p>
+</header>
+
+<section id="rule">
+<h2>性質とは、「押すと流れる」の規則</h2>
+<p>熱は、温度の坂に<b class="l">押されて</b><b class="r">流れます</b>。どちらも向きと大きさがあるので、矢印で描けます。結晶の性質とは、押す矢印を入れると流れる矢印が返ってくる、<b>その規則</b>のことです。</p>
+<p>結晶の中には、熱の通りやすい道が決まった方向に並んでいます。道の太さを変えて、2本の矢印と、ろうの溶け方を見てください。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap"><b class="l">押す向き</b>と<b class="r">流れる向き</b></div><svg id="rA" viewBox="0 0 320 300" role="img" aria-label="3方向の道と、押す矢印、流れる矢印"></svg></div>
+<div><div class="cap">ろうの溶けた範囲</div><svg id="rB" viewBox="0 0 320 300" role="img" aria-label="中心を熱したときに、ろうが溶けた範囲"></svg></div>
+</div>
+<div class="ctl">
+<label><b class="l">押す向き</b><input type="range" id="rf" min="0" max="360" step="5" value="75"><output id="rfo"></output></label>
+<label>横の道<input type="range" id="g0" min="10" max="100" step="5" value="100"><output id="g0o"></output></label>
+<label>右上がりの道<input type="range" id="g1" min="10" max="100" step="5" value="25"><output id="g1o"></output></label>
+<label>左上がりの道<input type="range" id="g2" min="10" max="100" step="5" value="25"><output id="g2o"></output></label>
+<div class="btns" id="rb"><button data-v="100,25,25">横だけ太い</button><button data-v="100,60,15">ばらばら</button><button data-v="60,60,60">3方向とも同じ</button></div>
+</div>
+<p class="say" id="rs" aria-live="polite"></p>
+</div>
+<p>わかることが2つあります。</p>
+<p><b>押した向きに、まっすぐ流れるとは限りません。</b>太い道があると、流れはそちらへ引っぱられます。点線は、押す矢印を1周させたときに流れの先端が通る跡です。いつも楕円になります。</p>
+<p><b>規則は足し算に従います。</b>2つの押し方を足せば、流れも足し算になります。だから、向きの違う2回の実験の答えがわかれば、残りのすべての向きの答えは計算できます。この事実を、すぐあとで使います。</p>
+<p class="note">3方向の道を同じ太さにすると、押す向きと流れる向きがいつもそろい、ろうは円になります。でも、なぜでしょうか。道の具体的な姿を知らなくても、答えは出せます。</p>
+</section>
+
+<section id="turn">
+<h2>まるごと回すと、何がわかるか</h2>
+<p>ここからは、結晶の中身を<b>知らない</b>ことにします。1回だけ実験して、押す矢印と流れる矢印の組を手に入れました。左の図です。</p>
+<p>次に、結晶も、押す装置も、流れも、まるごと回します。実験室に特別な向きはないので、流れも同じだけ回った結果になるはずです。右の図を回してみてください。</p>
+<div class="lab">
+<svg id="tu" viewBox="0 0 640 320" role="img" aria-label="左は元の実験、右は結晶と矢印をまるごと回した実験"></svg>
+<div class="ctl">
+<label>まるごと回す<input type="range" id="ta" min="0" max="360" step="5" value="40"><output id="tao"></output></label>
+<div class="btns" id="tn"><button data-n="2">180°で重なる結晶</button><button data-n="3">120°で重なる結晶</button><button data-n="4">90°で重なる結晶</button></div>
+<div class="btns"><button id="tnext">次に重なるところまで回す</button></div>
+</div>
+<p class="say" id="ts" aria-live="polite"></p>
+</div>
+<p>模様がぴったり重なった瞬間、右の図の意味が変わります。</p>
+<ol class="steps">
+<li>右の結晶は、元の結晶と見分けがつかない。つまり、<b>同じ結晶</b>である。</li>
+<li>すると右の図は、「同じ結晶を、<b>別の向きに</b>押した実験」とも読める。</li>
+<li>その答えは、もう図に描いてある。実験は1回しかしていないのに、別の向きの答えが手に入った。</li>
+</ol>
+<p class="key">対称性とは、<wbr>答えをただでコピーできる権利である。</p>
+<p>式にすると「回してから押す」と「押してから回す」が同じ答えになる、ということです。これを<b>ノイマンの原理</b>と呼びます。新しい自然法則ではありません。「実験室に特別な向きはない」と「見分けがつかないなら同じもの」の2つを合わせただけです。</p>
+</section>
+
+<section id="copy">
+<h2>だから、三角の結晶から円が出る</h2>
+<p>コピーした答えと、さっきの足し算を組み合わせます。1回目の実験の答えは、わからないので<b>好きに決めてください</b>。オレンジの矢印の先を動かせます。</p>
+<div class="lab">
+<svg id="co" viewBox="0 0 640 340" role="img" aria-label="1回目の実験の答え、対称性でコピーした答え、そこから計算した任意の向きの答え"></svg>
+<div class="ctl">
+<div class="btns" id="cn"><button data-n="3">120°で重なる結晶</button><button data-n="4">90°で重なる結晶</button><button data-n="2">180°で重なる結晶</button></div>
+<label>1回目の答えの向き<input type="range" id="j1a" min="-60" max="60" step="5" value="20"><output id="j1ao"></output></label>
+<label>1回目の答えの強さ<input type="range" id="j1l" min="30" max="130" step="5" value="75"><output id="j1lo"></output></label>
+<label id="j2aL">2回目の答えの向き<input type="range" id="j2a" min="-60" max="60" step="5" value="-15"><output id="j2ao"></output></label>
+<label id="j2lL">2回目の答えの強さ<input type="range" id="j2l" min="30" max="130" step="5" value="40"><output id="j2lo"></output></label>
+<label><b class="f">調べたい向き</b><input type="range" id="ct" min="0" max="360" step="5" value="65"><output id="cto"></output></label>
+</div>
+<div class="read"><div><span>必要な実験</span><strong id="cr1"></strong></div><div><span>この向きの流れの強さ</span><strong id="cr2"></strong></div><div><span>押す向きとのずれ</span><strong id="cr3"></strong></div></div>
+<p class="say" id="cs" aria-live="polite"></p>
+</div>
+<p>120度の結晶では、1回目の答えを<b>どう決めても</b>跡は円になります。仕組みはこうです。1回目の押す矢印と、120度回したコピー。この2本を足し合わせれば、平面のどの向きでも作れます。流れのほうも、同じ割合で足せばよい。流れの組は、押す組をひとまとめに回して伸び縮みさせただけなので、足した結果も、同じだけ回って同じだけ伸び縮みします。どの向きでも、強さとずれが同じ。つまり円です。</p>
+<p>180度の結晶では、そうなりません。コピーで手に入るのは「逆に押せば逆に流れる」だけです。それは足し算の規則から、もともと知っていました。<b>新しい情報がゼロ</b>なので、2回目の実験が必要になり、楕円が許されます。</p>
+<p class="key">三角の結晶が三角の答えを出さないのは、<wbr>「押す→流れる」の規則が単純すぎて、<wbr>三角を表せないから。</p>
+<h3>残った「ずれ」はどうなるか</h3>
+<p>円になっても、流れがいつも斜めにずれる可能性は残っています。模様が鏡に映しても同じなら、これも消えます。鏡の線に沿って押したとき、流れが右にずれるなら、鏡の中では左にずれます。同じ結晶なので、両方が正しくなければなりません。ずれはゼロです。</p>
+<p class="note">鏡映を持たない結晶では、対称性だけからは、ずれを禁止できません。フォークトは1903年に燐灰石とドロマイトでこのずれを調べました。熱の流れでは見つからず、のちにオンサーガーが、時間の向きに関する別の理由で消えることを示しました。</p>
+</section>
+
+<section id="press">
+<h2>同じ結晶でも、円では済まない性質がある</h2>
+<p>熱では、三角の結晶も四角の結晶も同じ円でした。では、違いは現れないのでしょうか。今度は、結晶を両側から<b>つぶして</b>みます。</p>
+<p>プラスの原子が、マイナスの原子にばねでつながっています。つぶすと、中心のプラスは、ばねがつり合う位置へ動きます。プラスとマイナスの中心がずれたら、電気の偏りが生まれます。これが圧電性です。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap">120°で重なる結晶</div><svg id="p3" viewBox="0 0 320 300" role="img" aria-label="中心のプラス原子を3つのマイナス原子が囲む"></svg></div>
+<div><div class="cap">90°で重なる結晶</div><svg id="p4" viewBox="0 0 320 300" role="img" aria-label="中心のプラス原子を4つのマイナス原子が囲む"></svg></div>
+</div>
+<div class="ctl">
+<label>つぶす ⇔ 引っぱる<input type="range" id="ps" min="-35" max="35" value="25"><output id="pso"></output></label>
+<label>力をかける向き<input type="range" id="pa" min="0" max="180" step="5" value="90"><output id="pao"></output></label>
+</div>
+<p class="say" id="pm" aria-live="polite"></p>
+</div>
+<p>右では、どの向きにつぶしても偏りが出ません。右の結晶は、180度回しても同じです。このことだけで説明がつきます。</p>
+<ol class="steps">
+<li>つぶす力は、向かい合う2本の矢印。180度回しても<b>変わらない</b>。</li>
+<li>電気の偏りは、1本の矢印。180度回すと<b>逆を向く</b>。</li>
+<li>同じ結晶を同じようにつぶしたのに、答えが逆向き。両方が正しいのは、偏りがゼロのときだけ。</li>
+</ol>
+<p>左の結晶は、180度回すと上下が逆になり、別物に見えます。だからこの論法が使えず、偏りが許されます。</p>
+<h3>禁止されるかどうかは、矢印を数えればわかる</h3>
+<p>3次元では、180度回す代わりに、すべてを中心の反対側へ移す操作(<b>反転</b>)で考えます。反転しても同じ結晶では、次のようになります。</p>
+<div class="scroll"><table>
+<thead><tr><th>性質</th><th>入れるもの</th><th>出てくるもの</th><th>反転しても同じ結晶では</th></tr></thead>
+<tr><td>熱の流れ</td><td>矢印(逆になる)</td><td>矢印(逆になる)</td><td>両方が逆になり、つじつまが合う。許される</td></tr>
+<tr><td>硬さ</td><td>つぶす力(同じ)</td><td>変形(同じ)</td><td>許される</td></tr>
+<tr><td>圧電性</td><td>つぶす力(同じ)</td><td>矢印(逆になる)</td><td><b class="f">ゼロ</b></td></tr>
+<tr><td>焦電性</td><td>温度の変化(同じ)</td><td>矢印(逆になる)</td><td><b class="f">ゼロ</b></td></tr>
+</table></div>
+<p style="margin-top:1.2rem" class="note">左の図でもう1つ。力の向きを30度回すと、偏りの矢印は逆まわりに60度回ります。奇妙に見えますが、力を120度回したときには偏りも120度回る(逆まわりに240度と同じ)ので、対称性とは矛盾しません。</p>
+</section>
+
+<section id="average">
+<h2>3次元の結晶を、まとめて計算する</h2>
+<p>実際の結晶では、押す向きも流れる向きも3方向あり、規則は数の表になります。対称性を満たす表を作る簡単な方法があります。<b>でたらめな表を、対称操作のすべてで回して、平均する</b>だけです。</p>
+<div class="lab">
+<div class="ctl" style="border-top:0">
+<label class="sel">結晶<select id="vg"></select></label>
+<div class="btns" id="vp"></div>
+<label>平均した操作の数<input type="range" id="vn" min="1" max="6" value="6"><output id="vno"></output></label>
+<div class="btns"><button id="vr">でたらめな数を引き直す</button></div>
+</div>
+<div class="scroll" id="vt" style="border-top:2px solid var(--ink)"></div>
+<div class="read"><div><span>対称操作</span><strong id="v1"></strong></div><div><span>独立な数</span><strong id="v2"></strong></div><div><span>対称性がないとき</span><strong id="v3"></strong></div></div>
+<p class="say" id="vs" aria-live="polite"></p>
+</div>
+<p>操作の数を1に戻してから、少しずつ増やしてください。ばらばらだった色がそろい、いくつかの欄が0になります。数を引き直しても、<b>同じ色の並びと0の位置は変わりません</b>。それが対称性の決めた部分で、残りの数の大きさは、実験で測るしかない部分です。</p>
+<p>なぜ平均でよいのでしょうか。対称操作は、続けて行ってもまた対称操作です。だから、平均した表をもう一度回しても、足す順番が入れ替わるだけで、合計は変わりません。このように「続けて行っても仲間から出ない操作の集まり」を<b>群</b>と呼びます。群論が必要になるのは、この性質が計算を閉じてくれるからです。</p>
+<p class="note">探してみてください。反転しても同じ、というわけではないのに、圧電性がすべて0になる結晶が、32種類の中に1つだけあります。(ヒント: 立方晶の中)</p>
+</section>
+
+<section id="grow">
+<h2>結晶が育つ形も、同じ理屈で決まる</h2>
+<p>「まるごと回す」の話に、熱も電気も必要ありませんでした。使ったのは、<b>原因が見分けられないなら、結果も同じ</b>ということだけです。だから、もっと広く使えます。</p>
+<p>結晶の成長では、原因が2つあります。<b class="l">結晶そのもの</b>と、<b class="r">まわりの環境</b>です。片方だけが同じに見えても足りません。両方が同じに見える操作だけが、できた形に残ります。</p>
+<div class="lab">
+<div class="two">
+<div><svg id="gr" viewBox="0 0 320 320" role="img" aria-label="種から育った結晶の断面と、成長の縞"></svg></div>
+<div class="scroll"><table class="ops"><thead><tr><th>操作</th><th><b class="l">結晶</b></th><th><b class="r">環境</b></th><th><b class="f">形</b></th></tr></thead><tbody id="go"></tbody></table></div>
+</div>
+<div class="ctl">
+<div class="btns" id="ge"><button data-e="still">静かな溶液</button><button data-e="one">片側から流す</button><button data-e="two">両側から流す</button><button data-e="spin">流れの中で結晶を回す</button></div>
+<label>流れが来る向き<input type="range" id="gp" min="0" max="355" step="5" value="25"><output id="gpo"></output></label>
+<div class="btns"><button id="gs">種から育てる</button></div>
+</div>
+<p class="say" id="gm" aria-live="polite"></p>
+</div>
+<p>右の表の「結晶」と「環境」は、先に理屈で書いたものです。「形」は、育った図形を実際に回したり裏返したりして、重なるかを調べた結果です。<b>両方が ○ の行では、形も必ず ○</b> になります。これが<b>キュリーの原理</b>です。</p>
+<p>流れの向きを 0°、25°、45° と変えてください。鏡の線と流れがそろったときだけ、その鏡映が生き残ります。「種から育てる」を押して、<b>育っている途中で流れを変える</b>と、縞の形が途中から変わります。結晶は、育った環境を記録しています。</p>
+<p>「結晶を回す」では、流れが片側からなのに、対称な形へ戻ります。回っている結晶から見れば、流れはあらゆる向きから順に来るので、平均すると環境に向きがなくなるからです。結晶を引き上げて育てる装置で、結晶を回転させる理由の1つがこれです。</p>
+<p class="note">○ が2つでなくても、形がたまたま重なることはあります。原理が約束するのは「少なくともこれだけは残る」という下限です。</p>
+</section>
+
+<section id="inside">
+<h2>外の形から、中身はわかるのか</h2>
+<p>逆向きに使ってみます。静かな環境で育った結晶なら、外の形には、中身の対称性が必ず残っています。ただし、<b>外の形のほうが対称に見えすぎる</b>ことがあります。</p>
+<p>黄鉄鉱は、みごとな立方体に育ちます。立方体は、面の中心の軸で90度回しても重なります。では中身も、90度で重なるのでしょうか。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap">元の結晶</div><svg id="q1" viewBox="0 0 320 290" role="img" aria-label="条線のある立方体"></svg></div>
+<div><div class="cap">回した結晶</div><svg id="q2" viewBox="0 0 320 290" role="img" aria-label="回したあとの立方体"></svg></div>
+</div>
+<div class="ctl">
+<div class="btns" id="qb"><button data-q="90">縦の軸で90°</button><button data-q="180">縦の軸で180°</button><button data-q="120">対角線の軸で120°</button></div>
+<div class="btns"><button id="qs">面のすじを見る</button></div>
+</div>
+<p class="say" id="qm" aria-live="polite"></p>
+</div>
+<p>黄鉄鉱の面には、細かいすじ(条線)が入っていることがあります。すじの向きは、面ごとに決まっています。90度回すと、輪郭は重なるのに、すじが食い違います。<b>重ならない証拠が1つあれば、その対称性は中身にない</b>と言い切れます。</p>
+<p>輪郭が重なることは、証拠としては弱いのです。食い違いを探すほうが、中身に迫れます。薬品で面にできる小さなくぼみ(エッチピット)や、圧電性の有無も、同じ役目をします。</p>
+<h3>群論は、分類のためか、中身を知るためか</h3>
+<p>どちらも結果です。土台にあるのは、「見分けがつかない操作の集まり」が決まれば、まだ調べていない答えまで決まる、ということです。だから32種類に分ける意味があり、だから外の形から中身を絞り込めます。</p>
+</section>
+
+<section id="break">
+<h2>この論法が破れるとき</h2>
+<p>薄い定規を、真上からまっすぐ押します。左右を区別するものは何もありません。それなら、定規はまっすぐのままのはずです。</p>
+<div class="lab">
+<svg id="bk" viewBox="0 0 640 290" role="img" aria-label="上から押された定規。強く押すと左右のどちらかに曲がる"></svg>
+<div class="ctl">
+<label>押す強さ<input type="range" id="bf" min="0" max="200" step="5" value="140"><output id="bfo"></output></label>
+<div class="btns"><button id="b1">もう一度押す</button><button id="b100">100回押す</button></div>
+</div>
+<div class="read" style="grid-template-columns:1fr 1fr"><div><span>左に曲がった</span><strong id="bl"></strong></div><div><span>右に曲がった</span><strong id="br"></strong></div></div>
+<p class="say" id="bm" aria-live="polite"></p>
+</div>
+<p>強く押すと、どちらかに曲がります。原因は対称なのに、結果は対称ではありません。論法のどこが壊れたのでしょうか。</p>
+<p>壊れたのは「結果は1つに決まる」という、口に出していなかった前提です。左も右も、同じ原因から起こりえます。このとき対称なのは、1回の結果ではなく、<b>起こりうる結果の全体</b>です。100回押すと、左右はほぼ半々になります。</p>
+<p>溶液から最初の結晶が生まれるときも同じです。溶液はどの向きも同じなのに、生まれた結晶は決まった向きを持ちます。どの向きになるかは、偶然の揺らぎが選びます。</p>
+</section>
+
+<section id="code">
+<h2>コードで確かめる</h2>
+<p>最初の「ろう」と「道」の図は、次の関数で計算しています。下に表示しているのは、このページで<b>実際に動いているコードそのもの</b>です。「円」も「楕円」も「対称性」も出てきません。</p>
+<div class="lab"><pre id="src" tabindex="0" aria-label="モデルのコード"></pre></div>
+<p>押す向きを変えながら、流れの強さとずれを測ります。3本の道が同じときだけ、どの向きでも同じ値になります。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th>押す向き</th><th>3本とも同じ: 強さ</th><th>ずれ</th><th>横だけ太い: 強さ</th><th>ずれ</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section id="evidence">
+<h2>何が、この話を事実にしたのか</h2>
+<p>ろうの実験は、実際に行われたものです。1847年、フランスのセナルモンが、結晶の薄板にろうを塗り、中心の穴から熱しました。水晶を軸に<b>垂直</b>に切った板では円。軸に<b>平行</b>に切った板では楕円で、縦横の比は <b>1.31</b> でした。</p>
+<p>現在の測定では、水晶の熱の伝わりやすさは、軸に平行な向きで 11.3、垂直な向きで 6.5(W/m·K)です。溶けた範囲の縦横比は、この比の平方根になります。√(11.3 ÷ 6.5) = <b>1.32</b>。170年以上前のろうの跡と、ほぼ同じ値です。</p>
+<table id="ev">
+<thead><tr><th>年</th><th>人</th><th>確かになったこと</th></tr></thead>
+<tr><th>1847</th><td>セナルモン</td><td>熱の広がり方は、結晶の対称性に従って円か楕円になる</td></tr>
+<tr><th>1880</th><td>ピエール・キュリーと兄ジャック</td><td>水晶などをつぶすと電気が生じる(圧電性)。どの結晶をどう切れば出るかを、対称性から絞り込んだ</td></tr>
+<tr><th>1894</th><td>ピエール・キュリー</td><td>結晶の話を、原因と結果の一般的な話に広げた</td></tr>
+<tr><th>1903</th><td>フォークト</td><td>対称性が許しても、実際には現れない「ずれ」がある。許されることと、起こることは違う</td></tr>
+</table>
+</section>
+
+<section id="limits">
+<h2>この説明が省いていること</h2>
+<p><b>弱く押す場合に限っています。</b>足し算の規則は、押す力が小さいときの近似です。強く押せば規則は複雑になり、三角の結晶が円でない答えを出すこともあります。</p>
+<p><b>原子のずらしは数えていません。</b>結晶の対称操作には、原子1つ分より小さくずらす動きを含むものがあります。手で触れる大きさの性質には、そのずれは効きません。だから230種類の空間群ではなく、32種類の点群で足ります。</p>
+<p><b>鏡に映した世界でも法則が同じ、と仮定しています。</b>原子核の崩壊などに関わる弱い力では、これが成り立ちません。ここで扱った性質では、その影響は無視できます。また、磁石になる結晶では、時間を逆にする操作も合わせて考える必要があります。</p>
+<p><b>成長の図は、面ごとの速さを仮に決めた模型です。</b>流れに向いた面が速く育つとしていますが、実際の速さは溶液や温度で変わります。形の対称性についての結論は、この仮定の細部によりません。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://arxiv.org/pdf/1005.2119">Thermal conductivity through the nineteenth century(セナルモンの実験と1.31の値)</a></li>
+<li><a href="https://www.doitpoms.ac.uk/tlplib/anisotropy/thermal.php">Anisotropic thermal conductivity(DoITPoMS、水晶の熱伝導率と、ろうの実験)</a></li>
+<li><a href="https://fondationlouisdebroglie.org/AFLB-193/CURIE.TEX2.pdf">キュリーの1894年の論文(フランス語)</a></li>
+<li><a href="https://core.ac.uk/download/33753023.pdf">Which Curie's Principle?(原理の読み方についての議論)</a></li>
+<li><a href="https://eudml.org/doc/58542">フォークトの1903年の論文(書誌情報)</a></li>
+<li><a href="https://courses.physics.ucsd.edu/2019/Fall/physics210b/PhysRev.37.405.pdf">オンサーガーの1931年の論文</a></li>
+<li><a href="https://sketchfab.com/3d-models/striated-cube-of-pyrite-pyritohedral-symmetry-e954b0a00da9431ba74f6f39e689527d">条線のある黄鉄鉱の3Dモデル</a></li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script id="model">
+// 熱の道: 向き(度)と、通りやすさ g
+const paths = (a, b, c) => [{ deg: 0, g: a }, { deg: 60, g: b }, { deg: 120, g: c }];
+
+// 押す矢印 [x, y] を入れると、流れる矢印が返る
+function flow(roads, [x, y]) {
+  let fx = 0, fy = 0;
+  for (const { deg, g } of roads) {
+    const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180);
+    const along = x * c + y * s;   // 押す力のうち、この道に沿う分
+    fx += g * along * c;           // その分だけ、道に沿って流れる
+    fy += g * along * s;
+  }
+  return [fx, fy];
+}
+
+// ろうの板: 点が三角格子に並び、3方向の隣とだけ熱をやりとりする
+class Plate {
+  constructor(a, b, c, n = 60) {
+    this.g = [a, b, c]; this.n = n; this.w = 2 * n + 1;
+    this.t = new Float64Array(this.w * this.w);
+    this.next = [1, this.w, this.w - 1];     // 横、右上、左上の隣
+    this.dt = 0.15 / Math.max(a, b, c);
+  }
+  step() {
+    const { t, w, g, next, dt } = this, u = t.slice();
+    for (let j = 1; j < w - 1; j++) for (let i = 1; i < w - 1; i++) {
+      const p = j * w + i; let d = 0;
+      for (let k = 0; k < 3; k++) d += g[k] * (t[p + next[k]] + t[p - next[k]] - 2 * t[p]);
+      u[p] = t[p] + dt * d;
+    }
+    u[(w * w - 1) / 2] = 1;                  // 中心の針は、いつも熱い
+    this.t = u;
+  }
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), C={L:'#1c4fd6',R:'#c98600',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73',Lb:'#c9d8f7',Rb:'#f8e2b2'};
+const rad=d=>d*Math.PI/180, dir=(d,l=1)=>[l*Math.cos(rad(d)),l*Math.sin(rad(d))], ang=([x,y])=>Math.atan2(y,x)*180/Math.PI, len=v=>Math.hypot(...v);
+const wrap=d=>{d=((d+180)%360+360)%360-180;return d===-180?180:d};
+const deg=d=>(Math.round(d)<0?'−':'')+Math.abs(Math.round(d))+'°';
+const num=(x,n=2)=>{const s=Math.abs(x).toFixed(n);return (x<0&&+s!==0?'−':'')+s};
+const line=(x1,y1,x2,y2,c,w=2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const circ=(x,y,r,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" ${ex}/>`;
+const text=(x,y,s,ex='')=>`<text x="${x}" y="${y}" font-size="16" fill="${C.ink}" ${ex}>${s}</text>`;
+const poly=(p,ex)=>`<path d="M${p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}Z" ${ex}/>`;
+// 数学の向き(上が正)の矢印 (dx,dy) を (x,y) から描く
+function arrow(x,y,dx,dy,c,w=6,ex=''){
+  const l=Math.hypot(dx,dy); if(l<.5) return '';
+  const h=Math.min(w*2.6,l*.6), ux=dx/l, uy=-dy/l, X=x+dx, Y=y-dy, bx=X-ux*h, by=Y-uy*h, s=h*.52;
+  return `<g ${ex}>`+line(x,y,bx+ux,by+uy,c,w)+`<path fill="${c}" d="M${X} ${Y}L${bx-uy*s} ${by+ux*s}L${bx+uy*s} ${by-ux*s}Z"/></g>`;
+}
+const on=(id,f)=>$(id).addEventListener('input',f);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const press=(box,key,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===String(v)));
+// f(0→1) を ms かけて動かす。同じ名前の動きは、前のものを止める
+const runs={};
+function play(name,ms,f,end=()=>{}){
+  cancelAnimationFrame(runs[name]); if(still){f(1);end();return}
+  let t0=0;const tick=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/ms);f(k);if(k<1)runs[name]=requestAnimationFrame(tick);else{runs[name]=0;end()}};
+  runs[name]=requestAnimationFrame(tick);
+}
+const dragTip=(svg,el,cx,cy,f)=>{const mv=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());f([p.x-cx,cy-p.y])};
+  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);mv(e)};el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))mv(e)}};
+
+/* ろうの板: 溶けた範囲の輪郭を、温度から測る */
+const MELT=.04, REACH=34;
+function outline(p){
+  const {t,w,n}=p,at=(x,y)=>{const v=y/(Math.sqrt(3)/2)+n,u=x-y/Math.sqrt(3)+n,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,q=j*w+i;
+    return (1-a)*(1-b)*t[q]+a*(1-b)*t[q+1]+(1-a)*b*t[q+w]+a*b*t[q+w+1]};
+  return Array.from({length:72},(_,k)=>{const [c,s]=dir(k*5);let r=0,a=1,b=1;
+    while(r<44){b=at(c*(r+.5),s*(r+.5));if(b<MELT)break;a=b;r+=.5}
+    return r+.5*(a-MELT)/Math.max(1e-9,a-b)});
+}
+const ratio=r=>Math.max(...r)/Math.min(...r);
+function melt(name,g,draw,end=()=>{},instant=false){
+  cancelAnimationFrame(runs[name]);runs[name]=0;
+  const p=new Plate(...g),more=n=>{for(let i=0;i<n;i++)p.step();const r=outline(p);return Math.max(...r)>=REACH?[r,true]:[r,false]};
+  if(instant||still){let r,ok=false;while(!ok)[r,ok]=more(40);draw(r);end(r);return}
+  const tick=()=>{const [r,ok]=more(16);draw(r);if(ok){runs[name]=0;end(r)}else runs[name]=requestAnimationFrame(tick)};tick();
+}
+const blob=(r,cx,cy,s)=>poly(r.map((v,k)=>{const [x,y]=dir(k*5,v*s);return [cx+x,cy-y]}),`fill="${C.Lb}" stroke="${C.L}" stroke-width="3"`);
+
+/* 1. 導入 */
+{
+  const cx=320,cy=165,R=152; let g='tri',shape=null,done=false;
+  let tris='';for(let j=-5;j<=5;j++)for(let i=-8;i<=8;i++){const x=(i+j/2)*36,y=j*36*.866;if(Math.hypot(x,y)<R-14&&(i||j))
+    tris+=poly([90,210,330].map(a=>{const [u,v]=dir(a,9);return [cx+x+u,cy-y-v]}),`fill="${C.ink}" opacity=".5"`)}
+  const guess={tri:[90,210,330].map(a=>dir(a,150)),ell:Array.from({length:60},(_,k)=>{const [x,y]=dir(k*6);return [130*x,70*y]}),cir:Array.from({length:60},(_,k)=>dir(k*6,105))};
+  const name={tri:'三角形',ell:'楕円',cir:'円'};
+  function draw(){
+    $('hero').innerHTML=circ(cx,cy,R,`fill="${C.Rb}" stroke="${C.ink}" stroke-width="2"`)+(shape?blob(shape,cx,cy,3.1):'')+tris
+      +poly(guess[g].map(([x,y])=>[cx+x,cy-y]),`fill="none" stroke="${C.F}" stroke-width="3" stroke-dasharray="8 6"`)+circ(cx,cy,6,`fill="${C.F}"`);
+    press($('hg'),'g',g);
+  }
+  $('hg').onclick=e=>{const v=e.target.dataset.g;if(!v)return;g=v;if(!done)$('hs').textContent=`予想は${name[g]}(点線)。「針で熱する」で確かめてください。`;draw()};
+  $('hgo').onclick=()=>{done=false;$('hs').textContent='ろうが溶けていきます。';melt('hero',[1,1,1],r=>{shape=r;draw()},r=>{done=true;
+    $('hs').textContent=`${g==='cir'?'予想どおり、':''}円でした。いちばん長い半径と短い半径の比は ${ratio(r).toFixed(2)}。模様は三角なのに、三角の気配はありません。`})};
+  $('hs').textContent='いまの予想は三角形(点線)。変えるなら、下から選んでください。';draw();
+}
+
+/* 2. 道と流れ */
+{
+  const cx=160,cy=150;let shape=null;
+  function arrows(){
+    const g=[0,1,2].map(k=>+$('g'+k).value/100),f=+$('rf').value,J=flow(paths(...g),dir(f)),S=80;
+    let h='';g.forEach((v,k)=>{const [x,y]=dir(k*60,132);h+=line(cx-x,cy+y,cx+x,cy-y,C.line,3+v*20)});
+    h+=poly(Array.from({length:72},(_,k)=>{const [x,y]=flow(paths(...g),dir(k*5));return [cx+x*S,cy-y*S]}),`fill="none" stroke="${C.R}" stroke-width="2" stroke-dasharray="5 5"`);
+    const [a,b]=dir(f,125);
+    $('rA').innerHTML=h+arrow(cx,cy,a,b,C.L,7)+arrow(cx,cy,J[0]*S,J[1]*S,C.R,9)+circ(cx,cy,5,`fill="${C.ink}"`);
+    $('rfo').textContent=deg(f);g.forEach((v,k)=>$('g'+k+'o').textContent=v.toFixed(2));
+    return Math.abs(wrap(ang(J)-f));
+  }
+  function plate(){$('rB').innerHTML=`<path fill="${C.Rb}" d="M0 0h320v300H0z"/>`+(shape?blob(shape,cx,cy,3.7):'')+circ(cx,cy,5,`fill="${C.F}"`)}
+  function say(){const o=arrows(),q=shape?ratio(shape):1;
+    $('rs').textContent=(o<.5?'この向きでは、押した向きにまっすぐ流れます。':`押した向きから ${Math.round(o)}° ずれて流れます。`)+(runs.plate?'':q<1.02?'ろうは円に溶け、どの向きも区別がありません。':`ろうは楕円に溶け、長い半径は短い半径の ${q.toFixed(2)} 倍です。`)}
+  const redo=inst=>melt('plate',[0,1,2].map(k=>+$('g'+k).value/100),r=>{shape=r;plate();},say,inst);
+  on('rf',say);[0,1,2].forEach(k=>on('g'+k,()=>{redo(false);say()}));
+  $('rb').onclick=e=>{const v=e.target.dataset.v;if(!v)return;v.split(',').forEach((x,k)=>$('g'+k).value=x);redo(false);say()};
+  redo(true);
+}
+
+/* n回で重なる模様。L字は裏表と向きの目印 */
+const L0=[[52,-9],[96,-9],[96,5],[66,5],[66,27],[52,27]];
+const motif=(cx,cy,n,rot,ex)=>Array.from({length:n},(_,k)=>{const [c,s]=dir(rot+k*360/n);return poly(L0.map(([x,y])=>[cx+x*c-y*s,cy-(x*s+y*c)]),ex)}).join('');
+
+/* 3. まるごと回す */
+{
+  let n=3;const F=0,J=25;
+  function draw(){
+    const a=+$('ta').value,m=a%(360/n)===0,put=(cx,r)=>{const [fx,fy]=dir(F+r,122),[jx,jy]=dir(J+r,84);return arrow(cx,150,fx,fy,C.L,7)+arrow(cx,150,jx,jy,C.R,8)+circ(cx,150,5,`fill="${C.ink}"`)};
+    $('tu').innerHTML=line(320,0,320,320,C.line,1.5)+motif(160,150,n,45,`fill="${C.ink}" opacity=".55"`)+put(160,0)
+      +motif(480,150,n,45,`fill="none" stroke="${C.sub}" stroke-width="1.5" stroke-dasharray="4 4"`)+motif(480,150,n,45+a,`fill="${m?C.F:C.ink}" opacity=".55"`)+put(480,a)
+      +text(160,308,'元の実験','text-anchor="middle"')+text(480,308,m?'模様が重なった':'模様がずれている',`text-anchor="middle" font-weight="700" style="fill:${m?C.F:C.ink}"`);
+    $('tao').textContent=deg(a);press($('tn'),'n',n);
+    $('ts').textContent=!m?'模様がずれているので、結晶の向きが違うとわかります。まだ、元の実験とは別の話です。'
+      :a%360===0?'1周して元に戻りました。これは元の実験そのものなので、新しい答えは得られません。'
+      :`結晶は元と見分けがつきません。押す矢印だけが ${a}° 回っています。つまり「同じ結晶を ${a}° の向きに押したら、こう流れる」という答えが、実験なしで手に入りました。`;
+  }
+  on('ta',()=>{cancelAnimationFrame(runs.turn);draw()});
+  $('tn').onclick=e=>{const v=e.target.dataset.n;if(v){cancelAnimationFrame(runs.turn);n=+v;draw()}};
+  $('tnext').onclick=()=>{const q=360/n,a=+$('ta').value%360,b=(Math.floor(a/q)+1)*q;play('turn',900,k=>{$('ta').value=k===1?b:a+(b-a)*k;draw()})};
+  draw();
+}
+
+/* 4. 答えをコピーして足す */
+{
+  let n=3;const cx=320,cy=170,S=115,s=$('co');
+  s.innerHTML=`<g id="cog"></g>${circ(0,0,24,'id="cj1" fill="transparent" data-drag')}${circ(0,0,24,'id="cj2" fill="transparent" data-drag')}`;
+  const turn=([x,y],d)=>{const [c,q]=dir(d);return [x*c-y*q,x*q+y*c]};
+  function draw(){
+    const J1=dir(+$('j1a').value,+$('j1l').value/100),st=n===2?90:360/n,F1=[1,0],F2=dir(st),J2=n===2?dir(90+ +$('j2a').value,+$('j2l').value/100):turn(J1,st);
+    // 調べたい向き = a×F1 + b×F2。流れも同じ割合で足す
+    const ans=d=>{const [x,y]=dir(d),b=y/F2[1],a=x-b*F2[0];return {a,b,J:[a*J1[0]+b*J2[0],a*J1[1]+b*J2[1]]}};
+    const t=+$('ct').value,r=ans(t),A=(v,c,w,ex)=>arrow(cx,cy,v[0]*S,v[1]*S,c,w,ex);
+    let h=poly(Array.from({length:72},(_,k)=>{const j=ans(k*5).J;return [cx+j[0]*S,cy-j[1]*S]}),`fill="${C.Rb}" fill-opacity=".45" stroke="${C.R}" stroke-width="2" stroke-dasharray="6 5"`);
+    for(let k=1;k<n;k++){const q=k*360/n;h+=A(dir(q,1.2),C.L,4,'opacity=".35"')+A(turn(J1,q),C.R,5,'opacity=".5"')}
+    if(n===2)h+=A(dir(90,1.2),C.L,6)+A(J2,C.R,8);
+    h+=A([1.2,0],C.L,6)+A(J1,C.R,8)+A(dir(t,1.2),C.F,4,'opacity=".55"')+A(r.J,C.F,7)+circ(cx,cy,5,`fill="${C.ink}"`);
+    [[24,C.L,'押す'],[52,C.R,'流れる'],[80,C.F,'調べた向き']].forEach(([y,c,l])=>h+=line(18,y,42,y,c,7)+text(50,y+6,l));
+    $('cog').innerHTML=h;
+    $('cj1').setAttribute('cx',cx+J1[0]*S);$('cj1').setAttribute('cy',cy-J1[1]*S);
+    $('cj2').setAttribute('cx',cx+J2[0]*S);$('cj2').setAttribute('cy',cy-J2[1]*S);$('cj2').style.display=n===2?'':'none';
+    $('j2aL').hidden=$('j2lL').hidden=n!==2;
+    $('j1ao').textContent=deg($('j1a').value);$('j1lo').textContent=num($('j1l').value/100);$('j2ao').textContent=deg($('j2a').value);$('j2lo').textContent=num($('j2l').value/100);$('cto').textContent=deg(t);
+    $('cr1').textContent=n===2?'2回':'1回';$('cr2').textContent=num(len(r.J));$('cr3').textContent=deg(wrap(ang(r.J)-t));press($('cn'),'n',n);
+    $('cs').textContent=`${t}°の向き = ${num(r.a)} ×(1回目)${r.b<-.004?' − ':' + '}${num(Math.abs(r.b))} ×(${n===2?'2回目':'コピー'})。`
+      +(n===2?'向きを変えると、強さもずれも変わります。コピーが役に立たないので、跡は楕円です。':'調べたい向きを変えても、強さとずれは変わりません。跡は円です。');
+  }
+  ['j1a','j1l','j2a','j2l','ct'].forEach(i=>on(i,draw));
+  $('cn').onclick=e=>{const v=e.target.dataset.n;if(v){n=+v;draw()}};
+  const set=(k,base)=>v=>{const [x,y]=[v[0]/S,v[1]/S];$(k+'a').value=wrap(ang([x,y])-base);$(k+'l').value=len([x,y])*100;draw()};
+  dragTip(s,$('cj1'),cx,cy,set('j1',0));dragTip(s,$('cj2'),cx,cy,set('j2',90));
+  draw();
+}
+
+/* 5. つぶす */
+{
+  // 中心の原子は、隣とのばねがつり合う位置へ動く。e: 隣の向き
+  function shift(es,s,n){let x=0,y=0;es.forEach(d=>{const [a,b]=dir(d),q=a*n[0]+b*n[1];x+=s*q*q*a;y+=s*q*q*b});return [x*2/es.length,y*2/es.length]}
+  function one(id,es,s,a){
+    const cx=160,cy=150,l=78,n=dir(a),u=shift(es,s,n),X=cx+u[0]*l,Y=cy-u[1]*l;let h='';
+    const at=es.map(d=>{const [x,y]=dir(d,l),q=(x*n[0]+y*n[1])*s;return [cx+x+q*n[0],cy-y-q*n[1]]});
+    if(Math.abs(s)>.004)[1,-1].forEach(k=>{const L=22+Math.abs(s)*70,o=s<0?142:142-L,q=s<0?-1:1;h+=arrow(cx+k*n[0]*o,cy-k*n[1]*o,k*q*n[0]*L,k*q*n[1]*L,C.L,8)});
+    h+=at.map(p=>line(X,Y,p[0],p[1],C.sub,4)).join('')+at.map(p=>circ(...p,21,`fill="${C.Lb}" stroke="${C.L}" stroke-width="2"`)+line(p[0]-8,p[1],p[0]+8,p[1],C.L,3)).join('');
+    h+=circ(cx,cy,17,`fill="none" stroke="${C.sub}" stroke-width="1.5" stroke-dasharray="3 3"`)+circ(X,Y,17,`fill="${C.Rb}" stroke="${C.R}" stroke-width="2"`)+line(X-7,Y,X+7,Y,'#875800',3)+line(X,Y-7,X,Y+7,'#875800',3);
+    $(id).innerHTML=h+arrow(cx,cy,u[0]*l*5,u[1]*l*5,C.F,7);return u;
+  }
+  function draw(){
+    // 右へ動かすと「つぶす」から「引っぱる」へ
+    const v=+$('ps').value/100,a=+$('pa').value,u=one('p3',[90,210,330],v,a);one('p4',[0,90,180,270],v,a);
+    $('pso').textContent=Math.abs(v)<.004?'なし':v<0?'つぶす':'引く';$('pao').textContent=deg(a);
+    $('pm').textContent=Math.abs(v)<.004?'力をかけていません。どちらも、プラスとマイナスの中心が一致しています。':`左では、プラスが ${deg(((ang(u)%360)+360)%360)} の向きへずれ、電気の偏り(赤い矢印)が生まれました。右では、ばねの引っぱり合いがいつも打ち消し合い、中心は動きません。`;
+  }
+  $('ps').value=-25;on('ps',draw);on('pa',draw);draw();
+}
+
+/* 6. 平均して表を作る */
+{
+  const mul=(A,B)=>A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j])), eq=(A,B)=>A.every((r,i)=>r.every((v,j)=>Math.abs(v-B[i][j])<1e-6));
+  const D=(a,b,c)=>[[a,0,0],[0,b,0],[0,0,c]], Z=(d,z=1)=>{const [c,s]=dir(d);return [[c,-s,0],[s,c,0],[0,0,z]]};
+  const G={i:D(-1,-1,-1),x:D(1,-1,-1),y:D(-1,1,-1),z:D(-1,-1,1),X:D(-1,1,1),Y:D(1,-1,1),M:D(1,1,-1),4:Z(90),6:Z(60),3:Z(120),q:Z(-90,-1),d:[[0,0,1],[1,0,0],[0,1,0]]};
+  // 記号, 生成元, 例
+  const list={'三斜晶':['1||','-1|i|微斜長石'],'単斜晶':['2|y|ショ糖','m|Y|','2/m|yi|石膏'],'直方晶(斜方晶)':['222|zx|','mm2|XY|異極鉱','mmm|XYM|かんらん石'],
+    '正方晶':['4|4|','-4|q|','4/m|4M|灰重石','422|4x|','4mm|4X|チタン酸バリウム(室温)','-42m|qx|KDP','4/mmm|4MX|ルチル'],
+    '三方晶':['3|3|','-3|3i|ドロマイト','32|3x|水晶','3m|3X|トルマリン','-3m|3xi|方解石'],
+    '六方晶':['6|6|','-6|3M|','6/m|6M|燐灰石','622|6x|高温型の水晶','6mm|6X|窒化ガリウム','-6m2|3MX|','6/mmm|6MX|マグネシウム'],
+    '立方晶':['23|zxd|塩素酸ナトリウム','m-3|zxdi|黄鉄鉱','432|4d|','-43m|qd|ヒ化ガリウム','m-3m|4di|食塩']};
+  const groups=[];$('vg').innerHTML=Object.entries(list).map(([s,a])=>`<optgroup label="${s}">`+a.map(t=>{const [n,g,ex]=t.split('|');
+    const ops=[D(1,1,1)];for(let k=0;k<ops.length;k++)for(const c of g){const p=mul(ops[k],G[c]);if(!ops.some(o=>eq(o,p)))ops.push(p)}
+    groups.push({n,ops,ex,s});return `<option value="${groups.length-1}">${ex?ex+' ':''}(${n.replace(/-(\d)/g,'$1\u0305')})</option>`}).join('')+'</optgroup>').join('');
+  const V=[[0,0],[1,1],[2,2],[1,2],[0,2],[0,1]], tr=R=>R[0][0]+R[1][1]+R[2][2], s2=R=>(tr(R)**2+tr(mul(R,R)))/2;
+  // r: 添字の数, sym: 入れ替えてよい添字, chi: 独立な数を数えるための跡
+  const P={heat:{l:'熱の流れ',r:2,R:3,K:3,sym:[[1,0]],at:(a,b)=>[a,b],chi:s2},
+    pyro:{l:'焦電性',r:1,R:3,K:1,sym:[],at:a=>[a],chi:tr},
+    piezo:{l:'圧電性',r:3,R:3,K:6,sym:[[0,2,1]],at:(a,b)=>[a,...V[b]],f:b=>b>2?2:1,chi:R=>tr(R)*s2(R)},
+    elas:{l:'硬さ(弾性)',r:4,R:6,K:6,sym:[[1,0,2,3],[0,1,3,2],[2,3,0,1]],at:(a,b)=>[...V[a],...V[b]],chi:R=>(s2(R)**2+s2(mul(R,R)))/2}};
+  const ix=a=>a.reduce((s,d)=>s*3+d,0), digits=(k,r)=>Array.from({length:r},(_,i)=>Math.floor(k/3**(r-1-i))%3);
+  function rotate(T,R,r){for(let p=0;p<r;p++){const st=3**(r-1-p),U=new Float64Array(T.length);
+    for(let k=0;k<T.length;k++){const d=Math.floor(k/st)%3,b=k-d*st;for(let e=0;e<3;e++)U[k]+=R[d][e]*T[b+e*st]}T=U}return T}
+  const count=(ops,p)=>Math.round(ops.reduce((s,R)=>s+P[p].chi(R),0)/ops.length);
+  let kind='piezo',base;
+  function dice(){const p=P[kind];base=new Float64Array(3**p.r).map(()=>Math.random()*18-9);
+    for(let q=0;q<3;q++)p.sym.forEach(s=>{const o=base.slice();for(let k=0;k<o.length;k++){const d=digits(k,p.r);base[k]=(o[k]+o[ix(s.map(i=>d[i]))])/2}})
+    if(kind==='elas')base=base.map(v=>v*1.8)}
+  function average(ops,k){const p=P[kind],S=new Float64Array(base.length);for(let i=0;i<k;i++)rotate(base,ops[i],p.r).forEach((v,j)=>S[j]+=v/k);return S}
+  $('vp').innerHTML=Object.entries(P).map(([k,p])=>`<button data-p="${k}">${p.l}</button>`).join('');
+  function draw(){
+    const g=groups[+$('vg').value],k=+$('vn').value,N=g.ops.length,p=P[kind],T=average(g.ops,k),seen=[];let h='<table class="grid">',zero=0;
+    if(p.K>1)h+='<tr><th></th>'+Array.from({length:p.K},(_,b)=>`<th>${b+1}</th>`).join('')+'</tr>';
+    for(let a=0;a<p.R;a++){h+=`<tr><th>${a+1}</th>`;for(let b=0;b<p.K;b++){const v=T[ix(p.at(a,b))]*(p.f?p.f(b):1),m=Math.abs(v);
+      if(m<1e-9){h+='<td class="z">0</td>';zero++;continue}
+      let c=seen.findIndex(s=>[1,2,.5].some(q=>Math.abs(m-s*q)<1e-7));if(c<0)c=seen.push(m)-1;
+      h+=`<td style="background:hsl(${(218+c*137.5)%360} 62% ${84-(c%3)*5}%)">${num(v,1)}</td>`}h+='</tr>'}
+    $('vt').innerHTML=h+'</table>';
+    const cnt=count(g.ops,kind),all=count([D(1,1,1)],kind);
+    $('vno').textContent=k+' / '+N;$('v1').textContent=N+'個';$('v2').textContent=cnt+'個';$('v3').textContent=all+'個';press($('vp'),'p',kind);
+    const nm=g.ex||'この結晶',inv=g.ops.some(R=>eq(R,G.i));
+    $('vs').textContent=N===1?'「何もしない」以外の対称操作がありません。すべての数を測る必要があります。':k<N?`まだ途中です。${N}個すべてで平均すると、並びが完成します。`
+      :cnt===0?`${nm}では、${p.l}がすべて消えました。${inv?'反転しても同じ結晶なので、「入れるものは同じ、出てくる矢印は逆」という矛盾が起こるからです。':kind==='pyro'?'どの操作でも動かない矢印が、1本も引けないからです。':'反転は持っていません。回転だけの組み合わせで、すべての欄が打ち消されました。'}`
+      :`${nm}の${p.l}は、${cnt}個の数を測れば全部決まります。同じ色は、大きさが同じか、ちょうど2倍の数です。`+(kind==='elas'&&/方晶/.test(g.s)&&/^(三|六)/.test(g.s)?'右下の欄は、左上の2つの数の差の半分に決まります。':'');
+  }
+  const reset=()=>{const N=groups[+$('vg').value].ops.length;$('vn').max=N;$('vn').value=N;$('vn').disabled=N===1;draw()};
+  $('vg').value=groups.findIndex(g=>g.n==='32');dice();reset();
+  $('vg').oninput=reset;on('vn',draw);$('vr').onclick=()=>{dice();draw()};$('vp').onclick=e=>{const v=e.target.dataset.p;if(v){kind=v;dice();draw()}};
+}
+
+/* 7. 育てる */
+{
+  const cx=160,cy=160,ST=240,K=.42,face=Array.from({length:8},(_,i)=>({a:i*45,v:i%2?1.2:1}));
+  const mir=m=>d=>2*m-d,rot=q=>d=>d+q,same=(a,b)=>Math.abs(wrap(a-b))<1e-6;
+  const ops=[['90°回す',rot(90)],['180°回す',rot(180)],['横線で裏返す',mir(0)],['縦線で裏返す',mir(90)],['斜め ／ で裏返す',mir(45)],['斜め ＼ で裏返す',mir(135)]];
+  let env='one',h,step,bands,used;
+  const phi=()=>+$('gp').value;
+  const speed=(f,e,p,k)=>f.v*(1+(e==='still'?0:e==='one'?K*Math.cos(rad(f.a-p)):e==='two'?K*Math.cos(rad(2*(f.a-p))):K*Math.cos(rad(f.a-p-k*360*8/ST))));
+  const keeps=(e,p,o)=>e==='still'||e==='spin'||same(o(p),p)||(e==='two'&&same(o(p),p+180));
+  function cut(hs){let P=[[-999,-999],[999,-999],[999,999],[-999,999]];
+    face.forEach((f,i)=>{const [c,s]=dir(f.a),d=q=>q[0]*c+q[1]*s-hs[i],O=[];P.forEach((a,k)=>{const b=P[(k+1)%P.length],x=d(a),y=d(b);if(x<=0)O.push(a);if(x*y<0)O.push([a[0]+(b[0]-a[0])*x/(x-y),a[1]+(b[1]-a[1])*x/(x-y)])});P=O});return P}
+  const seed=()=>{h=face.map(()=>0);step=0;bands=[];used=new Set()};
+  function grow(to){for(;step<to;step++){const p=phi();used.add(env+'|'+(env==='still'||env==='spin'?0:p));face.forEach((f,i)=>h[i]+=speed(f,env,p,step)*70/ST);if((step+1)%30===0)bands.push(cut(h))}}
+  function draw(){
+    const P=cut(h),D=P.map(q=>[cx+q[0],cy-q[1]]),p=phi(),A=(d)=>{const [c,s]=dir(d);return [-1,0,1].map(o=>arrow(cx+c*156-s*o*22,cy-s*156-c*o*22,-c*26,-s*26,C.R,5)).join('')};
+    let g=env==='still'?'':env==='spin'?A(p):A(p)+(env==='two'?A(p+180):'');
+    if(step)g+=poly(D,`fill="${C.Lb}" stroke="${C.L}" stroke-width="3"`)+bands.map(b=>poly(b.map(q=>[cx+q[0],cy-q[1]]),`fill="none" stroke="${C.L}" stroke-width="1.3" opacity=".65"`)).join('');
+    if(env==='spin')g+=`<path d="M${cx-24} ${cy+14}A28 28 0 1 1 ${cx+24} ${cy+14}" fill="none" stroke="${C.ink}" stroke-width="3"/>`+poly([[cx+24,cy+26],[cx+15,cy+10],[cx+33,cy+11]],`fill="${C.ink}"`);
+    $('gr').innerHTML=g+circ(cx,cy,3.5,`fill="${C.ink}"`);
+    const size=Math.max(...P.map(len)),hist=[...used].map(u=>u.split('|'));let left=0;
+    $('go').innerHTML=ops.map(([n,o])=>{
+      const e=hist.every(([k,q])=>keeps(k,+q,o)),f=!step||P.every(q=>{const [x,y]=dir(o(ang(q)),len(q));return P.some(r=>Math.hypot(r[0]-x,r[1]-y)<size*.004)});if(e)left++;
+      const m=b=>b?'<td>○</td>':'<td class="no">×</td>';return `<tr${e?' class="hit"':''}><th>${n}</th><td>○</td>${m(e)}${m(f)}</tr>`}).join('');
+    $('gpo').textContent=deg(p);press($('ge'),'e',env);$('gp').disabled=env==='still';
+    $('gm').textContent=hist.length>1?`途中で環境が変わりました。${left?`通して残ったのは ${left} 種類です。`:'通して残った対称性はありません。'}縞が、環境の変化を記録しています。`
+      :env==='still'?'環境に向きがないので、結晶の対称性がすべて形に現れました。':env==='spin'?'流れは片側からですが、結晶が回っているので平均されます。対称性がすべて戻りました。'
+      :left===0?'流れが、どの鏡の線ともそろっていません。環境が壊した結果、形に残る対称性はゼロです。':`環境と両立する ${left} 種類だけが、形に残りました。`;
+  }
+  const redo=()=>{if(runs.grow){draw();return}seed();grow(ST);draw()};
+  on('gp',redo);$('ge').onclick=e=>{const v=e.target.dataset.e;if(v){env=v;redo()}};
+  $('gs').onclick=()=>{seed();play('grow',6000,k=>{grow(Math.round(k*ST));draw()})};
+  seed();grow(ST);draw();
+}
+
+/* 8. 黄鉄鉱 */
+{
+  const R0=(ax,d)=>{const [c,s]=dir(d),[x,y,z]=ax,t=1-c;return [[t*x*x+c,t*x*y-s*z,t*x*z+s*y],[t*x*y+s*z,t*y*y+c,t*y*z-s*x],[t*x*z-s*y,t*y*z+s*x,t*z*z+c]]};
+  const ap=(M,v)=>M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]),E=[[1,0,0],[0,1,0],[0,0,1]],q3=1/Math.sqrt(3);
+  const O={0:[[0,0,1],0],90:[[0,0,1],90],180:[[0,0,1],180],120:[[q3,q3,q3],120]};
+  // 見る向き: z を上にして、斜め上から
+  const [ca,sa]=dir(-32),[ce,se]=dir(26),view=v=>{const x=v[0]*ca-v[1]*sa,y=v[0]*sa+v[1]*ca;return [x,v[2]*ce+y*se,-y*ce+v[2]*se]};
+  let show=false,cur='0';
+  function cube(id,M,mark){
+    let h='';const S=78,pt=v=>{const p=view(ap(M,v));return [160+p[0]*S,145-p[1]*S]},ax=O[cur][0];
+    E.forEach((n,k)=>[1,-1].forEach(sg=>{const nn=n.map(v=>v*sg),d=view(ap(M,nn))[2];if(d<=1e-3)return;
+      const u=E[(k+1)%3],w=E[(k+2)%3],P=(a,b)=>pt(nn.map((v,i)=>v+a*u[i]+b*w[i]));   // すじは、x面→y、y面→z、z面→x の向き
+      h+=poly([P(-1,-1),P(1,-1),P(1,1),P(-1,1)],`fill="hsl(44 62% ${62+d*22}%)" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"`);
+      if(show)for(let b=-.84;b<.9;b+=.21){const a=P(-.94,b),c=P(.94,b);h+=line(a[0],a[1],c[0],c[1],C.ink,1.8,'opacity=".75"')}}));
+    if(mark&&cur!=='0'){const a=ax.map(v=>v*(cur==='120'?1.95:1.7)),b=ax.map(v=>v*(cur==='120'?1.73:1)),p=view(a),q=view(b);h+=line(160+q[0]*S,145-q[1]*S,160+p[0]*S,145-p[1]*S,C.F,5)}
+    $(id).innerHTML=h;
+  }
+  const match=M=>E.every((n,k)=>{const m=ap(M,n),l=ap(M,E[(k+1)%3]),j=m.findIndex(v=>Math.abs(v)>.9);return Math.abs(l[(j+1)%3])>.9});
+  function say(){const nm={90:'縦の軸で90°',180:'縦の軸で180°',120:'対角線の軸で120°'}[cur];
+    $('qm').textContent=cur==='0'?(show?'すじが見えました。どれか回して、左右を比べてください。':'どれか回して、左右を比べてください。'):!show?`${nm}回しました。輪郭はぴったり重なります。見た目では、この対称性があるように見えます。`
+      :match(R0(...O[cur]))?`${nm}回しました。輪郭も、すじも重なります。すじを調べても、この対称性は否定されません。`:`${nm}回しました。輪郭は重なりますが、すじの向きが違います。中身に、この対称性はありません。`}
+  const draw=(k=1)=>{cube('q1',E,false);cube('q2',R0(O[cur][0],O[cur][1]*k),true);press($('qb'),'q',cur);$('qs').textContent=show?'面のすじを隠す':'面のすじを見る'};
+  $('qb').onclick=e=>{const v=e.target.dataset.q;if(!v)return;cur=v;$('qm').textContent='回しています。';play('cube',1100,k=>draw(k<.5?2*k*k:1-2*(1-k)**2),say)};
+  $('qs').onclick=()=>{show=!show;if(!runs.cube){draw();say()}};
+  draw();say();
+}
+
+/* 9. 定規 */
+{
+  let side=1,n=[0,1];
+  const pick=()=>{side=Math.random()<.5?-1:1;return side<0?0:1};
+  function draw(k=1){
+    const f=+$('bf').value/100,b=f>1?Math.sqrt(f-1)*105*k:0,x=320+side*b*2,top=62+f*8+b*b/300;
+    $('bk').innerHTML=(f>1?`<path d="M320 ${top}Q${320-side*b*2} ${(top+262)/2} 320 262" fill="none" stroke="${C.line}" stroke-width="7" stroke-dasharray="3 9"/>`:'')
+      +`<path d="M320 ${top}Q${x} ${(top+262)/2} 320 262" fill="none" stroke="${C.L}" stroke-width="10" stroke-linecap="round"/>`+line(240,268,400,268,C.ink,5)
+      +(f?arrow(320,top-14-f*22,0,-f*22,C.R,9):'')+circ(320,top,7,`fill="${C.ink}"`);
+    $('bfo').textContent=num(f);$('bl').textContent=n[0]+'回';$('br').textContent=n[1]+'回';
+    $('bm').textContent=f<=1?'まだ、まっすぐです。結果が1つに決まるあいだは、対称な原因から対称な結果が出ます。':n[0]+n[1]>=20?'1回ごとの結果は片寄っていても、全体では左右がほぼ半々です。対称性は、結果の集まりのほうに残っています。':`今回は${side<0?'左':'右'}に曲がりました。点線のように、反対へ曲がることもできました。`;
+  }
+  on('bf',()=>{n=+$('bf').value>100?[+(side<0),+(side>0)]:[0,0];draw()});
+  $('b1').onclick=()=>{if(+$('bf').value>100)n[pick()]++;play('buckle',350,draw)};
+  $('b100').onclick=()=>{if(+$('bf').value>100)for(let i=0;i<100;i++)n[pick()]++;play('buckle',350,draw)};
+  draw();
+}
+
+/* 10. コードと実測 */
+$('src').textContent=$('model').textContent.trim();
+$('tb').innerHTML=[0,15,30,45,60,75,90].map(d=>`<tr><td>${deg(d)}</td>`+[[.6,.6,.6],[1,.25,.25]].map(g=>{const J=flow(paths(...g),dir(d));return `<td>${num(len(J),3)}</td><td>${num(wrap(ang(J)-d),1)}°</td>`}).join('')+'</tr>').join('');
+</script>
+</body>
+</html>

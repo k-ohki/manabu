@@ -9,6 +9,7 @@
 - `quantum-supercomputer/` … 量子スーパーコンピュータのつくり方
 - `s-parameter/` … Sパラメータ
 - `microwave/` … マイクロ波を基板で学ぶ
+- `symmetry/` … 結晶の対称性(ノイマンの原理とキュリーの原理)
 
 ## 教材を増やすとき
 
