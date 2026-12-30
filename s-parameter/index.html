@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sパラメータ | manabu</title>
+<meta name="description" content="マイクロ波の回路を「入れた波がどこへ行くか」で理解する、触って確かめる教材">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+b.l{color:var(--L)}b.r{color:var(--Rt)}b.f{color:var(--F)}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;min-height:4.6em}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px 0;font-weight:700;line-height:1.5}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+pre{margin:0;padding:18px;overflow-x:auto;font:400 14.5px/1.75 ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;tab-size:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.num td,.num th{text-align:right;padding:7px 18px}
+.bar{padding:12px 18px 4px}.bar p{margin:0;line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:700;max-width:none}
+.bar i{display:block;height:20px;margin-top:4px;min-width:3px}
+.note{color:var(--sub);font-size:.95rem}
+[data-drag]{cursor:grab;touch-action:none}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.lab>svg text{font-size:24px!important}.two{grid-template-columns:1fr}.two>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.1rem}
+}
+.ctl label.pick{grid-template-columns:11em 1fr}
+select{font:inherit;font-weight:700;padding:6px 10px;border:2px solid var(--ink);border-radius:0;background:var(--panel);color:var(--ink);width:100%;min-width:0}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.smat{table-layout:fixed}.smat th,.smat td{padding:10px 18px;line-height:1.5}.smat td{font-weight:700;font-size:1.15rem}
+.smat small{display:block;font-size:.88rem;font-weight:400;color:var(--sub)}
+sub{line-height:0}
+details{border-bottom:1px solid var(--line);max-width:40em}
+summary{cursor:pointer;font-weight:700;padding:14px 0}
+details p{padding-left:1.2em}
+@media(max-width:620px){.ctl label.pick{grid-template-columns:1fr}.smat th,.smat td{padding:8px 10px}.num td,.num th{padding:7px 10px}}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>入れた波は、<wbr>どこへ行くのか。</h1>
+<p>電気の信号は、ケーブルの中を波として進みます。端に着いた波は、吸い込まれるか、跳ね返るかのどちらかです。その行き先を数で表したものが、Sパラメータです。</p>
+<p>下のケーブルは、<b>50Ω</b>という性質を持っています。端につなぐ抵抗を変えて、戻ってくる波を見てください。</p>
+<div class="lab">
+<svg id="hero" viewBox="0 0 640 270" role="img" aria-label="ケーブルを右へ進む波が端の抵抗に届き、一部が左へ戻る様子"></svg>
+<div class="ctl">
+<label>端につなぐ抵抗<input type="range" id="hu" min="0" max="100" value="80"><output id="huo"></output></label>
+<div class="btns" id="hb"><button data-v="0">0Ω(短絡)</button><button data-v="50">50Ω</button><button data-v="100">つながない(開放)</button></div>
+</div>
+<div class="read"><div><span>戻る波の高さ</span><strong id="hg"></strong></div><div><span>戻る電力</span><strong id="hr"></strong></div><div><span>端に入る電力</span><strong id="ht"></strong></div></div>
+<p class="say" id="hs" aria-live="polite"></p>
+</div>
+<p>戻る波が消えるのは、50Ωのときだけです。ここから、5つの疑問を順に解きます。なぜ跳ね返るのか。なぜ電圧と電流で考えないのか。4つの数は何を表すのか。フィルタが止めた電力はどこへ行くのか。そして、跳ね返りはどうすれば消せるのか。</p>
+</header>
+
+<section id="one">
+<h2>なぜ、つなぎ目で波が戻るのか</h2>
+<p>ケーブルを進む波では、電圧と電流の比がいつも決まっています。50Ωのケーブルなら、1Vの波は必ず20mAを連れています。50Ωとは抵抗の大きさではなく、この<b>比</b>のことです。</p>
+<p>ところが端の抵抗は、別の比を求めます。100Ωなら、1Vに対して10mAしか流せません。入ってきた波だけでは、つじつまが合いません。</p>
+<p>そこで、戻る波が生まれます。戻る波は進む向きが逆なので、電圧は足され、電流は引かれます。<b>戻る波の高さを自分で決めて、端の条件を満たしてください。</b></p>
+<div class="lab">
+<svg id="iv" viewBox="0 0 640 330" role="img" aria-label="横軸が電圧、縦軸が電流のグラフ。ケーブルが許す直線と、抵抗が許す直線が1点で交わる"></svg>
+<div class="ctl">
+<label>端の抵抗<input type="range" id="iu" min="0" max="100" value="67"><output id="iuo"></output></label>
+<label><b class="r">戻る波の高さ</b><input type="range" id="ib" min="-1" max="1" step="0.01" value="0"><output id="ibo"></output></label>
+<div class="btns"><button id="ia">つり合う値にする</button></div>
+</div>
+<div class="read"><div><span>端の電圧 ÷ 電流</span><strong id="ir"></strong></div><div><span>抵抗が求める比</span><strong id="iq"></strong></div><div><span>判定</span><strong id="ik"></strong></div></div>
+<p class="say" id="is" aria-live="polite"></p>
+</div>
+<p>つり合う点は1つしかありません。だから戻る波の高さは、端の抵抗だけで完全に決まります。2本の直線の交点を式にしたものが、反射係数です。</p>
+<p class="key">戻る波 ÷ 入る波 = (Z − 50) ÷ (Z + 50)</p>
+<p class="note">Zは端のインピーダンスです。コイルやコンデンサを含むときも式は同じで、答えが「長さと向きを持つ矢印」になります。長さは波の高さの比、向きは波のタイミングのずれです。</p>
+</section>
+
+<section id="two">
+<h2>なぜ、電圧と電流で考えないのか</h2>
+<p>低い周波数では、端を開放や短絡にして電圧と電流を測れば、回路の性質がわかります。周波数が上がると、この方法が崩れます。</p>
+<p>下は、測定器から部品までをつなぐ、わずか<b>15mm</b>の線です。端を開放にしたまま、周波数を上げてください。</p>
+<div class="lab">
+<svg id="pr" viewBox="0 0 640 270" role="img" aria-label="15ミリの線の上の電圧の分布。左が測る場所、右が端"></svg>
+<div class="ctl">
+<label>周波数<input type="range" id="pf" min="0.1" max="10" step="0.1" value="0.1"><output id="pfo"></output></label>
+<div class="btns" id="pb"><button data-v="1">端を開放</button><button data-v="-1">端を短絡</button><button data-v="0">端に50Ω</button></div>
+</div>
+<div class="read"><div><span>測る場所からの見え方</span><strong id="pz"></strong></div><div><span>線の長さ</span><strong id="pl"></strong></div><div><span>戻る波の大きさ</span><strong id="pg"></strong></div></div>
+<p class="say" id="ps" aria-live="polite"></p>
+</div>
+<p>5GHzでは、開放のつもりが短絡に見えます。15mmがちょうど波長の4分の1になり、行きと帰りの波が測る場所で打ち消し合うからです。電圧も電流も、<b>どこで測ったか</b>で変わってしまいます。</p>
+<p>変わらないものが2つあります。1つは、戻る波の<b>大きさ</b>です。線を伸ばしても、変わるのはタイミングだけです。もう1つは、50Ωをつないだときの見え方です。どの長さでも、どの周波数でも50Ωのままです。</p>
+<p class="key">変わらない「波の大きさ」で書き、崩れない「50Ω」で測る。</p>
+<p>これがSパラメータの出発点です。トランジスタのように、開放や短絡をつなぐと発振しかねない部品も、50Ωなら落ち着いて測れます。</p>
+</section>
+
+<section id="three">
+<h2>4つの数は、何を表しているのか</h2>
+<p>入口と出口を持つ部品には、波の入れ方が2つ、出方が2つあります。組み合わせは4つです。Sパラメータは、その<b>対応表</b>です。番号は「出る側、入れる側」の順に読みます。S<sub>21</sub>なら、1から入れて2へ出る波です。</p>
+<p>両側から同時に入れたときは、それぞれの結果を矢印として<b>足す</b>だけです。</p>
+<div class="lab">
+<div class="ctl" style="border-top:0"><div class="btns" id="sb"><button data-v="wall">半分だけ通す壁</button><button data-v="att">減衰器</button><button data-v="amp">増幅器</button></div></div>
+<table class="smat" style="border-top:2px solid var(--ink)"><thead><tr><th></th><th><b class="l">左(1)から入れる</b></th><th><b class="r">右(2)から入れる</b></th></tr></thead><tbody id="sm"></tbody></table>
+<div class="two">
+<div><div class="cap">左へ出る波</div><svg id="s1" viewBox="0 0 320 250" role="img" aria-label="左へ出る波の矢印の足し算"></svg></div>
+<div><div class="cap">右へ出る波</div><svg id="s2" viewBox="0 0 320 250" role="img" aria-label="右へ出る波の矢印の足し算"></svg></div>
+</div>
+<div class="ctl">
+<label><b class="l">左から入れる高さ</b><input type="range" id="a1" min="0" max="1" step="0.05" value="1"><output id="a1o"></output></label>
+<label><b class="r">右から入れる高さ</b><input type="range" id="a2" min="0" max="1" step="0.05" value="0"><output id="a2o"></output></label>
+<label><b class="r">右の波の向き</b><input type="range" id="ap" min="-180" max="180" step="5" value="0"><output id="apo"></output></label>
+</div>
+<div class="read"><div><span>入れた電力</span><strong id="pin"></strong></div><div><span>左へ出た電力</span><strong id="po1"></strong></div><div><span>右へ出た電力</span><strong id="po2"></strong></div></div>
+<p class="say" id="ss" aria-live="polite"></p>
+</div>
+<p>右から入れる波を0にすると、残る矢印は1本ずつになります。S<sub>11</sub>とS<sub>21</sub>がそのまま見えています。これが実際の測り方です。右に50Ωをつなげば跳ね返りがないので、右から入る波は0になります。</p>
+<h3>なぜ、向きまで記録するのか</h3>
+<p>「半分だけ通す壁」に、両側から高さ1の波を入れてください。右の波の向きを90°にすると、すべてが左へ出ます。−90°なら、すべてが右へ出ます。大きさだけの表では、これを予言できません。</p>
+<p>どの向きでも、出た電力の合計は2のままです。壁が電力を作りも捨てもしないためには、跳ね返る波と通る波が<b>ちょうど90°ずれている</b>必要があります。電力の保存が、4つの数の関係を縛っています。</p>
+<p class="note">波の高さは、2乗するとそのまま電力になるように決めます。電圧Vと電流Iからは、入る波が (V + 50I) ÷ (2√50)、出る波が (V − 50I) ÷ (2√50) です。90°になるのは、左右対称で損失のない部品の場合です。</p>
+</section>
+
+<section id="four">
+<h2>フィルタは、止めた電力をどうしているのか</h2>
+<p>電力の行き先は3つしかありません。通る、戻る、熱になる。3つを足すと必ず100%です。同じ「通さない」でも、部品によって行き先がまったく違います。</p>
+<div class="lab">
+<div class="ctl" style="border-top:0"><div class="btns" id="fb"><button data-v="lp">低い周波数を通すフィルタ</button><button data-v="bp">真ん中を通すフィルタ</button><button data-v="at">減衰器</button></div></div>
+<svg id="fl" viewBox="0 0 640 330" role="img" aria-label="周波数ごとの、通る電力、戻る電力、熱になる電力の割合" style="border-top:2px solid var(--ink)"></svg>
+<div class="ctl">
+<label>見る周波数<input type="range" id="ff" min="0.1" max="6" step="0.05" value="4"><output id="ffo"></output></label>
+<div class="btns" id="fm"><button data-v="p">割合で見る</button><button data-v="d">dBで見る</button></div>
+</div>
+<div class="read"><div><span>通る</span><strong id="ft"></strong></div><div><span>戻る</span><strong id="fr"></strong></div><div><span>熱になる</span><strong id="fh"></strong></div></div>
+<p class="say" id="fs" aria-live="polite"></p>
+</div>
+<p>コイルとコンデンサは、電力を一時的に蓄えても熱にはしません。だからフィルタは、止めた電力を<b>入口へ追い返しています</b>。手前の増幅器には、その分がすべて戻ってきます。減衰器は逆に、戻さずに熱へ変えます。</p>
+<h3>dBは、桁を読む目盛り</h3>
+<p>止まった先の「0.1%」と「0.001%」は、割合のグラフでは区別できません。「dBで見る」に切り替えると、その差がはっきり見えます。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th>dB</th><th>電力</th><th>波の高さ</th></tr></thead><tbody id="dbt"></tbody></table></div>
+<p class="note">S<sub>11</sub>が−10dBなら、戻る電力は10%です。「よく合っている」の目安によく使われます。同じことを「リターンロス10dB」と正の数でも呼びます。</p>
+</section>
+
+<section id="five">
+<h2>跳ね返りは、どうすれば消せるのか</h2>
+<p>50Ωのケーブルを、100Ωの相手につなぎます。そのままでは11%が戻ります。相手もケーブルも変えられません。</p>
+<p>使えるのは、<b>もう1つの跳ね返り</b>です。間に別の線をはさむと、つなぎ目が2か所になります。2つの跳ね返りが同じ大きさで反対向きなら、足して0になります。はさむ線を調整して、消してください。</p>
+<div class="lab">
+<svg id="ec" viewBox="0 0 640 320" role="img" aria-label="左は2つのつなぎ目で跳ね返る波の道筋、右は跳ね返りの矢印をつないだ図"></svg>
+<div class="ctl">
+<label>はさむ線の値<input type="range" id="ez" min="40" max="130" step="0.1" value="50"><output id="ezo"></output></label>
+<label>線の長さ(波長比)<input type="range" id="et" min="0" max="0.5" step="0.005" value="0.125"><output id="eto"></output></label>
+<div class="btns"><button id="ea">答えを見る</button></div>
+</div>
+<div class="read"><div><span>1つ目の跳ね返り</span><strong id="e1"></strong></div><div><span>残りの合計</span><strong id="e2"></strong></div><div><span>戻る電力</span><strong id="e3"></strong></div></div>
+<p class="say" id="es" aria-live="polite"></p>
+</div>
+<p>答えは、はさむ線が √(50×100) ≒ 70.7Ω、長さが波長の4分の1です。往復で半波長ずれるので、2つ目は1つ目と逆向きに戻ってきます。眼鏡の反射防止膜も同じ原理です。</p>
+<p>戻る波が消えた分の電力は、すべて相手に入ります。前の節の収支がここでも効いています。ただし「4分の1」が成り立つのは1つの周波数だけです。<b>跳ね返りを消せる範囲には、必ず幅があります。</b></p>
+</section>
+
+<section id="six">
+<h2>スミスチャートは、何を丸めた図なのか</h2>
+<p>つなぐ相手のインピーダンスは、0から無限大まであります。紙には描ききれません。ところが戻る波の高さは、最大でも1です。そこで、「相手が何Ωか」の地図を「どれだけ戻るか」の地図へ描き直します。</p>
+<p>「丸める」を右へ動かしてください。無限に広い平面が、1枚の円に収まります。</p>
+<div class="lab">
+<svg id="sc" viewBox="0 0 640 400" role="img" aria-label="インピーダンスの平面の格子が、円の中へ丸め込まれる図"></svg>
+<div class="ctl">
+<label>丸める<input type="range" id="ct" min="0" max="100" value="0"><output id="cto"></output></label>
+<label><b class="l">抵抗分</b><input type="range" id="cu" min="0" max="100" value="67"><output id="cuo"></output></label>
+<label><b class="r">コイル / コンデンサ分</b><input type="range" id="cx" min="-150" max="150" step="5" value="50"><output id="cxo"></output></label>
+<label>線を伸ばす(波長比)<input type="range" id="cl" min="0" max="0.5" step="0.005" value="0"><output id="clo"></output></label>
+</div>
+<div class="read"><div><span>見えるインピーダンス</span><strong id="cz"></strong></div><div><span>中心からの距離</span><strong id="cg"></strong></div><div><span>戻る電力</span><strong id="cp"></strong></div></div>
+<p class="say" id="cs" aria-live="polite"></p>
+</div>
+<p>難しそうに見える曲線は、方眼紙の線が曲がったものです。<b class="l">青い円</b>の上では抵抗分が同じ、<b class="r">黄色い弧</b>の上ではコイルやコンデンサの分が同じです。</p>
+<p>丸めると、読み方が単純になります。<b>中心は50Ωで、跳ね返りゼロ。外へ行くほど戻る波が大きい。</b>線を伸ばすと、中心からの距離を保ったまま時計回りに回ります。半波長でちょうど1周です。2節で開放が短絡に見えたのは、4分の1波長で半周し、右端から左端へ移ったからです。</p>
+<p class="note">この図は、水橋東作が1937年に、フィリップ・スミスとヴォルパートが1939年に、それぞれ独立に考案しました。</p>
+</section>
+
+<section id="seven">
+<h2>中心まで、2手で運ぶ</h2>
+<p>跳ね返りを消す部品を選ぶことを、整合といいます。スミスチャートの上では、点を中心まで運ぶ遊びになります。動き方の規則は2つだけです。</p>
+<ul>
+<li><b class="l">直列</b>に入れた部品は、点を<b class="l">青い円</b>に沿って動かします。</li>
+<li><b class="r">並列</b>に入れた部品は、点を<b class="r">黄色い円</b>に沿って動かします。</li>
+</ul>
+<p class="note">この節の黄色い円は、前の節の黄色い弧とは別のものです。並列では電流どうしを足すので、インピーダンスの逆数で考えます。逆数にすると図は中心のまわりに半回転し、青い円が左側へ移ります。それが黄色い円です。</p>
+<p>どちらも、コイルなら上へ、コンデンサなら下へ動きます。中心を通る太い円は、各色に1つずつです。だから手順は決まります。<b>1手目で、2手目に使う色の太い円に乗せる。2手目で、その円を滑って中心へ。</b></p>
+<div class="lab">
+<div class="two">
+<div><div class="cap">点を中心へ運ぶ(黒い点はつかめます)</div><svg id="mc" viewBox="0 0 320 320" role="img" aria-label="スミスチャート上の点と、2つの部品による移動の軌跡"></svg></div>
+<div><div class="cap">周波数を変えたときの、戻る電力</div><svg id="mr" viewBox="0 0 320 320" role="img" aria-label="周波数ごとの戻る電力。10%以下の範囲が塗られる"></svg></div>
+</div>
+<div class="ctl">
+<div class="btns" id="ml"><button data-v="15,-25">問題1</button><button data-v="200,0">問題2</button><button data-v="25,60">問題3</button><button data-v="5,0">問題4</button></div>
+<label class="pick">1手目の部品<select id="k1"></select></label>
+<label>1手目の大きさ<input type="range" id="v1" min="0" max="4" step="0.01" value="0"><output id="v1o"></output></label>
+<label class="pick">2手目の部品<select id="k2"></select></label>
+<label>2手目の大きさ<input type="range" id="v2" min="0" max="4" step="0.01" value="0"><output id="v2o"></output></label>
+<div class="btns"><button id="ma">解を見る</button><button id="mz">やり直す</button></div>
+</div>
+<div class="read"><div><span>相手</span><strong id="mo"></strong></div><div><span>2GHzで戻る電力</span><strong id="mp"></strong></div><div><span>使える幅</span><strong id="mw"></strong></div></div>
+<p class="say" id="ms" aria-live="polite"></p>
+</div>
+<p>「解を見る」を何度か押すと、同じ問題に複数の答えがあることがわかります。2GHzではどれも完全に合いますが、右のグラフの幅は違います。部品選びは、<b>どの幅で合わせたいか</b>の選択です。</p>
+<h3>相手が50Ωから遠いほど、幅は狭い</h3>
+<p>大きな差を2手で埋めるには、部品に大きく動かしてもらう必要があります。大きく動かす部品ほど、周波数のずれにも敏感です。そこで、途中の値を1つはさんで4手に分けます。下の表は、このページのコードで計算した幅です。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th>相手</th><th>2手で合わせた幅</th><th>途中をはさんで4手</th></tr></thead><tbody id="bw"></tbody></table></div>
+<p class="note">幅は、戻る電力が10%以下になる範囲を中心周波数で割ったものです。直列コイルと並列コンデンサの組を使い、4手では途中を √(相手×50) に置いています。</p>
+</section>
+
+<section id="code">
+<h2>コードとして書く</h2>
+<p>ここまでの図は、矢印の四則演算と、短い関数だけで動いています。下に表示しているのは、このページが<b>実際に使っているコードそのもの</b>です。</p>
+<div class="lab"><pre id="src" tabindex="0" aria-label="モデルのコード"></pre></div>
+<p>要になるのは <code>connect</code> です。部品を2つつなぐと、波は間を何度も往復します。1往復ごとに同じ倍率がかかるので、無限回の往復が割り算1つにまとまります。</p>
+<h3>S<sub>21</sub>どうしを掛けるだけでは、間違える</h3>
+<p>半分だけ通す部品を2つ並べます。単純に考えれば、通るのは25%のはずです。往復を数えると、間隔しだいで大きく変わります。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th>間隔(波長比)</th><th>掛けただけ</th><th>往復を数えた答え</th></tr></thead><tbody id="cas"></tbody></table></div>
+<p>半分しか通さない壁を2枚置いたのに、間隔が合えばほぼ全部が通ります。跳ね返りどうしが消し合うからです。真ん中の周波数だけを通すフィルタは、この現象を使っています。</p>
+</section>
+
+<section id="check">
+<h2>自分の言葉で説明できるか</h2>
+<p>答えを思い浮かべてから開いてください。</p>
+<details><summary>ケーブルが「50Ω」でも、ケーブル自体が熱くならないのはなぜか</summary><p>50Ωは、進む波の電圧と電流の比です。電力を熱に変える抵抗ではありません。無限に長いケーブルが抵抗のように見えるのは、電力が遠くへ運ばれて戻らないからです。</p></details>
+<details><summary>S<sub>11</sub>の大きさが0.6で、損失のない部品がある。S<sub>21</sub>の大きさは</summary><p>0.8です。戻る電力が0.36なので、残りの0.64が通ります。その平方根が波の高さです。0.4ではありません。足して1になるのは電力です。</p></details>
+<details><summary>測定用のケーブルを少し長くした。S<sub>11</sub>の何が変わるか</summary><p>損失がなければ、向きだけが変わります。大きさは同じです。だから向きを語るには、どこを基準の面にしたかを先に決める必要があります。測定前の校正は、この面を決める作業でもあります。</p></details>
+<details><summary>S<sub>21</sub>が−40dBのフィルタと、−40dBの減衰器。増幅器の後ろに付けるとき、何が違うか</summary><p>フィルタは止めた電力をほぼすべて増幅器へ返します。減衰器は熱にして、ほとんど返しません。S<sub>21</sub>だけでは区別できず、S<sub>11</sub>を見て初めてわかります。</p></details>
+</section>
+
+<section id="limits">
+<h2>この説明が省いていること</h2>
+<p>部品はすべて理想的なものとして計算しました。実際のコンデンサには小さなコイル成分があり、GHz帯では途中からコイルのように振る舞うことがあります。基板の配線やパッドの分も加わるので、実務では部品メーカーのSパラメータを使って計算し直します。</p>
+<p>Sパラメータが正しく使えるのは、入れる波を2倍にすると出る波も2倍になる範囲です。大きな信号で飽和した増幅器には、そのまま使えません。また、値は基準を50Ωとした場合のものです。75Ωを基準にすれば、同じ部品でも数が変わります。</p>
+<p>最初の図の「ひと塊の波」は、端が純粋な抵抗のときの姿です。コイルやコンデンサがあると、戻る波は形も変わります。線の中の速さは、2節では光の速さとしました。基板の上ではこれより遅くなり、同じ現象がもっと短い線で起きます。</p>
+<p>矢印の向きは、遅れるほど時計回りとしました。電気の分野で標準的な決め方です。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://www.feynmanlectures.caltech.edu/II_24.html">The Feynman Lectures on Physics, Vol. II, 第24章(伝送線路と導波管)</a></li>
+<li><a href="https://cas.web.cern.ch/sites/default/files/lectures/ebeltoft-2010/caspers-s-parameters.pdf">RF Engineering Basic Concepts: S-Parameters(CERN Accelerator School)</a></li>
+<li><a href="https://ieeexplore.ieee.org/document/1125964">Power Waves and the Scattering Matrix(黒川兼行、1965年)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Smith_chart">Smith chart(Wikipedia、考案の経緯)</a></li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script id="model">
+// 長さと向きを持つ矢印(複素数)
+class Arrow {
+  constructor(x, y = 0) { this.x = x; this.y = y; }
+  static at(deg, len = 1) {
+    const t = deg * Math.PI / 180;
+    return new Arrow(len * Math.cos(t), len * Math.sin(t));
+  }
+  add(o) { return new Arrow(this.x + o.x, this.y + o.y); }
+  mul(o) { return new Arrow(this.x * o.x - this.y * o.y, this.x * o.y + this.y * o.x); }
+  div(o) {
+    const d = o.power();
+    return new Arrow((this.x * o.x + this.y * o.y) / d, (this.y * o.x - this.x * o.y) / d);
+  }
+  times(k) { return new Arrow(this.x * k, this.y * k); }
+  power() { return this.x * this.x + this.y * this.y; }   // 電力 = 長さの2乗
+}
+const ONE = new Arrow(1);
+
+// 相手のインピーダンス(50Ωを1とする)から、戻る波を求める
+const reflect = z => z.add(ONE.times(-1)).div(z.add(ONE));
+
+// 部品 = 4つの数。z は直列に入れる値、y は並列に入れる値の逆数
+function series(z) {
+  const d = z.add(new Arrow(2)), r = z.div(d), t = new Arrow(2).div(d);
+  return { s11: r, s12: t, s21: t, s22: r };
+}
+function shunt(y) {
+  const d = y.add(new Arrow(2)), r = y.times(-1).div(d), t = new Arrow(2).div(d);
+  return { s11: r, s12: t, s21: t, s22: r };
+}
+// 長さが波長の w 倍の線。跳ね返さず、遅らせるだけ
+function wire(w) {
+  const r = new Arrow(0), t = Arrow.at(-360 * w);
+  return { s11: r, s12: t, s21: t, s22: r };
+}
+
+// 2つの部品をつなぐ。loop は間を往復する波をすべて足したもの
+function connect(A, B) {
+  const loop = ONE.div(ONE.add(A.s22.mul(B.s11).times(-1)));
+  return {
+    s11: A.s11.add(A.s12.mul(B.s11).mul(A.s21).mul(loop)),
+    s21: A.s21.mul(B.s21).mul(loop),
+    s12: A.s12.mul(B.s12).mul(loop),
+    s22: B.s22.add(B.s21.mul(A.s22).mul(B.s12).mul(loop)),
+  };
+}
+
+// 出口の先に、g だけ跳ね返す相手をつないだときに戻る波
+function facing(A, g) {
+  const loop = ONE.div(ONE.add(A.s22.mul(g).times(-1)));
+  return A.s11.add(A.s12.mul(g).mul(A.s21).mul(loop));
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), C={L:'#1c4fd6',R:'#c98600',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73',Lb:'#c9d8f7',Rb:'#f8e2b2',H:'#8d9baa'};
+const rad=d=>d*Math.PI/180, TAU=2*Math.PI, A=(x,y)=>new Arrow(x,y);
+const len=a=>Math.sqrt(a.power()), ang=a=>Math.atan2(a.y,a.x)*180/Math.PI;
+const num=(x,n=2)=>{const s=Math.abs(x).toFixed(n);return (x<0&&+s!==0?'−':'')+s};
+const deg=d=>(Math.round(d)<0?'−':'')+Math.abs(Math.round(d))+'°';
+const pct=p=>p<1e-5?'0%':p<.001?'0.1%未満':(p*100).toFixed(p<.0995?1:0)+'%';
+const dB=p=>p<1e-9?'−90 dB以下':num(10*Math.log10(p),1)+' dB';
+const line=(x1,y1,x2,y2,c,w=2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const circ=(x,y,r,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" ${ex}/>`;
+const text=(x,y,s,ex='')=>`<text x="${x}" y="${y}" font-size="16" fill="${C.ink}" ${ex}>${s}</text>`;
+const path=(p,c,w,ex='')=>`<path d="${p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${ex}/>`;
+const END='text-anchor="end"',MID='text-anchor="middle"';
+// 数学の向き(上が正)の矢印 (dx,dy) を (x,y) から描く
+function arrow(x,y,dx,dy,c,w=6){
+  const l=Math.hypot(dx,dy); if(l<.5) return '';
+  const h=Math.min(w*2.6,l*.6), ux=dx/l, uy=-dy/l, ex=x+dx, ey=y-dy, bx=ex-ux*h, by=ey-uy*h, s=h*.52;
+  return line(x,y,bx+ux,by+uy,c,w)+`<path fill="${c}" d="M${ex} ${ey}L${bx-uy*s} ${by+ux*s}L${bx+uy*s} ${by-ux*s}Z"/>`;
+}
+const on=(ids,f)=>ids.split(' ').forEach(i=>$(i).addEventListener('input',f));
+const say=(id,m)=>{if($(id).textContent!==m)$(id).textContent=m};
+// ボタン群。選ばれているものを塗る
+const mark=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+const pick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b.dataset.v)});
+function animate(el,f){let v=false,last=0,raf=0;
+  const loop=t=>{const dt=last?Math.min(.05,(t-last)/1000):0;last=t;f(dt);if(v)raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(e=>{const n=e[e.length-1].isIntersecting;if(n&&!v){v=true;last=0;raf=requestAnimationFrame(loop)}else if(!n){v=false;cancelAnimationFrame(raf)}}).observe(el)}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// つまみ 0..100 を 0Ω..∞ に割り当てる。50 が 50Ω、戻る波は (u-50)/50 になる
+const ohm=u=>u>=100?Infinity:50*u/(100-u);
+const showOhm=r=>r===Infinity?'開放':(r<10&&r>0?r.toFixed(1):Math.round(r))+'Ω';
+// 矢印で表した「戻る波」から、見えるインピーダンスを文字にする
+function showZ(g){
+  const d=ONE.add(g.times(-1)); if(d.power()<1e-4) return '∞(開放)';
+  const z=ONE.add(g).div(d), r=Math.round(z.x*50), x=Math.round(z.y*50);
+  return Math.abs(r)<1&&Math.abs(x)<1?'0Ω(短絡)':x===0?r+'Ω':`${Math.abs(r)} ${x>0?'+':'−'} j${Math.abs(x)}Ω`;
+}
+
+/* 0. 導入: 塊の波を1つ送る */
+{
+  const s=$('hero'),X0=30,X1=470,Y=140,H=62,W=30; let t=still?1.62:0,g=0;
+  const hump=(x,c)=>Math.exp(-((x-c)**2)/(2*W*W));
+  function frame(dt){
+    t+=dt; if(t>2.7)t=0;
+    const c=-60+t*400, m=2*X1-c, inP=[],bk=[],sum=[];
+    for(let x=X0;x<=X1;x+=5){const a=hump(x,c),b=g*hump(x,m);inP.push([x,Y-H*a]);bk.push([x,Y-H*b]);sum.push([x,Y-H*(a+b)])}
+    const fill=(p,c)=>`<path d="M${X0} ${Y}${p.map(q=>'L'+q[0]+' '+q[1].toFixed(1)).join('')}L${X1} ${Y}Z" fill="${c}"/>`;
+    const heat=(1-g*g)*Math.min(1,Math.max(0,(c-X1+40)/80))*Math.max(0,1-Math.max(0,c-X1-60)/500);
+    s.innerHTML=`<path fill="#e3eaee" d="M0 ${Y-9}h${X1}v18H0z"/>`+fill(inP,C.L)+(Math.abs(g)>.005?fill(bk,C.R):'')
+      +(c>X1-80&&c<X1+80&&Math.abs(g)>.005?path(sum,C.ink,2.5,'stroke-dasharray="5 4"'):'')
+      +line(X0,Y,X1,Y,C.ink,2)
+      +`<rect x="${X1}" y="70" width="120" height="140" fill="#f8fafb" stroke="${C.ink}" stroke-width="2"/><rect x="${X1+1}" y="71" width="118" height="138" fill="${C.F}" opacity="${(heat*.55).toFixed(2)}"/>`
+      +text(X1+60,147,showOhm(ohm(+$('hu').value)),MID+' font-weight="700" style="font-size:24px"')
+      +text(X0,252,'50Ωのケーブル')
+      +(c<X1?`<text x="${X0}" y="36" font-size="16" font-weight="700" fill="${C.L}">入る波 →</text>`:'')+(c>X1-40&&Math.abs(g)>.005?`<text x="${X1-20}" y="36" font-size="16" font-weight="700" fill="#875800" text-anchor="end">← 戻る波</text>`:'');
+  }
+  function draw(){
+    const u=+$('hu').value;g=(u-50)/50;
+    $('huo').textContent=showOhm(ohm(u));$('hg').textContent=num(g);$('hr').textContent=pct(g*g);$('ht').textContent=pct(1-g*g);
+    say('hs',g===0?'戻る波がありません。波から見ると、ケーブルがどこまでも続いているのと同じです。':g===1?'すべてが同じ向きのまま跳ね返ります。端が開いているので、電力の行き場がありません。':g===-1?'すべてが上下逆さまになって跳ね返ります。短絡した端では、電圧がいつもゼロだからです。':g>0?'50Ωより大きいと、戻る波は入る波と同じ向きの山になります。':'50Ωより小さいと、戻る波は上下逆さまの谷になります。');
+    mark('hb',u);frame(0);
+  }
+  on('hu',draw);pick('hb',v=>{$('hu').value=v;if(!still)t=.7;draw()});draw();
+  if(!still)animate(s,frame);
+}
+
+/* 1. 端の条件を満たす */
+{
+  const X=v=>90+v*150,Y=i=>280-i*118;
+  function draw(){
+    const u=+$('iu').value,R=ohm(u),b=+$('ib').value,V=1+b,I=1-b,g=(u-50)/50,ok=Math.abs(b-g)<.011;
+    // 負荷の直線 V : I = R : 50 を枠の端まで伸ばす
+    const k=2/Math.max(u,100-u,1e-9),ex=u*k,ey=(100-u)*k;
+    $('iv').innerHTML=line(X(0),Y(0),X(2.1),Y(0),C.ink,1.5)+line(X(0),Y(0),X(0),Y(2.1),C.ink,1.5)
+      +[1,2].map(n=>line(X(n),Y(0),X(n),Y(0)+6,C.ink,1.5)+text(X(n),Y(0)+24,n+'V',MID)+line(X(0)-6,Y(n),X(0),Y(n),C.ink,1.5)+text(X(0)-10,Y(n)+5,n*20+'mA',END)).join('')
+      +line(X(0),Y(2),X(2),Y(0),C.L,4)+line(X(0),Y(0),X(ex),Y(ey),C.ink,4)
+      +line(X(1),Y(1),X(V),Y(I),C.R,10,'opacity=".55"')+circ(X(1),Y(1),6,`fill="${C.L}"`)
+      +circ(X(V),Y(I),11,`fill="${ok?C.F:'#f8fafb'}" stroke="${C.F}" stroke-width="4"`)
+      +line(425,60,455,60,C.L,4)+text(465,66,'ケーブルが許す')+line(425,95,455,95,C.ink,4)+text(465,101,'抵抗が許す')
+      +circ(440,130,6,`fill="${C.L}"`)+text(465,136,'入る波だけ')+circ(440,165,8,`fill="#f8fafb" stroke="${C.F}" stroke-width="4"`)+text(465,171,'いまの端');
+    $('iuo').textContent=$('iq').textContent=showOhm(R);$('ibo').textContent=num(b);
+    $('ir').textContent=I<.005?'∞':showOhm(50*V/I);$('ik').textContent=ok?'成立':'矛盾';
+    say('is',ok?(Math.abs(g)<.011?'入る波だけで条件を満たします。戻る波は要りません。':`戻る波が ${num(g)} のとき、両方の条件が同時に成り立ちます。自然が選ぶのはこの値です。`)
+      :b<g?'端で電流が流れすぎています。戻る波を増やすと、電圧が上がって電流が減ります。':'端の電圧が高すぎます。戻る波を減らしてください。');
+  }
+  on('iu ib',draw);$('ia').onclick=()=>{$('ib').value=(+$('iu').value-50)/50;draw()};draw();
+}
+
+/* 2. 15mm の線を通して見る */
+{
+  const s=$('pr'),X0=110,X1=540,Y=135,H=46;let G=1,t=0;
+  function frame(dt){
+    t+=dt*3;
+    const w=+$('pf').value*15/300,up=[],dn=[],now=[];
+    for(let i=0;i<=80;i++){const d=w*(1-i/80),v=Arrow.at(360*d).add(Arrow.at(-360*d,G)),m=len(v),x=X0+(X1-X0)*i/80;
+      up.push([x,Y-H*m]);dn.unshift([x,Y+H*m]);now.push([x,Y-H*v.mul(Arrow.at(t*180/Math.PI)).x])}
+    const m0=len(Arrow.at(360*w).add(Arrow.at(-360*w,G)));
+    s.innerHTML=`<path d="${[...up,...dn].map((q,i)=>(i?'L':'M')+q[0]+' '+q[1].toFixed(1)).join('')}Z" fill="${C.Lb}"/>`+line(X0,Y,X1,Y,C.ink,1.5)+path(now,C.L,3)
+      +line(X0,36,X0,242,C.F,3)+circ(X0,Y-H*m0,7,`fill="${C.F}"`)+text(X0-12,Y-8,'測る',END+' font-weight="700"')+text(X0-12,Y+24,'場所',END+' font-weight="700"')
+      +line(X1,36,X1,242,C.ink,3)+text(X1+12,Y+6,G>0?'開放':G<0?'短絡':'50Ω','font-weight="700"')
+      +text((X0+X1)/2,262,'← 15 mm →',MID)+text((X0+X1)/2,24,'青い帯は、電圧が揺れる幅',MID);
+  }
+  function draw(){
+    const f=+$('pf').value,w=f*15/300,g=Arrow.at(-720*w,G),e=ONE.add(g.times(-1));let z,near='';
+    if(G===0)z='50Ω';
+    else if(e.power()<.012)z='開放';
+    else if(ONE.add(g).power()<.012)z='短絡';
+    else{const x=ONE.add(g).div(e).y*50;z=x>0?`コイル ${(x/(TAU*f)).toFixed(1)}nH`:`コンデンサ ${(1000/(TAU*f*-x)).toFixed(1)}pF`}
+    $('pfo').textContent=f.toFixed(1)+' GHz';$('pz').textContent=z;$('pl').textContent=w.toFixed(2)+'波長';$('pg').textContent=Math.abs(G)+'';
+    const me=G>0?'開放':'短絡',no=G>0?'短絡':'開放';
+    say('ps',G===0?'波が戻らないので、どこで測っても、どの周波数でも同じです。':z===me?`${me}が、正しく${me}に見えています。${f>5?'半波長で、ちょうど元に戻りました。':'波長に比べて線が十分に短いからです。'}`:z===no?`端は${me}のままなのに、測る場所からは${no}に見えます。`:`端は${me}のままなのに、${z.split(' ')[0]}に見えます。線の長さが無視できなくなっています。`);
+    mark('pb',G);frame(0);
+  }
+  on('pf',draw);pick('pb',v=>{G=+v;draw()});draw();if(!still)animate(s,frame);
+}
+
+/* 3. 対応表と足し算 */
+{
+  const q=Math.SQRT1_2,D={
+    wall:{s11:Arrow.at(90,q),s12:Arrow.at(0,q),s21:Arrow.at(0,q),s22:Arrow.at(90,q)},
+    att:{s11:Arrow.at(0,.05),s12:Arrow.at(-40,.5),s21:Arrow.at(-40,.5),s22:Arrow.at(0,.05)},
+    amp:{s11:Arrow.at(150,.3),s12:Arrow.at(40,.05),s21:Arrow.at(70,3),s22:Arrow.at(-60,.4)}};
+  let k='wall';
+  function one(id,p,r,sc){
+    const x=160,y=125,b=p.add(r);
+    $(id).innerHTML=(sc<=108?circ(x,y,sc,`fill="none" stroke="${C.line}" stroke-width="1.5" stroke-dasharray="4 5"`):'')+line(x-115,y,x+115,y,C.line,1)+line(x,y-115,x,y+115,C.line,1)
+      +(len(b)*sc<2?circ(x,y,9,`fill="none" stroke="${C.F}" stroke-width="4"`):arrow(x,y,b.x*sc,b.y*sc,C.F,11))
+      +arrow(x,y,p.x*sc,p.y*sc,C.L,5)+arrow(x+p.x*sc,y-p.y*sc,r.x*sc,r.y*sc,C.R,5)
+      +text(310,24,'高さ '+num(len(b)),END+` font-weight="700" style="fill:${C.F}"`);
+  }
+  function draw(){
+    const S=D[k],m1=+$('a1').value,m2=+$('a2').value,ph=+$('ap').value,a1=A(m1),a2=Arrow.at(ph,m2);
+    const p1=S.s11.mul(a1),r1=S.s12.mul(a2),p2=S.s21.mul(a1),r2=S.s22.mul(a2),b1=p1.add(r1).power(),b2=p2.add(r2).power();
+    const c=(n,m)=>`<td>${num(len(S['s'+n]))} ∠${deg(ang(S['s'+n]))}<small>S<sub>${n}</sub> ${m}</small></td>`;
+    $('sm').innerHTML=`<tr><th>左(1)へ出る</th>${c(11,'戻る')}${c(12,'逆に通る')}</tr><tr><th>右(2)へ出る</th>${c(21,'通る')}${c(22,'戻る')}</tr>`;
+    const sc=k==='amp'?32:78;one('s1',p1,r1,sc);one('s2',p2,r2,sc);
+    const pin=m1*m1+m2*m2;
+    $('a1o').textContent=num(m1);$('a2o').textContent=num(m2);$('apo').textContent=deg(ph);
+    $('pin').textContent=num(pin);$('po1').textContent=num(b1);$('po2').textContent=num(b2);
+    say('ss',pin===0?'どちらからも入れていないので、何も出ません。'
+      :k==='wall'?(m1*m2===0?'片側から入れると、半分が戻り、半分が通ります。':b1<.01?'左へ出る2本が打ち消し合い、すべてが右へ出ています。':b2<.01?'右へ出る2本が打ち消し合い、すべてが左へ出ています。':'出た電力の合計は、入れた電力と同じです。配分だけが、右の波の向きで変わります。')
+      :k==='att'?'出た電力は、入れた電力より少なくなります。差は熱です。戻る波はほとんどありません。'
+      :(m1===0?'右から入れた波は、左へほとんど漏れません。増幅器は一方通行です。':'右へ出る波は高さが3倍です。増えた電力は電源から来ています。矢印の足し算の規則は、増幅器でも同じです。'));
+    mark('sb',k);
+  }
+  on('a1 a2 ap',draw);pick('sb',v=>{k=v;draw()});draw();
+}
+
+/* 部品を GHz・nH・pF・Ω で作る */
+const coil=(f,L)=>A(0,TAU*f*L/50), cap=(f,c)=>A(0,TAU*f*c*.05);      // 直列コイルの z、並列コンデンサの y
+const chain=p=>p.reduce(connect);
+
+/* 4. 電力の行き先 */
+{
+  const wc=TAU*2,L=50/wc,c=2/(.05*wc),w0=TAU*3,bw=TAU*1,g=[1,2,1];   // 3次バターワース
+  const bsz=f=>{const w=TAU*f;return (w*w-w0*w0)/(bw*w)};              // 帯域通過への読み替え
+  const N={
+    lp:f=>chain([series(coil(f,L)),shunt(cap(f,c)),series(coil(f,L))]),
+    bp:f=>chain([series(A(0,g[0]*bsz(f))),shunt(A(0,g[1]*bsz(f))),series(A(0,g[2]*bsz(f)))]),
+    at:()=>{const k=.1,r=(1-k)/(1+k),p=2*k/(1-k*k);return chain([series(A(r)),shunt(A(1/p)),series(A(r))])}};
+  let k='lp',mode='p';const X=f=>70+(f-.1)/5.9*540,Y=p=>270-p*240,Yd=p=>30+Math.min(60,-10*Math.log10(Math.max(p,1e-9)))*4;
+  function draw(){
+    const f=+$('ff').value,T=[],B=[];for(let i=0;i<=240;i++){const q=.1+i*5.9/240,S=N[k](q);T.push([q,S.s21.power()]);B.push([q,S.s11.power()])}
+    const S=N[k](f),t=S.s21.power(),r=S.s11.power(),h=Math.max(0,1-t-r);let o='';
+    if(mode==='p'){
+      const area=(lo,hi,c)=>`<path fill="${c}" d="M${hi.map((v,i)=>X(T[i][0]).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}L${lo.map((v,i)=>X(T[i][0]).toFixed(1)+' '+Y(v).toFixed(1)).reverse().join('L')}Z"/>`;
+      const a=T.map(v=>v[1]),b=a.map((v,i)=>v+B[i][1]);
+      o=area(a.map(()=>0),a,C.L)+area(a,b,'#e39a00')+(k==='at'?area(b,b.map(()=>1),C.H):'')
+        +[0,.5,1].map(v=>text(60,Y(v)+6,v*100+'%',END)).join('')
+        +(k==='lp'?text(X(.95),160,'通る',MID+' font-weight="700" style="fill:#fff;font-size:22px"')+text(X(4.4),120,'戻る',MID+' font-weight="700" style="font-size:22px"')
+         :k==='bp'?text(X(3),160,'通る',MID+' font-weight="700" style="fill:#fff;font-size:22px"')+text(X(1.1),120,'戻る',MID+' font-weight="700" style="font-size:22px"')+text(X(5.1),120,'戻る',MID+' font-weight="700" style="font-size:22px"')
+         :text(X(3),150,'熱になる',MID+' font-weight="700" style="font-size:22px"')+text(X(1),264,'通る',MID+' font-weight="700" style="fill:#fff"'));
+    }else{
+      const ln=(p,c)=>path(p.map(q=>[X(q[0]),Yd(q[1])]),c,4);
+      o=[0,-20,-40,-60].map(v=>line(70,30-v*4,610,30-v*4,C.line,1)+text(60,36-v*4,num(v,0),END)).join('')+ln(B,C.R)+ln(T,C.L)
+        +line(420,16,446,16,C.L,5)+text(452,22,'通る')+line(520,16,546,16,C.R,5)+text(552,22,'戻る')+text(60,14,'dB',END);
+    }
+    $('fl').innerHTML=o+line(70,270,610,270,C.ink,1.5)+line(X(f),26,X(f),276,C.F,3)+[1,2,3,4,5,6].map(v=>text(X(v),296,v,MID)).join('')+text(340,322,'周波数(GHz)',MID);
+    const sh=mode==='p'?pct:dB;
+    $('ffo').textContent=f.toFixed(2)+'GHz';$('ft').textContent=sh(t);$('fr').textContent=sh(r);$('fh').textContent=h<1e-9?(mode==='p'?'0%':'なし'):sh(h);
+    say('fs',k==='at'?'どの周波数でも、通るのは1%だけです。残りは熱になり、入口へは戻りません。':t>.9?'ほとんどが通っています。戻る波はわずかです。':t<.1?'通らない電力は、消えたのではありません。ほぼ全部が入口へ戻っています。':'通る帯と止まる帯の境目です。通らなかった分は、すべて戻っています。');
+    mark('fb',k);mark('fm',mode);
+  }
+  on('ff',draw);pick('fb',v=>{k=v;draw()});pick('fm',v=>{mode=v;draw()});draw();
+  $('dbt').innerHTML=[0,-3,-6,-10,-20,-40,-60].map(d=>{const p=10**(d/10),h=Math.sqrt(p);return `<tr><td>${num(d,0)}</td><td>${+(p*100).toPrecision(2)}%</td><td>${+h.toPrecision(2)}</td></tr>`}).join('');
+}
+
+/* 5. 跳ね返りで跳ね返りを消す */
+{
+  function draw(){
+    const z=+$('ez').value,w=+$('et').value,g1=(z-50)/(z+50),g2=(100-z)/(100+z),lag=Arrow.at(-720*w);
+    // 1つ目、線を1往復した波、2往復した波…の順に並べる
+    const e=[A(g1)];let v=lag.times((1-g1*g1)*g2);for(let i=0;i<12;i++){e.push(v);v=v.mul(lag).times(-g1*g2)}
+    const rest=e.slice(1).reduce((a,b)=>a.add(b)),sum=e[0].add(rest),p=sum.power();
+    const cx=478,cy=160,sc=300,X1=110,X2=215;let x=cx,y=cy,ch='';
+    e.forEach((a,i)=>{const c=i===0?C.R:i===1?C.L:C.H;ch+=arrow(x,y,a.x*sc,a.y*sc,c,[11,5][i]||3);x+=a.x*sc;y-=a.y*sc});
+    const op=a=>Math.max(.12,Math.min(1,Math.abs(a)*2.5));
+    $('ec').innerHTML=`<path fill="#f8fafb" d="M0 0h${X1}v320H0z"/><path fill="${C.Lb}" d="M${X1} 0h${X2-X1}v320H${X1}z"/><path fill="${C.Rb}" d="M${X2} 0h105v320H${X2}z"/>`
+      +text(X1/2,28,'50Ω',MID)+text((X1+X2)/2,28,z.toFixed(z%1?1:0)+'Ω',MID+' font-weight="700"')+text(X2+52,28,'100Ω',MID)
+      +arrow(8,75,X1-12,0,C.ink,5)+`<g opacity="${op(g1)}">${arrow(X1-4,105,-88,0,C.R,5)}</g>`
+      +arrow(X1+4,75,X2-X1-8,-60,C.ink,4)+`<g opacity="${op(g2)}">${arrow(X2-4,140,-(X2-X1-8),-60,C.L,4)}${arrow(X1-4,205,-88,0,C.L,5)}</g>`+arrow(X2+4,137,84,0,C.ink,5)
+      +text(8,130,'1つ目')+text(8,232,'2つ目')+text(X2+8,170,'入る波')+text(X1+6,300,'(以降も往復)','style="font-size:14px"')
+      +circ(cx,cy,sc/3,`fill="none" stroke="${C.line}" stroke-width="1.5" stroke-dasharray="4 5"`)+ch
+      +(len(sum)*sc<3?circ(cx,cy,11,`fill="none" stroke="${C.F}" stroke-width="4"`):arrow(cx,cy,sum.x*sc,sum.y*sc,C.F,5))
+      +text(630,24,'赤 = 合計',END+` font-weight="700" style="fill:${C.F}"`)+text(630,308,'点線 = 何もしないとき',END+' style="font-size:14px"');
+    $('ezo').textContent=z.toFixed(1)+'Ω';$('eto').textContent=w.toFixed(3);$('e1').textContent=num(g1);$('e2').textContent=num(len(rest));$('e3').textContent=pct(p);
+    say('es',p<.0005?'消えました。1つ目と残りの合計が、同じ長さで反対向きです。':Math.abs(g1)<.005?'間の線も50Ωなので、1つ目の跳ね返りがありません。消す相手がいないので、長さを変えても戻る電力は同じです。'
+      :z<50?'50Ωより小さい線では、最初が逆さまに跳ね返ります。長さを変えても、2つの大きさがそろいません。':z>100?'100Ωより大きい線では、2つの大きさがそろいません。':'50Ωと100Ωの間の値です。2つの矢印が反対を向く長さを探してください。');
+  }
+  on('ez et',draw);$('ea').onclick=()=>{$('ez').value=70.7;$('et').value=.25;draw()};draw();
+}
+
+/* 6. 平面を円に丸める */
+const RS=[0,.2,.5,1,2,5],XS=[-5,-2,-1,-.5,-.2,0,.2,.5,1,2,5];
+{
+  const cx=320,cy=200,R=182;
+  // t=0 で平面、t=1 で円。途中も円は円のまま写る
+  const at=(g,t)=>{const w=g.div(ONE.add(g.times(t-1)));return [cx+R*w.x,cy-R*w.y]};
+  const curve=(zs,t,c,w)=>{let d='',pen=false;zs.forEach(z=>{const g=reflect(z),[x,y]=at(g,t),ok=isFinite(x)&&Math.abs(x)<4000&&Math.abs(y)<4000;if(ok)d+=(pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);pen=ok});return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`};
+  const all=Array.from({length:241},(_,i)=>Math.tan((i/240-.5)*Math.PI*.9995)), pos=Array.from({length:161},(_,i)=>Math.tan(i/160*Math.PI*.49985));
+  const rz=RS.map(r=>all.map(x=>A(r,x))),xz=XS.map(x=>pos.map(r=>A(r,x)));
+  function draw(){
+    const t=+$('ct').value/100,u=+$('cu').value,xx=+$('cx').value/50,w=+$('cl').value;
+    const g0=u>=100?ONE:reflect(A(u/(100-u),xx)),g=g0.mul(Arrow.at(-720*w)),[px,py]=at(g,t),p=g.power();
+    const lab=(z,s,dx,dy,ex)=>{const [x,y]=at(z,t);return isFinite(x)&&x<cx+R+60?text(x+dx,y+dy,s,ex):''};
+    let tr='';if(w>0){const q=[];for(let i=0;i<=60;i++){const v=at(g0.mul(Arrow.at(-720*w*i/60)),t);if(isFinite(v[0])&&Math.abs(v[0])<3000&&Math.abs(v[1])<3000)q.push(v)}if(q.length)tr=path(q,C.F,4,'opacity=".5"')}
+    $('sc').innerHTML=xz.map((z,i)=>curve(z,t,C.R,XS[i]===0?2.5:1.3)).join('')+rz.map((z,i)=>curve(z,t,C.L,RS[i]===1||RS[i]===0?3:1.3)).join('')
+      +tr+circ(cx,cy,5,`fill="${C.ink}"`)+text(cx+8,cy+22,'50Ω','font-weight="700"')+lab(A(-1),'0Ω',-10,6,END+' font-weight="700"')+(t>.97?lab(ONE,'∞',10,6,'font-weight="700"'):'')
+      +(isFinite(px)&&px>0&&px<640&&py>0&&py<400?circ(px,py,10,`fill="${C.F}"`):text(630,24,'点は図の外にあります',END+` font-weight="700" style="fill:${C.F}"`));
+    $('cto').textContent=$('ct').value+'%';$('cuo').textContent=u>=100?'∞':showOhm(ohm(u));$('cxo').textContent=(xx<0?'−':'+')+Math.abs(xx*50)+'Ω';$('clo').textContent=w.toFixed(3);
+    $('cz').textContent=showZ(g);$('cg').textContent=num(len(g));$('cp').textContent=pct(p);
+    say('cs',t<.02?'ふつうの方眼です。横が抵抗分、上がコイル、下がコンデンサ。右へは無限に続きます。':t<.98?'右の無限の彼方が、だんだん近づいてきます。':w>0?'中心からの距離は変わらず、時計回りに回っています。戻る電力も同じです。':p<.0005?'ちょうど中心です。跳ね返りはありません。':p>.999?'円の縁です。電力を受け取る抵抗分がないので、すべて戻ります。':'無限の平面が、すべて円の中に入りました。中心からの距離が、そのまま戻る波の高さです。');
+  }
+  on('ct cu cx cl',draw);draw();
+}
+
+/* 7. 整合 */
+{
+  const K=['直列コイル','直列コンデンサ','並列コイル','並列コンデンサ'],F0=2,cx=160,cy=160,R=140,w0=TAU*F0;
+  ['k1','k2'].forEach((i,n)=>{$(i).innerHTML=K.map((k,j)=>`<option value="${j}">${k}</option>`).join('');$(i).value=n?3:0});
+  let Z=A(.3,-.5),sol=-1;
+  // 大きさ v(50Ωを1とした値)の部品。周波数 h 倍で、コイルとコンデンサの効きが変わる
+  const part=(k,v,h=1)=>v<1e-9?wire(0):k===0?series(A(0,v*h)):k===1?series(A(0,-v/h)):k===2?shunt(A(0,-v/h)):shunt(A(0,v*h));
+  const val=(k,v)=>v<.005?'なし':k===0?(v*50/w0).toFixed(2)+'nH':k===1?(1000/(w0*v*50)).toFixed(1)+'pF':k===2?(50/v/w0).toFixed(2)+'nH':(v/50/w0*1000).toFixed(1)+'pF';
+  const loadAt=h=>reflect(A(Z.x,Z.y>0?Z.y*h:Z.y/h));
+  const P=g=>[cx+R*g.x,cy-R*g.y], zg=g=>ONE.add(g).div(ONE.add(g.times(-1)));
+  function solutions(){
+    const o=[],r=Z.x,x=Z.y,d=Z.power(),g=r/d,b=-x/d,S=v=>[v>0?0:1,Math.abs(v)],H=v=>[v>0?3:2,Math.abs(v)];
+    if(r<=1)for(const s of[1,-1]){const q=s*Math.sqrt(r*(1-r));o.push([S(q-x),H(q/r)])}
+    if(g<=1)for(const s of[1,-1]){const q=s*Math.sqrt(g*(1-g));o.push([H(q-b),S(q/g)])}
+    return o.filter(a=>a.every(e=>e[1]<=4));
+  }
+  const grid=[.2,.5,2,5].map(r=>circ(cx+R*r/(1+r),cy,R/(1+r),`fill="none" stroke="${C.L}" opacity=".35"`)+circ(cx-R*r/(1+r),cy,R/(1+r),`fill="none" stroke="${C.R}" opacity=".5"`)).join('')
+    +circ(cx+R/2,cy,R/2,`fill="none" stroke="${C.L}" stroke-width="2.5"`)+circ(cx-R/2,cy,R/2,`fill="none" stroke="${C.R}" stroke-width="2.5"`);
+  $('mc').innerHTML=circ(cx,cy,R,`fill="#fff" stroke="${C.ink}" stroke-width="2"`)+line(cx-R,cy,cx+R,cy,C.line,1)+grid+'<g id="mg"></g>'+circ(cx,cy,R,'fill="transparent" data-drag=""');
+  function draw(exact){
+    const k1=+$('k1').value,k2=+$('k2').value,v1=exact?exact[0][1]:+$('v1').value,v2=exact?exact[1][1]:+$('v2').value;
+    const g0=loadAt(1),arc=(k,v,g)=>Array.from({length:61},(_,i)=>P(facing(part(k,v*i/60),g)));
+    const g1=facing(part(k1,v1),g0),g2=facing(part(k2,v2),g1),p=g2.power(),col=k=>k<2?C.L:C.R;
+    const [ax,ay]=P(g0),[bx,by]=P(g1),[ex,ey]=P(g2);
+    $('mg').innerHTML=circ(cx,cy,9,`fill="none" stroke="${C.F}" stroke-width="3"`)+path(arc(k1,v1,g0),col(k1),7)+path(arc(k2,v2,g1),col(k2),7)
+      +circ(bx,by,5,`fill="#fff" stroke="${C.ink}" stroke-width="2.5"`)+circ(ax,ay,8,`fill="${C.ink}"`)+circ(ex,ey,7,`fill="${C.F}"`);
+    const back=h=>facing(part(k2,v2,h),facing(part(k1,v1,h),loadAt(h))).power();
+    const X=f=>48+(f-1)*128,Y=q=>270-q*240,pts=[];for(let i=0;i<=200;i++){const f=1+i/100;pts.push([f,back(f/F0)])}
+    let lo=F0,hi=F0;const good=back(1)<=.1;if(good){while(lo>.2&&back((lo-.005)/F0)<=.1)lo-=.005;while(hi<6&&back((hi+.005)/F0)<=.1)hi+=.005}
+    const a=Math.max(1,lo),b=Math.min(3,hi);
+    $('mr').innerHTML=(good?`<rect x="${X(a)}" y="30" width="${X(b)-X(a)}" height="240" fill="${C.F}" opacity=".16"/>`:'')+[0,.5,1].map(v=>line(48,Y(v),304,Y(v),C.line,1)+text(42,Y(v)+5,v*100+'%',END+' style="font-size:13px"')).join('')
+      +line(48,Y(.1),304,Y(.1),C.ink,1.5,'stroke-dasharray="4 4"')+path(pts.map(q=>[X(q[0]),Y(q[1])]),C.F,3.5)+[1,2,3].map(f=>text(X(f),290,f+'',MID+' style="font-size:14px"')).join('')+text(176,312,'周波数(GHz) 点線は10%',MID+' style="font-size:14px"');
+    $('v1o').textContent=val(k1,v1);$('v2o').textContent=val(k2,v2);$('mo').textContent=showZ(g0);$('mp').textContent=pct(p);$('mw').textContent=good?(hi>=5.99?'広い':Math.round((hi-lo)/F0*100)+'%'):'なし';
+    const n=zg(g1),y=ONE.div(n),onR=Math.abs(n.x-1)<.04,onG=Math.abs(y.x-1)<.04;
+    if(sol<0)say('ms',p<.01?'届きました。戻る電力は1%未満です。':v1<.005?'まず1手目の部品を選んで、大きさを動かしてください。':k2<2?(onR?'青い太い円に乗りました。2手目の直列部品で中心へ滑らせます。':'2手目は直列なので、1手目で青い太い円に乗せてください。'):(onG?'黄色い太い円に乗りました。2手目の並列部品で中心へ滑らせます。':'2手目は並列なので、1手目で黄色い太い円に乗せてください。'));
+    [...$('ml').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===[Z.x*50,Z.y*50].map(v=>Math.round(v)).join()));
+  }
+  const free=()=>{sol=-1;draw()},reset=()=>{$('v1').value=$('v2').value=0;free()};
+  on('k1 k2 v1 v2',free);$('mz').onclick=reset;
+  pick('ml',v=>{const [r,x]=v.split(',');Z=A(r/50,x/50);reset()});
+  $('ma').onclick=()=>{const s=solutions();if(!s.length){say('ms','この点には、つまみの範囲に収まる解がありません。点を中心に近づけてください。');return}
+    sol=(sol+1)%s.length;const e=s[sol];e.forEach((q,i)=>{$('k'+(i+1)).value=q[0];$('v'+(i+1)).value=q[1]});draw(e);
+    say('ms',`解 ${sol+1} / ${s.length}。${K[e[0][0]]}で${e[1][0]<2?'青':'黄色'}い太い円に乗せ、${K[e[1][0]]}で中心へ運びます。`)};
+  const d=$('mc').querySelector('[data-drag]'),mv=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('mc').getScreenCTM().inverse());let g=A((q.x-cx)/R,(cy-q.y)/R);const l=len(g);if(l>.93)g=g.times(.93/l);Z=zg(g);sol=-1;draw()};
+  d.onpointerdown=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('mc').getScreenCTM().inverse()),[x,y]=P(loadAt(1));if(Math.hypot(q.x-x,q.y-y)>34)return;d.setPointerCapture(e.pointerId);mv(e)};
+  d.onpointermove=e=>{if(d.hasPointerCapture(e.pointerId))mv(e)};
+  draw();
+
+  // 2手と4手の幅を比べる
+  const step=(r,to)=>{const q=r/to,s=Math.sqrt(q*(1-q));return [s*to,s/q/to]};   // 直列コイル、並列コンデンサ
+  function width(r,mids){
+    const el=[];let a=r;for(const m of mids){el.push(step(a,m));a=m}
+    const back=h=>el.reduce((g,[x,b])=>facing(shunt(A(0,b*h)),facing(series(A(0,x*h)),g)),reflect(A(r))).power();
+    let lo=1,hi=1;while(lo>.001&&back(lo-.001)<=.1)lo-=.001;while(hi<5&&back(hi+.001)<=.1)hi+=.001;return Math.round((hi-lo)*100)+'%';
+  }
+  $('bw').innerHTML=[20,10,5,2].map(r=>`<tr><td>${r}Ω</td><td>${width(r/50,[1])}</td><td>${width(r/50,[Math.sqrt(r/50),1])}</td></tr>`).join('');
+}
+
+/* 8. コードと、つなぎ方の比較 */
+$('src').textContent=$('model').textContent.trim();
+$('cas').innerHTML=[0,.05,.1,.125,.2,.25,.3,.375,.45].map(w=>{const h=series(A(0,2)),n=h.s21.power()**2,S=connect(connect(h,wire(w)),h);
+  return `<tr><td>${w.toFixed(3)}</td><td>${pct(n)}</td><td>${pct(S.s21.power())}</td></tr>`}).join('');
+</script>
+</body>
+</html>
