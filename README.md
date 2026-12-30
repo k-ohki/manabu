@@ -8,6 +8,7 @@
 - `spin-statistics/` … スピンと統計
 - `quantum-supercomputer/` … 量子スーパーコンピュータのつくり方
 - `s-parameter/` … Sパラメータ
+- `microwave/` … マイクロ波を基板で学ぶ
 
 ## 教材を増やすとき
 
