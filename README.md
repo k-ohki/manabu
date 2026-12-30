@@ -6,6 +6,7 @@
 - `josephson/` … ジョセフソン電流
 - `spin-statistics/` … スピンと統計
 - `quantum-supercomputer/` … 量子スーパーコンピュータのつくり方
+- `s-parameter/` … Sパラメータ
 
 ## 教材を増やすとき
 
