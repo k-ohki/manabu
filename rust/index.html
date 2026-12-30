@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust ステップ学習 | manabu</title>
+<meta name="description" content="Python・C++・JavaScriptを知っている人向けに、Rustを16ステップで学ぶ教材。最後はライフゲームを作る。言語の歴史の付録つき">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111110,#ecebe7);--plane:light-dark(#d8d8d4,#2a2a28);--mute:light-dark(#55554f,#a9a8a2);--line:light-dark(#c4c4bf,#3d3d3a);--acc:#ffe600;--code:#141413;--cink:#e9e8e3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:inherit}
+button,a.btn{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--plane)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;padding-top:28px;padding-bottom:20px}
+.top h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:700}
+.top p{margin:6px 0 0;color:var(--mute)}
+.prog{font-size:14px;color:var(--mute)}
+.prog b{color:var(--ink);font-size:22px}
+.steps{display:flex;gap:6px;padding:12px 20px;max-width:1240px;margin:0 auto}
+.steps a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);text-decoration:none;font-size:14px;white-space:nowrap}
+.steps a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps a.done::after{content:"✓";font-weight:700}
+.steps a.apx{border-style:dashed}
+.top a{font-weight:500}
+.back{max-width:1240px;margin:0 auto;padding:14px 20px 0;font-size:15px}
+.back a{display:inline-block;padding:8px 0}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}}
+</style>
+<header class="top">
+  <div class="back"><a href="../">教材メニューへ戻る</a></div>
+  <div class="wrap">
+    <div>
+      <h1>Rust ステップ学習</h1>
+      <p>Python・C++・JS を知っている人のための 16 ステップ。書いて、動かして、最後はライフゲームを作る。<br><a href="#appendix">付録：プログラミング言語の歴史と全体像 →</a></p>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+</header>
+<nav class="nav"><div class="steps scroll" id="steps"></div></nav>
+
+<style>
+.main{display:grid;gap:28px;padding-top:28px;padding-bottom:40px}
+@media(min-width:960px){.main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.panel{position:sticky;top:84px}}
+.kicker{font-size:14px;color:var(--mute);margin:0}
+article h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:4px 0 12px}
+.lead{font-size:18px;margin:0 0 16px}
+article p,article li{max-width:68ch}
+article ul{padding-inline-start:1.2em}
+article code{background:var(--plane);padding:1px 5px;font-size:.9em}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+td:last-child{font-weight:600}
+td code{background:none;padding:0}
+.main.wide{grid-template-columns:minmax(0,1fr)}.main.wide .panel{position:static}.main.wide article p,.main.wide article li{max-width:76ch}
+article h3{font-size:24px;line-height:1.15;margin:40px 0 8px}
+.thesis{font-size:clamp(20px,2.6vw,26px);line-height:1.4;font-weight:500;border-inline-start:6px solid var(--acc);padding-inline-start:16px;max-width:none!important}
+.map{display:grid;grid-template-columns:5.5em repeat(3,minmax(0,1fr));gap:4px;margin:20px 0;font-size:15px}
+.map div{background:var(--plane);padding:12px;min-height:84px}
+.map .h{background:none;min-height:0;padding:4px 8px;color:var(--mute);font-size:13px}
+.map .rs{background:var(--ink);color:var(--bg);font-weight:700}
+.map .rs span{display:block;font-weight:400;font-size:13px;opacity:.8}
+.map .no{background:none;border:1px dashed var(--line);color:var(--mute)}
+.tl{list-style:none;padding:0;margin:16px 0}
+.tl li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);max-width:none!important}
+.tl b{font-size:20px;line-height:1.2}
+.tl strong{display:block}
+.tl em{font-style:normal;color:var(--mute);font-size:15px}
+.tl .key{background:light-dark(#fffbd1,#2f2c12)}
+.ax{display:grid;gap:12px;margin:16px 0}
+.ax div{display:grid;grid-template-columns:minmax(0,1fr) 2em minmax(0,1.3fr);align-items:center;gap:8px}
+.ax span{padding:10px 12px;background:var(--plane)}
+.ax i{font-style:normal;text-align:center;font-size:20px}
+.ax span:last-child{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.map{grid-template-columns:4em repeat(3,minmax(0,1fr));font-size:13px}.map div{padding:8px}.tl li{grid-template-columns:4em minmax(0,1fr)}.ax div{grid-template-columns:minmax(0,1fr)}.ax i{transform:rotate(90deg)}}
+</style>
+<main class="wrap main">
+<article id="art" aria-live="polite"></article>
+
+<style>
+.panel{background:var(--code);color:var(--cink);border:1px solid #000}
+.tabs{display:flex;border-bottom:1px solid #333}
+.tabs button{flex:1;min-height:44px;background:none;border:0;color:#a9a8a2;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--acc)}
+.task{margin:0;padding:12px 16px;border-bottom:1px solid #333;font-size:15px;color:#fff}
+.task:empty{display:none}
+textarea{display:block;width:100%;min-height:340px;resize:vertical;background:#0c0c0b;color:var(--cink);border:0;padding:14px 16px;font-size:14px;line-height:1.55;tab-size:4;white-space:pre;overflow:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid #333}
+.bar button,.bar a{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #555;background:none;color:var(--cink);text-decoration:none;font-size:15px}
+.bar .run{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+.bar .ghost{margin-inline-start:auto}
+.out{padding:0 16px 16px}
+.out h3{font-size:13px;font-weight:500;color:#a9a8a2;margin:14px 0 6px}
+.out pre{margin:0;background:#0c0c0b;padding:12px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;min-height:2.5em}
+.note{font-size:13px;color:#a9a8a2;margin:8px 0 0}
+</style>
+<section class="panel" aria-label="コードエディタ">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-m="ex" aria-selected="true">サンプル</button>
+    <button role="tab" data-m="task" aria-selected="false">課題</button>
+    <button role="tab" data-m="ans" aria-selected="false">解答</button>
+  </div>
+  <p class="task" id="task"></p>
+  <textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Rust コード"></textarea>
+  <div class="bar">
+    <a class="run" id="pg" href="https://play.rust-lang.org/" target="_blank" rel="noopener">Playground で実行 ↗</a>
+    <button id="reset" class="ghost">元に戻す</button>
+  </div>
+  <div class="out">
+    <h3 id="exph">期待される出力</h3>
+    <pre id="exp"></pre>
+    <p class="note" id="note">Playground（play.rust-lang.org）は本物の rustc でコンパイル・実行します。編集したコードがそのまま渡ります。</p>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line)}
+.pn{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:20px}
+.pn button{min-height:48px;padding:0 20px;border:1px solid var(--ink);background:none;color:var(--ink);font-size:16px}
+.pn #done{background:var(--ink);color:var(--bg)}
+.pn button:disabled{opacity:.35;cursor:default}
+.next{background:var(--plane)}
+.next .wrap{padding-top:28px;padding-bottom:36px;display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.next h2{grid-column:1/-1;margin:0 0 8px;font-size:28px;line-height:1.1}
+.next a{display:block;font-weight:700}
+.next p{margin:2px 0 12px;color:var(--mute);font-size:15px}
+</style>
+<div class="foot">
+  <div class="pn wrap" style="max-width:1240px">
+    <button id="prev">← 前のステップ</button>
+    <button id="done">完了にして次へ →</button>
+  </div>
+</div>
+<section class="next">
+  <div class="wrap">
+    <h2>16 ステップの先へ</h2>
+    <div><a href="https://doc.rust-jp.rs/book-ja/">The Rust Programming Language 日本語版</a><p>通称「The Book」。ライフタイム、モジュール、スマートポインタ、並行性まで。</p></div>
+    <div><a href="https://github.com/rust-lang/rustlings">Rustlings</a><p>コンパイルエラーを直していく小さな演習集。ローカルで cargo と一緒に。</p></div>
+    <div><a href="https://doc.rust-lang.org/rust-by-example/">Rust by Example</a><p>短いコード例で機能を引ける辞書的な使い方に。</p></div>
+    <div><a href="https://play.rust-lang.org/">Rust Playground</a><p>インストールなしで試せる公式の実行環境。Clippy やアセンブリ出力も見られる。</p></div>
+  </div>
+</section>
+<footer class="back" style="padding-bottom:24px"><a href="../">教材メニューへ戻る</a></footer>
+
+<script>
+{
+/*DATA*/
+const USE=`use std::fmt;
+
+`;
+const STRUCT=`struct World {
+    w: usize,
+    h: usize,
+    cells: Vec<bool>, // 盤面を 1 次元に並べる（添字は y * w + x）
+}
+
+`;
+const GET=`    fn get(&self, x: usize, y: usize) -> bool {
+        self.cells[self.idx(x, y)]
+    }
+`;
+const STEPFN=`    // 周囲 8 マスの生存数（端は反対側とつながるトーラス）
+    fn neighbors(&self, x: usize, y: usize) -> usize {
+        let mut n = 0;
+        for dy in [-1i32, 0, 1] {
+            for dx in [-1i32, 0, 1] {
+                if dx == 0 && dy == 0 {
+                    continue;
+                }
+                let nx = (x as i32 + dx).rem_euclid(self.w as i32) as usize;
+                let ny = (y as i32 + dy).rem_euclid(self.h as i32) as usize;
+                if self.get(nx, ny) {
+                    n += 1;
+                }
+            }
+        }
+        n
+    }
+    fn step(&self) -> World {
+        let mut next = World::new(self.w, self.h);
+        for y in 0..self.h {
+            for x in 0..self.w {
+                let live = match (self.get(x, y), self.neighbors(x, y)) {
+                    (true, 2) | (true, 3) => true, // 生き残る
+                    (false, 3) => true,            // 誕生
+                    _ => false,                    // 過疎・過密で死ぬ
+                };
+                if live {
+                    next.set(x, y);
+                }
+            }
+        }
+        next
+    }
+`;
+const IMPL=extra=>`impl World {
+    fn new(w: usize, h: usize) -> Self {
+        World { w, h, cells: vec![false; w * h] }
+    }
+    fn idx(&self, x: usize, y: usize) -> usize {
+        y * self.w + x
+    }
+    fn set(&mut self, x: usize, y: usize) {
+        let i = self.idx(x, y); // 先に添字を計算してから
+        self.cells[i] = true;   // 可変で借りて書き込む
+    }
+${extra}    fn alive(&self) -> usize {
+        self.cells.iter().filter(|&&c| c).count()
+    }
+}
+
+`;
+const DISP=`impl fmt::Display for World {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        for row in self.cells.chunks(self.w) {
+            let line: String = row.iter().map(|&c| if c { '■' } else { '·' }).collect();
+            writeln!(f, "{line}")?;
+        }
+        Ok(())
+    }
+}
+
+`;
+const PARSE=`#[derive(Debug)]
+enum ParseError {
+    Empty,
+    Ragged { line: usize },
+    BadChar(char),
+}
+
+impl World {
+    // "#" = 生、"." = 死 の文字列から盤面を作る
+    fn parse(s: &str) -> Result<World, ParseError> {
+        let lines: Vec<&str> = s
+            .lines()
+            .map(|l| l.trim())
+            .filter(|l| !l.is_empty())
+            .collect();
+        if lines.is_empty() {
+            return Err(ParseError::Empty);
+        }
+        let w = lines[0].chars().count();
+        let mut world = World::new(w, lines.len());
+        for (y, line) in lines.iter().enumerate() {
+            if line.chars().count() != w {
+                return Err(ParseError::Ragged { line: y + 1 });
+            }
+            for (x, c) in line.chars().enumerate() {
+                match c {
+                    '#' => world.set(x, y),
+                    '.' => {}
+                    other => return Err(ParseError::BadChar(other)),
+                }
+            }
+        }
+        Ok(world)
+    }
+}
+
+`;
+const SIM=`impl World {
+    // 小さなパターンを (ox, oy) に貼り付ける
+    fn stamp(&mut self, pat: &World, ox: usize, oy: usize) {
+        for y in 0..pat.h {
+            for x in 0..pat.w {
+                if pat.get(x, y) {
+                    self.set(ox + x, oy + y);
+                }
+            }
+        }
+    }
+}
+
+// 個体数の推移と、同じ盤面が再登場した (最初の世代, 今の世代) を返す
+fn simulate(mut world: World, max: usize) -> (Vec<usize>, Option<(usize, usize)>) {
+    let mut seen: HashMap<Vec<bool>, usize> = HashMap::new();
+    let mut pop = Vec::new();
+    for g in 0..=max {
+        if let Some(&first) = seen.get(&world.cells) {
+            return (pop, Some((first, g)));
+        }
+        seen.insert(world.cells.clone(), g);
+        pop.push(world.alive());
+        world = world.step();
+    }
+    (pop, None)
+}
+
+fn spark(v: &[usize]) -> String {
+    let bars = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
+    let max = v.iter().copied().max().unwrap_or(1).max(1);
+    v.iter().take(40).map(|&n| bars[n * 7 / max]).collect()
+}
+
+`;
+const M13=`fn main() {
+    let mut world = World::new(6, 4);
+    world.set(1, 1);
+    world.set(2, 1);
+    world.set(3, 2);
+    println!("{}x{} の世界", world.w, world.h);
+    print!("{world}");
+    println!("生存: {}", world.alive());
+}
+`;
+const M13T=`fn main() {
+    let mut world = World::new(6, 4);
+    world.set(1, 1);
+    println!("{} {}", world.get(1, 1), world.get(0, 0));
+}
+`;
+const M14=`fn main() {
+    let mut world = World::new(5, 5);
+    for x in 1..=3 {
+        world.set(x, 2); // 横一列の「ブリンカー」
+    }
+    for g in 0..3 {
+        println!("世代 {g}");
+        print!("{world}");
+        world = world.step(); // 古い盤面は drop、新しい盤面に置き換え
+    }
+}
+`;
+const M14S=`fn main() {
+    let mut world = World::new(6, 6);
+    for (x, y) in [(1, 0), (2, 1), (0, 2), (1, 2), (2, 2)] {
+        world.set(x, y); // グライダー
+    }
+    // ここで 4 世代進めてから表示する
+    print!("{world}");
+}
+`;
+const M14A=`fn main() {
+    let mut world = World::new(6, 6);
+    for (x, y) in [(1, 0), (2, 1), (0, 2), (1, 2), (2, 2)] {
+        world.set(x, y); // グライダー
+    }
+    for _ in 0..4 {
+        world = world.step();
+    }
+    print!("{world}");
+}
+`;
+const M15=`fn main() {
+    let inputs = [
+        "
+        .#.
+        ..#
+        ###
+        ",
+        "",
+        "##\\n#",
+        "#x",
+    ];
+    for s in inputs {
+        match World::parse(s) {
+            Ok(w) => print!("OK {}x{}\\n{w}", w.w, w.h),
+            Err(e) => println!("エラー: {e:?}"),
+        }
+    }
+}
+`;
+const F15S=`// 文字列を読み、n 世代進めた後の生存数を返す。失敗は ? で伝播させる
+fn alive_after(s: &str, n: usize) -> Result<usize, ParseError> {
+    todo!()
+}
+
+fn main() {
+    let glider = ".#...\\n..#..\\n###..\\n.....\\n.....";
+    println!("{:?}", alive_after(glider, 4));
+    println!("{:?}", alive_after("#?", 1));
+}
+`;
+const F15A=`fn alive_after(s: &str, n: usize) -> Result<usize, ParseError> {
+    let mut world = World::parse(s)?;
+    for _ in 0..n {
+        world = world.step();
+    }
+    Ok(world.alive())
+}
+
+fn main() {
+    let glider = ".#...\\n..#..\\n###..\\n.....\\n.....";
+    println!("{:?}", alive_after(glider, 4));
+    println!("{:?}", alive_after("#?", 1));
+}
+`;
+const M16=`fn main() {
+    let patterns = [
+        ("ブロック", "##\\n##"),
+        ("ブリンカー", "###"),
+        ("グライダー", ".#.\\n..#\\n###"),
+        ("R ペントミノ", ".##\\n##.\\n.#."),
+    ];
+    for (name, src) in patterns {
+        let pat = match World::parse(src) {
+            Ok(p) => p,
+            Err(e) => {
+                println!("{name}: {e:?}");
+                continue;
+            }
+        };
+        let mut world = World::new(10, 10);
+        world.stamp(&pat, 3, 3);
+        let (pop, cycle) = simulate(world, 200);
+        match cycle {
+            Some((s, g)) if g - s == 1 => println!("{name}: 世代 {s} で静止"),
+            Some((s, g)) => println!("{name}: 世代 {s} から周期 {} で繰り返す", g - s),
+            None => println!("{name}: 200 世代では決着せず"),
+        }
+        println!("  個体数 {}", spark(&pop));
+    }
+}
+`;
+const C13=USE+STRUCT+IMPL('')+DISP;
+const C14=USE+STRUCT+IMPL(GET+STEPFN)+DISP;
+const C16=`use std::collections::HashMap;
+`+C14+PARSE+SIM+M16;
+const BIRTH=`(false, 3) => true,            // 誕生`;
+/*S*/
+const S=[
+{t:"Hello, Rust と cargo",lead:"まず動かす。Rust はコンパイル言語で、GC なしにメモリ安全を「コンパイル時」に保証するのが最大の特徴です。",
+body:`<ul><li><code>fn main()</code> がエントリポイント（C++ と同じ）。</li><li><code>println!</code> の <code>!</code> はマクロの印。フォーマット文字列はコンパイル時に型チェックされます。</li><li><code>{}</code> は Display 表示、<code>{:?}</code> は Debug 表示。Python の <code>str()</code> と <code>repr()</code> の関係に近い。</li><li><code>{name}</code> のように変数を直接埋め込める（f-string / テンプレートリテラル相当）。</li></ul><p>ローカルでは rustup を入れて <code>cargo new hello &amp;&amp; cd hello &amp;&amp; cargo run</code>。cargo はパッケージ管理・ビルド・テストを一手に担う、npm と CMake を合わせたような存在です。</p><p>Rust が言語の系譜のどこに位置するかを先に掴みたい人は、<a href="#appendix">付録「プログラミング言語の歴史と全体像」</a>から読んでも構いません。</p>`,
+cmp:[["出力","print(f\"{x}\")","console.log(`${x}`)","std::cout << x","println!(\"{x}\")"],["入口","if __name__ == ...","なし","int main()","fn main()"],["ビルド/依存","pip / uv","npm / pnpm","CMake 等","cargo"]],
+code:`fn main() {
+    let name = "Rust";
+    let year = 2015;
+    println!("Hello, {}!", name);
+    println!("{name} 1.0 は {year} 年にリリース");
+    println!("デバッグ表示: {:?}", (1, "two", 3.0));
+}`,
+out:`Hello, Rust!
+Rust 1.0 は 2015 年にリリース
+デバッグ表示: (1, "two", 3.0)`,
+tq:"変数 a = 1, b = 2 を使って「1 + 2 = 3」と表示しよう。",
+ts:`fn main() {
+    let a = 1;
+    let b = 2;
+    // ここに println! を書く
+}`,
+ta:`fn main() {
+    let a = 1;
+    let b = 2;
+    println!("{a} + {b} = {}", a + b);
+}`,
+to:"1 + 2 = 3"},
+
+{t:"変数と可変性",lead:"変数はデフォルトで不変。書き換えたいときだけ mut を付けます。",
+body:`<ul><li><code>let</code> は JS の <code>const</code>、<code>let mut</code> は JS の <code>let</code> に相当。C++ とは逆で「const がデフォルト」。</li><li>同じ名前で <code>let</code> し直すと<strong>シャドーイング</strong>。型を変えても OK（Python の再代入に見た目は近いが、別の変数ができる）。</li><li><code>const</code> は型注釈必須のコンパイル時定数。数値は <code>100_000</code> と区切れる。</li></ul>`,
+cmp:[["不変","（慣習のみ）","const x = 5","const int x = 5;","let x = 5;"],["可変","x = 5","let x = 5","int x = 5;","let mut x = 5;"],["定数","MAX = 100","const MAX = 100","constexpr int MAX","const MAX: u32 = 100;"]],
+code:`fn main() {
+    let x = 5;
+    // x = 6; // ← 外すとエラー: 不変変数への再代入
+    let mut count = 0;
+    count += 1;
+    println!("count = {count}");
+
+    let x = x * 2;               // シャドーイング（新しい x）
+    let x = format!("x は {x}"); // 型が i32 → String に変わってもOK
+    println!("{x}");
+
+    const MAX_POINTS: u32 = 100_000;
+    println!("{MAX_POINTS}");
+}`,
+out:`count = 1
+x は 10
+100000`,
+tq:"コンパイルエラーを直して、1〜10 の合計を表示しよう。",
+ts:`fn main() {
+    let total = 0;
+    for i in 1..=10 {
+        total += i;
+    }
+    println!("{total}");
+}`,
+ta:`fn main() {
+    let mut total = 0;
+    for i in 1..=10 {
+        total += i;
+    }
+    println!("{total}");
+}`,
+to:"55"},
+
+{t:"基本の型",lead:"静的型付けだが推論が強い。そして暗黙の型変換は一切ありません。",
+body:`<ul><li>整数は <code>i8〜i128</code> / <code>u8〜u128</code>、ポインタ幅は <code>isize</code> / <code>usize</code>（添字や長さは usize）。デフォルトは <code>i32</code>、浮動小数は <code>f64</code>。</li><li><code>char</code> は 4 バイトの Unicode スカラ値。🦀 も 1 文字。</li><li>i32 と f64、i32 と usize は混ぜて計算できない。<code>as</code> で明示的に変換する。</li><li>デバッグビルドでは整数オーバーフローは panic（C++ の未定義動作とは違う）。</li><li>文字列は 2 種類：所有する <code>String</code>（≒ std::string）と借りた <code>&amp;str</code>（≒ std::string_view）。詳しくはステップ 6〜7。</li></ul>`,
+cmp:[["整数","int（任意長）","number / bigint","int, int64_t","i32, i64, u8, usize…"],["変換","暗黙あり","暗黙あり","暗黙あり","as で明示のみ"],["配列","list","Array","std::array","[i32; 3]"],["タプル","(1, \"a\")","[1, \"a\"]","std::tuple","(1, \"a\")"]],
+code:`fn main() {
+    let a: i32 = -42;
+    let b: u8 = 255;
+    let c = 3.14;            // f64 と推論
+    let ok: bool = true;
+    let ch: char = '🦀';
+    let t: (i32, &str) = (1, "one");
+    let arr = [10, 20, 30];  // [i32; 3]
+
+    println!("{a} {b} {c} {ok} {ch}");
+    println!("{} {}", t.0, t.1);
+    println!("{:?} len={}", arr, arr.len());
+
+    let sum = a as f64 + c;  // i32 + f64 はそのままでは不可
+    println!("{sum:.2}");
+}`,
+out:`-42 255 3.14 true 🦀
+1 one
+[10, 20, 30] len=3
+-38.86`,
+tq:"平均値を小数点以下 2 桁で表示したい。型のエラーを as で直そう。",
+ts:`fn main() {
+    let arr = [3, 7, 8];
+    let mut sum = 0;
+    for v in arr {
+        sum += v;
+    }
+    let avg = sum / arr.len(); // ← i32 と usize は割れない
+    println!("{avg:.2}");
+}`,
+ta:`fn main() {
+    let arr = [3, 7, 8];
+    let mut sum = 0;
+    for v in arr {
+        sum += v;
+    }
+    let avg = sum as f64 / arr.len() as f64;
+    println!("{avg:.2}");
+}`,
+to:"6.00"},
+
+{t:"関数と「式」",lead:"Rust はほぼすべてが式。ブロックの最後の式（セミコロンなし）がその値になります。",
+body:`<ul><li>引数と戻り値の型は必須。<code>-&gt; i32</code> が戻り値の型。</li><li>最後の行にセミコロンを付けないとそれが戻り値。付けると文になり、値は <code>()</code>（unit 型 ≒ void）になる。</li><li><code>{ ... }</code> ブロックも値を持つので、<code>let y = { ...; x * x };</code> と書ける。</li><li>複数の値はタプルで返し、<code>let (q, r) = ...</code> で分解（Python のアンパック、JS の分割代入と同じ感覚）。</li></ul>`,
+cmp:[["定義","def add(a, b):","function add(a, b)","int add(int a, int b)","fn add(a: i32, b: i32) -> i32"],["戻り値","return a + b","return a + b","return a + b;","a + b（末尾式）"],["複数返却","return q, r","return [q, r]","std::pair / tuple","(q, r)"]],
+code:`fn add(a: i32, b: i32) -> i32 {
+    a + b // セミコロンなし = 戻り値
+}
+
+fn divmod(a: i32, b: i32) -> (i32, i32) {
+    (a / b, a % b)
+}
+
+fn main() {
+    let y = {
+        let x = 3;
+        x * x + 1      // ブロックの値
+    };
+    println!("{}", add(2, 3));
+    let (q, r) = divmod(17, 5);
+    println!("q={q} r={r} y={y}");
+}`,
+out:`5
+q=3 r=2 y=10`,
+tq:"square がコンパイルエラーになる。1 文字だけ直そう。",
+ts:`fn square(n: i64) -> i64 {
+    n * n;
+}
+
+fn main() {
+    println!("{}", square(12));
+}`,
+ta:`fn square(n: i64) -> i64 {
+    n * n
+}
+
+fn main() {
+    println!("{}", square(12));
+}`,
+to:"144"},
+
+{t:"制御フロー",lead:"if も loop も match も値を返せる式。三項演算子はなく if 式で書きます。",
+body:`<ul><li>条件に括弧は不要、ブレースは必須。条件は <code>bool</code> のみ（0 や空文字は偽にならない）。</li><li><code>for i in 0..3</code> は 0,1,2。<code>0..=3</code> で 3 を含む（Python の range と同じ半開区間がデフォルト）。</li><li><code>loop</code> は無限ループ。<code>break 値</code> でループから値を返せる。</li><li><code>match</code> は強化版 switch。範囲・タプル・<code>_</code>（その他）でマッチでき、<strong>網羅していないとコンパイルエラー</strong>。</li></ul>`,
+cmp:[["三項","a if c else b","c ? a : b","c ? a : b","if c { a } else { b }"],["範囲ループ","for i in range(3)","for (let i=0;i<3;i++)","for (int i=0;i<3;i++)","for i in 0..3"],["分岐","match（3.10+）","switch","switch","match（網羅必須）"]],
+code:`fn main() {
+    let n = 7;
+    let kind = if n % 2 == 0 { "偶数" } else { "奇数" };
+    println!("{n} は{kind}");
+
+    for i in 0..3 {
+        print!("[{i}]"); // print! は改行しない
+    }
+    println!();
+
+    let mut c = 0;
+    let found = loop {
+        c += 1;
+        if c * c > 50 { break c; } // ループの値を返す
+    };
+    println!("found = {found}");
+
+    let grade = match 85 {
+        90..=100 => "A",
+        80..=89 => "B",
+        _ => "C",
+    };
+    println!("grade = {grade}");
+}`,
+out:`7 は奇数
+[0][1][2]
+found = 8
+grade = B`,
+tq:"FizzBuzz（1〜15）を、match (n % 3, n % 5) で書こう。",
+ts:`fn main() {
+    for n in 1..=15 {
+        // match (n % 3, n % 5) { ... } で書き換える
+        println!("{n}");
+    }
+}`,
+ta:`fn main() {
+    for n in 1..=15 {
+        match (n % 3, n % 5) {
+            (0, 0) => println!("FizzBuzz"),
+            (0, _) => println!("Fizz"),
+            (_, 0) => println!("Buzz"),
+            _ => println!("{n}"),
+        }
+    }
+}`,
+to:`1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz`},
+
+{t:"所有権（ownership）",lead:"Rust の核心。値には必ず 1 人の所有者がいて、所有者がスコープを抜けると値は解放されます。",
+body:`<ul><li><code>let b = a;</code> で String の所有権は a から b へ<strong>ムーブ</strong>。以後 a は使えない（コンパイラが止める）。</li><li>C++ で言えば「代入がデフォルトで <code>std::move</code>」。ただし moved-from の変数を触るとコンパイルエラーになる点が違う。</li><li>Python / JS は同じオブジェクトを複数の名前が共有し GC が片付ける。Rust は共有したければ「借用」（次のステップ）を使う。</li><li>コピーしたいときは <code>.clone()</code> と明示。i32 や bool など小さな型は <code>Copy</code> で自動コピー。</li><li>スコープ終わりの解放は C++ の RAII（デストラクタ）と同じ考え方で、Rust では <code>drop</code> と呼ぶ。</li></ul><p>手動管理でも GC でもない「第三の道」がなぜ今になって実現できたのかは、<a href="#appendix">付録</a>の「コンパイラの進化で可能になったこと」で扱います。</p>`,
+cmp:[["b = a の意味","同じ物を共有","同じ物を共有","コピー","ムーブ（a は無効）"],["複製","copy.deepcopy","structuredClone","コピーコンストラクタ","a.clone()"],["解放","GC","GC","デストラクタ","スコープ終了で drop"]],
+code:`fn take(s: String) {
+    println!("受け取った: {s}");
+} // ここで s は drop（解放）される
+
+fn main() {
+    let a = String::from("hello");
+    let b = a;               // 所有権が a → b にムーブ
+    // println!("{a}");     // ← 外すとエラー: a はムーブ済み
+    println!("{b}");
+
+    let c = b.clone();       // 明示的なディープコピー
+    take(b);                 // b は関数へムーブ
+    println!("{c} はまだ使える");
+
+    let x = 5;
+    let y = x;               // i32 は Copy なので複製される
+    println!("{x} {y}");
+}`,
+out:`hello
+受け取った: hello
+hello はまだ使える
+5 5`,
+tq:"msg を shout に渡した後も使いたい。まずは clone で直してみよう（次のステップでもっと良い方法を学ぶ）。",
+ts:`fn shout(s: String) -> String {
+    s.to_uppercase()
+}
+
+fn main() {
+    let msg = String::from("hi");
+    let loud = shout(msg);
+    println!("{msg} -> {loud}");
+}`,
+ta:`fn shout(s: String) -> String {
+    s.to_uppercase()
+}
+
+fn main() {
+    let msg = String::from("hi");
+    let loud = shout(msg.clone());
+    println!("{msg} -> {loud}");
+}`,
+to:"hi -> HI"},
+
+{t:"借用と参照",lead:"所有権を渡さずに値を「貸す」のが借用。&T は読み取り専用、&mut T は書き換え可能な参照です。",
+body:`<p>ルールは 1 つだけ。<strong>ある時点で「&amp;mut が 1 つ」か「&amp; が何個でも」のどちらか</strong>。これでデータ競合とダングリング参照をコンパイル時に排除します。</p><ul><li>C++ の参照に見た目は近いが、寿命と排他性をコンパイラ（借用チェッカー）が検査する。</li><li>関数は <code>&amp;mut</code> を受け取ったら呼び出し元の値を直接変更できる。呼ぶ側も <code>&amp;mut s</code> と明示するので、どこで変更されるか一目でわかる。</li><li>文字列を受け取る関数は <code>&amp;String</code> より <code>&amp;str</code> が慣用。String からも文字列リテラルからも渡せる。</li></ul>`,
+cmp:[["読み取り参照","（全部参照）","（全部参照）","const T&","&T"],["書き換え参照","（全部参照）","（全部参照）","T&","&mut T"],["安全性","実行時","実行時","プログラマ任せ","コンパイル時に検査"]],
+code:`fn len_of(s: &str) -> usize {
+    s.len()
+}
+
+fn push_world(s: &mut String) {
+    s.push_str(", world");
+}
+
+fn main() {
+    let mut s = String::from("hello");
+    let n = len_of(&s);      // 不変借用: 所有権は移らない
+    push_world(&mut s);      // 可変借用: s が書き換わる
+    println!("{s} ({n} → {})", s.len());
+
+    let r1 = &s;
+    let r2 = &s;             // 不変参照は何個でもOK
+    // let r3 = &mut s;     // ← 外すとエラー: r1, r2 が下でまだ使われる
+    println!("{r1} / {r2}");
+}`,
+out:`hello, world (5 → 12)
+hello, world / hello, world`,
+tq:"前のステップの課題を、clone を使わず借用で直そう（shout の引数を &str に）。",
+ts:`fn shout(s: String) -> String {
+    s.to_uppercase()
+}
+
+fn main() {
+    let msg = String::from("hi");
+    let loud = shout(msg);
+    println!("{msg} -> {loud}");
+}`,
+ta:`fn shout(s: &str) -> String {
+    s.to_uppercase()
+}
+
+fn main() {
+    let msg = String::from("hi");
+    let loud = shout(&msg);
+    println!("{msg} -> {loud}");
+}`,
+to:"hi -> HI"},
+
+{t:"構造体と impl",lead:"class の代わりに、データ（struct）とメソッド（impl）を分けて書きます。継承はありません。",
+body:`<ul><li>メソッドの第 1 引数は <code>&amp;self</code>（読むだけ）、<code>&amp;mut self</code>（書き換える）、<code>self</code>（消費する）。Python の self を明示する書き方に近い。</li><li><code>Self</code> は自分の型。コンストラクタは慣習的に <code>new</code> という関連関数（≒ static メソッド）で、<code>Point::new()</code> と呼ぶ。</li><li><code>Point { x, y }</code> は JS のショートハンドプロパティと同じ省略記法。</li><li><code>#[derive(Debug, Clone)]</code> で <code>{:?}</code> 表示や clone を自動実装（Python の dataclass に近い）。</li></ul>`,
+cmp:[["型定義","class / @dataclass","class","struct / class","struct + impl"],["コンストラクタ","__init__","constructor","コンストラクタ","fn new() -> Self（慣習）"],["継承","あり","あり","あり","なし（トレイトで共通化）"]],
+code:`#[derive(Debug, Clone)]
+struct Point {
+    x: f64,
+    y: f64,
+}
+
+impl Point {
+    fn new(x: f64, y: f64) -> Self {
+        Point { x, y }
+    }
+    fn dist(&self, other: &Point) -> f64 {
+        ((self.x - other.x).powi(2) + (self.y - other.y).powi(2)).sqrt()
+    }
+    fn shift(&mut self, dx: f64) {
+        self.x += dx;
+    }
+}
+
+fn main() {
+    let mut p = Point::new(0.0, 0.0);
+    let q = Point::new(3.0, 4.0);
+    println!("{}", p.dist(&q));
+    p.shift(1.5);
+    println!("{:?}", p);
+}`,
+out:`5
+Point { x: 1.5, y: 0.0 }`,
+tq:"Rect に area()（面積）と is_square()（正方形か）を実装しよう。",
+ts:`struct Rect {
+    w: u32,
+    h: u32,
+}
+
+impl Rect {
+    // fn area(&self) -> u32
+    // fn is_square(&self) -> bool
+}
+
+fn main() {
+    let r = Rect { w: 3, h: 4 };
+    println!("{} {}", r.area(), r.is_square());
+}`,
+ta:`struct Rect {
+    w: u32,
+    h: u32,
+}
+
+impl Rect {
+    fn area(&self) -> u32 {
+        self.w * self.h
+    }
+    fn is_square(&self) -> bool {
+        self.w == self.h
+    }
+}
+
+fn main() {
+    let r = Rect { w: 3, h: 4 };
+    println!("{} {}", r.area(), r.is_square());
+}`,
+to:"12 false"},
+
+{t:"enum と Option",lead:"Rust の enum は各バリアントがデータを持てる「タグ付き共用体」。そして null は存在しません。",
+body:`<ul><li><code>enum Shape { Circle(f64), Rect { w, h } }</code> は C++ の <code>std::variant</code>、TS の判別共用体に相当。</li><li><code>match</code> で中身を取り出す。バリアントを書き漏らすとコンパイルエラー。</li><li>「値がないかも」は <code>Option&lt;T&gt;</code> = <code>Some(値)</code> か <code>None</code>。TS の <code>T | null</code> に似ているが、取り出す前に必ず場合分けを強制される。</li><li>片方だけ扱いたいときは <code>if let Some(x) = ...</code>。</li><li><code>&amp;[i32]</code> はスライス（配列や Vec の一部を借りたもの）。</li></ul>`,
+cmp:[["値なし","None","null / undefined","nullptr / std::optional","Option<T>（None）"],["データ付き列挙","（なし）","TS 判別共用体","std::variant","enum"],["取り出し","if x is not None","x ?? 既定","*opt","match / if let"]],
+code:`enum Shape {
+    Circle(f64),
+    Rect { w: f64, h: f64 },
+}
+
+fn area(s: &Shape) -> f64 {
+    match s {
+        Shape::Circle(r) => 3.14 * r * r,
+        Shape::Rect { w, h } => w * h,
+    }
+}
+
+fn find_even(v: &[i32]) -> Option<i32> {
+    for &x in v {
+        if x % 2 == 0 { return Some(x); }
+    }
+    None
+}
+
+fn main() {
+    let shapes = [Shape::Circle(1.0), Shape::Rect { w: 2.0, h: 3.0 }];
+    for s in &shapes {
+        println!("{}", area(s));
+    }
+    match find_even(&[1, 3, 4, 5]) {
+        Some(n) => println!("見つかった: {n}"),
+        None => println!("なし"),
+    }
+    if let Some(n) = find_even(&[1, 3]) {
+        println!("{n}");
+    } else {
+        println!("偶数なし");
+    }
+}`,
+out:`3.14
+6
+見つかった: 4
+偶数なし`,
+tq:"0 で割るときは None を返す safe_div を実装しよう（todo!() を置き換える）。",
+ts:`fn safe_div(a: i32, b: i32) -> Option<i32> {
+    todo!()
+}
+
+fn main() {
+    for b in [2, 0] {
+        match safe_div(10, b) {
+            Some(q) => println!("10 / {b} = {q}"),
+            None => println!("10 / {b} は計算できない"),
+        }
+    }
+}`,
+ta:`fn safe_div(a: i32, b: i32) -> Option<i32> {
+    if b == 0 { None } else { Some(a / b) }
+}
+
+fn main() {
+    for b in [2, 0] {
+        match safe_div(10, b) {
+            Some(q) => println!("10 / {b} = {q}"),
+            None => println!("10 / {b} は計算できない"),
+        }
+    }
+}`,
+to:`10 / 2 = 5
+10 / 0 は計算できない`},
+
+{t:"エラー処理：Result と ?",lead:"例外はありません。失敗しうる関数は Result<T, E>（Ok か Err）を返し、呼び出し側が処理します。",
+body:`<ul><li><code>?</code> 演算子は「Err ならその場で return、Ok なら中身を取り出す」。try/catch を書かずにエラーを上へ伝播できる。</li><li><code>.unwrap()</code> は失敗時に panic（プログラム停止）。試し書きやテストでのみ使い、本番では match や <code>?</code> を使う。</li><li>panic は「回復不能なバグ」、Result は「起こりうる失敗」と役割が分かれている。</li><li>関数シグネチャを見るだけで失敗しうるかがわかるのが利点（Go の err 返却に近いが、無視できない）。</li></ul>`,
+cmp:[["失敗の表現","例外","例外 / Promise reject","例外 / std::expected","Result<T, E>"],["伝播","自動（raise）","自動（throw）","自動","? で明示"],["捕捉","try/except","try/catch","try/catch","match / if let"]],
+code:`use std::num::ParseIntError;
+
+fn parse_and_double(s: &str) -> Result<i32, ParseIntError> {
+    let n: i32 = s.trim().parse()?; // 失敗なら即 Err を返す
+    Ok(n * 2)
+}
+
+fn main() {
+    for input in ["21", " 8 ", "abc"] {
+        match parse_and_double(input) {
+            Ok(v) => println!("{input:?} → {v}"),
+            Err(e) => println!("{input:?} → エラー: {e}"),
+        }
+    }
+    let v = parse_and_double("5").unwrap(); // 失敗なら panic
+    println!("{v}");
+}`,
+out:`"21" → 42
+" 8 " → 16
+"abc" → エラー: invalid digit found in string
+10`,
+tq:"カンマ区切りの数値を合計する sum_csv を、? を使って完成させよう。",
+ts:`use std::num::ParseIntError;
+
+fn sum_csv(s: &str) -> Result<i32, ParseIntError> {
+    let mut total = 0;
+    for part in s.split(',') {
+        // part を parse して total に足す（? を使う）
+    }
+    Ok(total)
+}
+
+fn main() {
+    println!("{:?}", sum_csv("1,2,3"));
+    println!("{:?}", sum_csv("1,x,3"));
+}`,
+ta:`use std::num::ParseIntError;
+
+fn sum_csv(s: &str) -> Result<i32, ParseIntError> {
+    let mut total = 0;
+    for part in s.split(',') {
+        total += part.trim().parse::<i32>()?;
+    }
+    Ok(total)
+}
+
+fn main() {
+    println!("{:?}", sum_csv("1,2,3"));
+    println!("{:?}", sum_csv("1,x,3"));
+}`,
+to:`Ok(6)
+Err(ParseIntError { kind: InvalidDigit })`},
+
+{t:"トレイトとジェネリクス",lead:"トレイトは「この型ができること」の宣言。インターフェースや C++ の concept に当たります。",
+body:`<ul><li><code>impl Speak for Dog</code> で既存の型にも後から実装できる。デフォルト実装も書ける。</li><li><code>fn f&lt;T: Speak&gt;(x: &amp;T)</code> はジェネリクス。C++ テンプレートと同じく型ごとに展開され（単相化）、実行時コストなし。</li><li><code>Box&lt;dyn Speak&gt;</code> はトレイトオブジェクト。vtable 経由の動的ディスパッチで、C++ の仮想関数に相当。異なる型を 1 つの Vec に入れたいときに使う。</li><li>Python のダックタイピングとの違いは、必要な能力をコンパイル時に要求すること。</li></ul>`,
+cmp:[["契約","Protocol / ABC","TS interface","concept / 抽象クラス","trait"],["静的多相","（なし）","（なし）","template","<T: Trait>"],["動的多相","ダックタイピング","ダックタイピング","virtual","dyn Trait"]],
+code:`trait Speak {
+    fn name(&self) -> String;
+    fn speak(&self) -> String {          // デフォルト実装
+        format!("{} です", self.name())
+    }
+}
+
+struct Dog;
+struct Robot { id: u32 }
+
+impl Speak for Dog {
+    fn name(&self) -> String { "犬".to_string() }
+    fn speak(&self) -> String { "ワン！".to_string() }
+}
+
+impl Speak for Robot {
+    fn name(&self) -> String { format!("ロボ{}", self.id) }
+}
+
+fn introduce<T: Speak>(x: &T) {          // 静的ディスパッチ
+    println!("[{}] {}", x.name(), x.speak());
+}
+
+fn largest<T: PartialOrd + Copy>(v: &[T]) -> T {
+    let mut m = v[0];
+    for &x in v {
+        if x > m { m = x; }
+    }
+    m
+}
+
+fn main() {
+    introduce(&Dog);
+    introduce(&Robot { id: 7 });
+
+    let all: Vec<Box<dyn Speak>> = vec![Box::new(Dog), Box::new(Robot { id: 1 })];
+    for a in &all {
+        println!("{}", a.speak());       // 動的ディスパッチ
+    }
+    println!("{} {}", largest(&[3, 9, 2]), largest(&[1.5, 0.2]));
+}`,
+out:`[犬] ワン！
+[ロボ7] ロボ7 です
+ワン！
+ロボ1 です
+9 1.5`,
+tq:"Point に標準の Display トレイトを実装して、println!(\"{p}\") で (1, 2) と表示しよう。",
+ts:`use std::fmt;
+
+struct Point { x: i32, y: i32 }
+
+// impl fmt::Display for Point { ... } を書く
+// ヒント: fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result
+//         中では write!(f, "...", ...) を使う
+
+fn main() {
+    let p = Point { x: 1, y: 2 };
+    println!("{p}");
+}`,
+ta:`use std::fmt;
+
+struct Point { x: i32, y: i32 }
+
+impl fmt::Display for Point {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
+    }
+}
+
+fn main() {
+    let p = Point { x: 1, y: 2 };
+    println!("{p}");
+}`,
+to:"(1, 2)"},
+
+{t:"コレクションとイテレータ",lead:"Vec（可変長配列）と HashMap、そして map / filter / collect のイテレータチェーン。",
+body:`<ul><li><code>vec![...]</code> で Vec を作る（≒ list / Array / std::vector）。</li><li>イテレータは遅延評価。<code>collect()</code> や <code>sum()</code> を呼んだときに初めて回る（Python のジェネレータに近い）。最適化後は手書きループと同等の速さ。</li><li>クロージャは <code>|x| x * 2</code>（lambda / アロー関数）。</li><li><code>.iter()</code> は要素の参照を返すので、<code>filter</code> には <code>&amp;&amp;i32</code> が来る。<code>|&amp;&amp;x|</code> はパターンで参照を外す書き方。</li><li><code>entry(k).or_insert(0)</code> は Python の <code>dict.setdefault</code> / defaultdict の定番パターン。</li></ul>`,
+cmp:[["可変長配列","list","Array","std::vector","Vec<T>"],["辞書","dict","Map","std::unordered_map","HashMap<K, V>"],["変換","[f(x) for x in v if p(x)]","v.filter(p).map(f)","ranges / transform","v.iter().filter(p).map(f).collect()"]],
+code:`use std::collections::HashMap;
+
+fn main() {
+    let nums = vec![1, 2, 3, 4, 5, 6];
+
+    // Python: [x * x for x in nums if x % 2 == 0]
+    let sq: Vec<i32> = nums.iter()
+        .filter(|&&x| x % 2 == 0)
+        .map(|x| x * x)
+        .collect();
+    println!("{sq:?}");
+
+    let total: i32 = nums.iter().sum();
+    println!("合計 {total}");
+
+    let text = "the cat and the hat";
+    let mut freq: HashMap<&str, i32> = HashMap::new();
+    for w in text.split_whitespace() {
+        *freq.entry(w).or_insert(0) += 1;
+    }
+    let mut pairs: Vec<_> = freq.into_iter().collect();
+    pairs.sort(); // HashMap は順不同なので並べ替える
+    println!("{pairs:?}");
+}`,
+out:`[4, 16, 36]
+合計 21
+[("and", 1), ("cat", 1), ("hat", 1), ("the", 2)]`,
+tq:"4 文字以上の単語だけを大文字にして、空白区切りで表示しよう。イテレータで書くこと。",
+ts:`fn main() {
+    let words = ["rust", "is", "fast", "and", "safe"];
+    // words.iter().filter(...).map(...).collect() で作る
+    let out: Vec<String> = Vec::new();
+    println!("{}", out.join(" "));
+}`,
+ta:`fn main() {
+    let words = ["rust", "is", "fast", "and", "safe"];
+    let out: Vec<String> = words.iter()
+        .filter(|w| w.len() > 3)
+        .map(|w| w.to_uppercase())
+        .collect();
+    println!("{}", out.join(" "));
+}`,
+to:"RUST FAST SAFE"},
+
+{p:1,t:"盤面を struct で表す",lead:"ここからは学んだことを総動員して「ライフゲーム」を作ります。まずは盤面の型と表示から。",
+body:`<p>ライフゲームは格子上のセルが世代ごとに生死を変えるシミュレーション。ルールは 3 つだけです。</p><ul><li>生きたセルは、周囲 8 マスの生存数が <strong>2 か 3</strong> なら生き残る</li><li>死んだセルは、周囲がちょうど <strong>3</strong> なら誕生する</li><li>それ以外は死ぬ（過疎・過密）</li></ul><p>盤面は <code>Vec&lt;bool&gt;</code> を 1 次元に並べ、<code>y * w + x</code> で引きます（C++ や NumPy でもよくある形）。表示は <code>Display</code> トレイト（ステップ 11）を実装し、<code>chunks(w)</code> で 1 行ずつ切り出します。</p><p>この先のコードでは「未使用」の warning が出ることがありますが、実行には影響しません。</p><p><code>set</code> で添字を先に変数へ取っているのは、<code>self.cells</code> を可変で借りる前に計算を済ませておくため。借用ルール（ステップ 7）を意識する場面です。</p>`,
+code:C13+M13,
+out:`6x4 の世界
+······
+·■■···
+···■··
+······
+生存: 3`,
+tq:"セルの生死を読む get(&self, x, y) -> bool を impl World に追加しよう。",
+ts:C13+M13T,
+ta:USE+STRUCT+IMPL(GET)+DISP+M13T,
+to:"true false"},
+
+{p:1,t:"次の世代を計算する",lead:"周囲を数えて、ルールを match で書く。ゲームの心臓部です。",
+body:`<ul><li><code>neighbors</code> は周囲 8 マスを数える。端は反対側とつながる（トーラス）ように、<code>rem_euclid</code> で負の値も正しく折り返す。Python の <code>%</code> と同じ挙動で、C++ / JS の <code>%</code> とは違う点に注意。</li><li>ルールは <code>match (今生きているか, 周囲の数)</code> の 1 文。タプルと <code>|</code> パターン（ステップ 5）がそのままルール表になる。</li><li><code>step(&amp;self) -&gt; World</code> は盤面を借りて読み、新しい盤面を返す。呼び出し側の <code>world = world.step();</code> で古い盤面は自動で drop される（ステップ 6 の所有権）。</li></ul>`,
+code:C14+M14,
+out:`世代 0
+·····
+·····
+·■■■·
+·····
+·····
+世代 1
+·····
+··■··
+··■··
+··■··
+·····
+世代 2
+·····
+·····
+·■■■·
+·····
+·····`,
+tq:"グライダーを 4 世代進めてから表示しよう。斜めに 1 マス移動していれば成功。",
+ts:C14+M14S,
+ta:C14+M14A,
+to:`······
+··■···
+···■··
+·■■■··
+······
+······`},
+
+{p:1,t:"文字列から盤面を読む",lead:"パターンを座標で打つのは面倒。\"#\" と \".\" の文字列から読み込み、失敗は Result で返します。",
+body:`<ul><li>独自のエラー型を <code>enum ParseError</code> で定義。バリアントごとに必要な情報（行番号、不正な文字）を持たせられる（ステップ 9）。</li><li><code>lines()</code> → <code>map(trim)</code> → <code>filter</code> → <code>collect()</code> のイテレータチェーンで行を整える（ステップ 12）。</li><li>エラーが見つかったら <code>return Err(...)</code>。成功なら最後に <code>Ok(world)</code>。</li><li>impl ブロックは何個に分けてもよい。機能ごとに分けると読みやすい。</li></ul>`,
+code:C14+PARSE+M15,
+out:`OK 3x3
+·■·
+··■
+■■■
+エラー: Empty
+エラー: Ragged { line: 2 }
+エラー: BadChar('x')`,
+tq:"alive_after を完成させよう。parse の失敗は ? で呼び出し元へ返す（ステップ 10）。",
+ts:C14+PARSE+F15S,
+ta:C14+PARSE+F15A,
+to:`Ok(5)
+Err(BadChar('?'))`},
+
+{p:1,t:"完成：シミュレーターを回す",lead:"パターンを貼り付けて何百世代も回し、「静止」「周期」を自動判定します。",
+body:`<ul><li>過去の盤面を <code>HashMap&lt;Vec&lt;bool&gt;, usize&gt;</code> に記録。同じ盤面が再び現れたら、そこから先は同じことの繰り返しなので周期が確定する。<code>Vec&lt;bool&gt;</code> はそのまま HashMap のキーにできる。</li><li><code>simulate(mut world: World, ...)</code> は盤面の所有権を受け取って自由に書き換える。呼び出し側はもう使わないので clone 不要。</li><li><code>match</code> の <code>if g - s == 1</code> はマッチガード。条件付きの分岐を 1 か所にまとめられる。</li><li>個体数の推移は <code>▁▂▃…█</code> の文字で簡易グラフ化。</li></ul><p>ここまでで、構造体・トレイト・所有権・借用・enum・Result・イテレータ・コレクションがすべて登場しました。cargo で手元に作るなら、<code>World</code> を <code>world.rs</code> に分けてモジュール化するのが次の一歩です。</p>`,
+code:C16,
+out:`ブロック: 世代 0 で静止
+  個体数 █
+ブリンカー: 世代 0 から周期 2 で繰り返す
+  個体数 ██
+グライダー: 世代 0 から周期 40 で繰り返す
+  個体数 ████████████████████████████████████████
+R ペントミノ: 世代 108 で静止
+  個体数 ▁▂▂▂▂▂▃▂▄▂▂▂▃▃▄▄▄▅▆▅▅▄▄▄▃▄▄▄▄▄▅▅▆▅▆▅▄▄▄▄`,
+tq:"誕生条件に「周囲 6」を加えると HighLife というルールになる。step の match を書き換えて結果の違いを見よう。",
+ts:C16.replace(BIRTH,BIRTH+" ← ここを書き換える"),
+ta:C16.replace(BIRTH,`(false, 3) | (false, 6) => true, // 誕生（HighLife）`),
+to:`ブロック: 世代 0 で静止
+  個体数 █
+ブリンカー: 世代 0 から周期 2 で繰り返す
+  個体数 ██
+グライダー: 世代 0 から周期 40 で繰り返す
+  個体数 ████████████████████████████████████████
+R ペントミノ: 世代 9 で静止
+  個体数 ▅▆███▇█▅▁▁`},
+
+{a:1,t:"プログラミング言語の歴史と全体像",lead:"個々の言語を覚えるより、言語が「何を解こうとして、どう変わってきたか」を掴むと、新しい言語は差分だけで読めるようになります。",
+body:`<p class="thesis">言語の歴史は、二つの流れで読める。一つは、人間が書きたい抽象と機械が速く動かせる形の距離を、コンパイラとランタイムが肩代わりしてきたこと。もう一つは、間違いを見つける場所を「実行時」から「コンパイル時」へ前倒ししてきたこと。</p>
+
+<h3>地図：型の検査時期 × メモリ管理</h3>
+<p>言語の性格を最も大きく分けるのはこの二軸です。Rust は、長く空いていたマスを埋めた言語だと言えます。</p>
+<div class="map" role="table" aria-label="型とメモリ管理による言語の分類">
+<div class="h"></div><div class="h">手動・RAII</div><div class="h">所有権（コンパイル時に寿命を決定）</div><div class="h">自動（GC・参照カウント）</div>
+<div class="h">静的型</div><div>C, C++, Zig</div><div class="rs">Rust<span>速度は C++ 級、安全性は GC 言語級</span></div><div>Java, C#, Go, Kotlin, Swift, Haskell, OCaml</div>
+<div class="h">動的型</div><div class="no">実例はまれ</div><div class="no">空き</div><div>Python, JavaScript, Ruby, Lisp</div>
+</div>
+<p>Swift は参照カウント、Python は参照カウントと循環 GC の併用。TypeScript や Python の型ヒントは「動的型の言語に後から静的検査を足す」動きで、二つの段の中間にいます。</p>
+
+<h3>どの言語にも共通する 7 つの層</h3>
+<p>新しい言語を学ぶときは、この 7 つの問いに対するその言語の答えを順に確かめれば全体像がつかめます。このページの各ステップもこの層に対応しています。</p>
+<table class="stack"><thead><tr><th>層</th><th>問い</th><th>既知の言語での答え</th><th>Rust の答え</th></tr></thead><tbody>
+<tr><td>値と型</td><td>このデータで何ができるか</td><td>Python・JS は実行時、C++ はコンパイル時に検査</td><td>静的型と型推論（ステップ 3）</td></tr>
+<tr><td>名前とスコープ</td><td>この名前はどこで何を指すか</td><td>レキシカルスコープ（ALGOL 由来）、JS の var の例外</td><td>ブロックスコープ、不変が既定、シャドーイング（2）</td></tr>
+<tr><td>制御</td><td>次に何を実行するか</td><td>文と式の区別、例外</td><td>ほぼすべてが式、match、Result（4・5・10）</td></tr>
+<tr><td>抽象化</td><td>繰り返しをどう括るか</td><td>関数 → クラス・継承 → テンプレート</td><td>関数、struct、trait、ジェネリクス。継承なし（8・11）</td></tr>
+<tr><td>メモリと寿命</td><td>値はいつ消えるか</td><td>GC、または手動・RAII</td><td>所有権と借用（6・7）</td></tr>
+<tr><td>並行性</td><td>同時に動くと何が壊れるか</td><td>GIL、イベントループ、ロック</td><td>&amp;mut の排他性を型で保証（Send / Sync）</td></tr>
+<tr><td>ツールと生態系</td><td>どう組み、どう配るか</td><td>pip、npm、CMake がばらばら</td><td>cargo に一本化（1）</td></tr>
+</tbody></table>
+
+<h3>系譜：考え方はどこから来たか</h3>
+<p>言語の新機能の多くは、何十年も前に研究言語で生まれ、計算機とコンパイラが追いついた時点で主流に降りてきたものです。黄色の行は Rust に直接つながる流れです。</p>
+<ul class="tl">
+<li><b>1957</b><div><strong>FORTRAN</strong><em>数式をそのまま書ける高水準言語と、最適化コンパイラ。「コンパイラは人間の手書きアセンブリに勝てるか」という、今も続く問いの始まり。</em></div></li>
+<li><b>1958</b><div><strong>LISP</strong><em>ガベージコレクション、再帰、関数を値として扱う。Python や JS のラムダと GC の祖。</em></div></li>
+<li><b>1960</b><div><strong>ALGOL 60</strong><em>ブロック構造とレキシカルスコープ。文法を BNF で厳密に定義。C 系の波括弧とスコープ規則の源流。</em></div></li>
+<li><b>1967</b><div><strong>Simula 67</strong><em>クラス、オブジェクト、継承。C++ と Java のオブジェクト指向はここから。</em></div></li>
+<li><b>1972</b><div><strong>C</strong><em>移植できる「高水準アセンブラ」。Unix とともに広まり、C++・Java・JS・Rust の構文の祖になった。</em></div></li>
+<li><b>1972</b><div><strong>Smalltalk</strong><em>すべてがオブジェクトで、メッセージを送り合う。統合開発環境の原型でもある。</em></div></li>
+<li class="key"><b>1973</b><div><strong>ML</strong><em>Hindley–Milner 型推論。後継の Standard ML や OCaml で代数的データ型とパターンマッチが定着。Rust の enum と match の直接の祖先で、初期の Rust コンパイラは OCaml で書かれていた。</em></div></li>
+<li class="key"><b>1985</b><div><strong>C++</strong><em>C の性能のままクラスとテンプレート。RAII と「使わない機能にコストを払わない」ゼロコスト抽象化。Rust のメモリモデルの出発点。</em></div></li>
+<li><b>1986</b><div><strong>Erlang</strong><em>軽量プロセスとメッセージパッシング、「落ちたら再起動」の設計。Elixir がこの基盤を受け継ぐ。</em></div></li>
+<li class="key"><b>1990</b><div><strong>Haskell</strong><em>純粋関数型、遅延評価、型クラス。型クラスが Rust の trait の原型。</em></div></li>
+<li><b>1991</b><div><strong>Python</strong><em>読みやすさを最優先し、豊富な標準ライブラリを同梱。</em></div></li>
+<li><b>1995</b><div><strong>Java と JavaScript</strong><em>Java は JVM と JIT で GC を業務システムの主流にした。JS はブラウザの中の言語として生まれ、V8（2008）以降の JIT 高速化で大規模アプリとサーバー（Node.js）へ広がった。</em></div></li>
+<li class="key"><b>2002</b><div><strong>Cyclone</strong><em>C に「リージョン」（寿命を表す型注釈）を入れた研究言語。Rust のライフタイムの源流。</em></div></li>
+<li><b>2009</b><div><strong>Go</strong><em>意図的な簡素さ、CSP（Hoare, 1978）に基づく goroutine とチャネル、公式フォーマッタ。言語より「チームでの書きやすさ」を設計対象にした。</em></div></li>
+<li class="key"><b>2010</b><div><strong>Rust</strong><em>2006 年に Graydon Hoare の個人プロジェクトとして始まり、Mozilla が支援、2015 年に 1.0。上の黄色の流れを一つにまとめた。</em></div></li>
+<li><b>2011–14</b><div><strong>Kotlin・TypeScript・Swift</strong><em>JVM、JS、Apple という既存の基盤の上で、null 安全・型推論・代数的データ型を一般の開発者に広めた。</em></div></li>
+</ul>
+
+<h3>四つの対立軸と、その落としどころ</h3>
+<p>かつて「どちらを選ぶか」だった論争の多くは、両方の利点を取る形に収束しつつあります。</p>
+<div class="ax">
+<div><span>型：静的か、動的か</span><i>→</i><span>推論つきの静的型、または動的言語への後付けの型（TypeScript、Python の型ヒント）</span></div>
+<div><span>メモリ：手動か、GC か</span><i>→</i><span>所有権（Rust）、参照カウント（Swift）、停止時間の短い GC（Go）</span></div>
+<div><span>パラダイム：命令型か、関数型か、OOP か</span><i>→</i><span>混合が標準。ラムダ、map / filter、不変の既定、パターンマッチ。継承より合成（Go と Rust は継承なし）</span></div>
+<div><span>実行：コンパイルか、インタプリタか</span><i>→</i><span>JIT で境界が消えた。JS や Java は実行中にコンパイルし、Python も 3.13 で実験的な JIT を導入</span></div>
+</div>
+
+<h3>モダンな言語の「標準装備」</h3>
+<p>2010 年代以降に設計・改訂された言語は、驚くほど似た機能を揃えています。どれも「人間がよく間違える場所」をコンパイラに見張らせる仕組みです。</p>
+<table class="stack"><thead><tr><th>機能</th><th>防ぐ間違い</th><th>主な例</th></tr></thead><tbody>
+<tr><td>null 安全</td><td>null 参照による実行時エラー。null の発明者 Tony Hoare 自身が「10 億ドルの過ち」と呼んだ</td><td>Rust の Option、Kotlin の T?、Swift の Optional、TS の strictNullChecks</td></tr>
+<tr><td>型推論</td><td>静的型の冗長さが嫌われて動的型に流れること</td><td>C++11 の auto、Java 10 の var、Rust の let</td></tr>
+<tr><td>代数的データ型とパターンマッチ</td><td>状態や場合分けの取りこぼし（網羅検査で検出）</td><td>Rust・Swift の enum、Kotlin の sealed、Java 21。Python 3.10 の match は網羅検査なし</td></tr>
+<tr><td>不変が既定、式指向</td><td>意図しない書き換え</td><td>Rust の let、Kotlin の val、JS の const</td></tr>
+<tr><td>エラーを値で返す</td><td>どこから飛んでくるか見えない例外</td><td>Rust の Result、Go の error、Swift の明示的な try</td></tr>
+<tr><td>async / await</td><td>コールバックの入れ子</td><td>C# 5（2012）から JS・Python・Rust へ</td></tr>
+<tr><td>公式ツール一式</td><td>ビルド・依存管理・整形の流儀の分裂</td><td>cargo、go コマンド、rustfmt、gofmt、LSP</td></tr>
+</tbody></table>
+
+<h3>コンパイラの進化で可能になったこと</h3>
+<p>Rust の設計は、コンパイラが重い解析と最適化を現実的な時間でこなせるようになって初めて成り立ちます。計算機自体が速くなり、静的解析にかけられる計算量が増えたことも大きな要因です。</p>
+<table class="stack"><thead><tr><th>可能になったこと</th><th>支える技術</th><th>Rust で見える場面</th></tr></thead><tbody>
+<tr><td>抽象的に書いても遅くならない</td><td>インライン展開、ループ最適化</td><td>イテレータが手書きループと同じ速さになる（右のコードで確認できる）</td></tr>
+<tr><td>実行時コストのないジェネリクス</td><td>単相化（型ごとにコードを展開）</td><td>&lt;T: Trait&gt;（ステップ 11）。代償はコンパイル時間とバイナリサイズ</td></tr>
+<tr><td>型を書かない静的型</td><td>Hindley–Milner、双方向型推論</td><td>let x = ... だけで型が決まる</td></tr>
+<tr><td>GC なしのメモリ安全</td><td>借用チェッカー（制御フロー上のデータフロー解析。2018 年の NLL で精度が大きく向上）</td><td>ステップ 6・7 のエラー</td></tr>
+<tr><td>新しい言語が次々に生まれる</td><td>共通のバックエンド LLVM と SSA 形式の中間表現</td><td>Rust、Swift、Julia、Zig はいずれも LLVM を使い、最適化を共有</td></tr>
+<tr><td>動的言語が速くなる</td><td>JIT、インラインキャッシュ（HotSpot、V8）</td><td>（Java・JS 側の進化。Rust は事前コンパイル）</td></tr>
+<tr><td>書いている最中に型エラーが見える</td><td>インクリメンタルコンパイルと LSP（2016）</td><td>rust-analyzer</td></tr>
+<tr><td>ブラウザでネイティブ級の速度</td><td>WebAssembly（2017）</td><td>Rust を wasm にコンパイルして JS から呼ぶ</td></tr>
+</tbody></table>
+
+<h3>まとめ：Rust をどう位置づけるか</h3>
+<p>Rust は新しい発明の言語というより、ML の型、C++ のゼロコスト抽象化と RAII、Haskell の型クラス、Cyclone のリージョンという何十年分の研究成果を、現代のコンパイラ技術で一つにまとめた言語です。所有権や借用で戸惑ったら「C++ で人間が守っていた約束を、コンパイラが代わりに検査している」と読み替えると見通しがよくなります。</p>`,
+code:`// 同じ計算を 3 つの書き方で。最適化するとほぼ同じ機械語になる
+#[inline(never)]
+fn sum_c_style(v: &[u64]) -> u64 {
+    let mut s = 0;
+    let mut i = 0;
+    while i < v.len() {
+        if v[i] % 2 == 0 {
+            s += v[i] * v[i];
+        }
+        i += 1;
+    }
+    s
+}
+
+#[inline(never)]
+fn sum_for(v: &[u64]) -> u64 {
+    let mut s = 0;
+    for &x in v {
+        if x % 2 == 0 {
+            s += x * x;
+        }
+    }
+    s
+}
+
+#[inline(never)]
+fn sum_iter(v: &[u64]) -> u64 {
+    v.iter().filter(|&&x| x % 2 == 0).map(|&x| x * x).sum()
+}
+
+fn main() {
+    let v: Vec<u64> = (1..=1_000).collect();
+    println!("{} {} {}", sum_c_style(&v), sum_for(&v), sum_iter(&v));
+}`,
+out:"167167000 167167000 167167000",
+tq:"Playground はリリースモードで開きます。実行メニューから ASM（アセンブリ）出力を選ぶと、3 つの関数の機械語を見比べられます。高水準の書き方でもコストが増えていないことを確かめよう。"}
+];
+/*END*/
+
+const K='rust-steps-v1';
+let st={done:[],code:{}};
+try{const v=JSON.parse(localStorage.getItem(K));if(v&&v.code)st=v}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ed=$('ed'),art=$('art');
+let cur=0,mode='ex';
+
+const N=S.filter(s=>!s.a).length;
+const hashOf=i=>S[i].a?'appendix':'step-'+(i+1);
+const def=()=>{const s=S[cur];return mode==='ex'?s.code:mode==='task'?s.ts:s.ta};
+const key=()=>cur+'-'+mode;
+
+function nav(){
+  $('steps').innerHTML=S.map((s,i)=>`<a href="#${hashOf(i)}" class="${st.done.includes(i)?'done':''}${s.a?' apx':''}" ${i===cur?'aria-current="step"':''}>${s.a?'付録':i+1}. ${esc(s.t)}</a>`).join('');
+  $('prog').innerHTML=`<b>${st.done.filter(i=>S[i]&&!S[i].a).length}</b> / ${N} 完了`;
+  const a=$('steps').querySelector('[aria-current]');
+  if(a)a.scrollIntoView({block:'nearest',inline:'center'});
+}
+
+function pg(){
+  $('pg').href='https://play.rust-lang.org/?version=stable&mode='+(S[cur].a?'release':'debug')+'&edition=2021&code='+encodeURIComponent(ed.value);
+}
+
+function setMode(m){
+  mode=m;
+  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.m===m);
+  const s=S[cur];
+  $('task').textContent=m==='ex'?(s.a?'試してみよう：'+s.tq:''):'課題：'+s.tq;
+  ed.value=st.code[key()]??def();
+  $('exph').textContent=m==='ex'?'期待される出力':'目標の出力';
+  $('exp').textContent=m==='ex'?s.out:s.to;
+  pg();
+}
+
+function show(i){
+  cur=i;const s=S[i];
+  art.innerHTML=`<p class="kicker">${s.a?'付録 · どのステップの前後に読んでもよい':`ステップ ${i+1} / ${N}${s.p?'　·　ミニプロジェクト：ライフゲーム':''}`}</p><h2>${esc(s.t)}</h2><p class="lead">${esc(s.lead)}</p>${s.body}
+  ${s.cmp?`<table class="stack"><thead><tr><th></th><th>Python</th><th>JS</th><th>C++</th><th>Rust</th></tr></thead><tbody>${s.cmp.map(r=>`<tr>${r.map((c,j)=>j?`<td><code>${esc(c)}</code></td>`:`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}`;
+  $('prev').disabled=i===0;
+  $('done').hidden=!!s.a;
+  $('done').textContent=S[i+1]&&S[i+1].a?'完了にして付録へ →':'完了にして次へ →';
+  document.querySelector('.main').classList.toggle('wide',!!s.a);
+  for(const b of document.querySelectorAll('.tabs button'))b.hidden=b.dataset.m!=='ex'&&!s.ts;
+  setMode('ex');nav();
+}
+
+function route(){
+  if(location.hash==='#appendix')return show(S.length-1);
+  const m=/^#step-(\d+)$/.exec(location.hash);
+  const n=m?Math.min(Math.max(+m[1]-1,0),S.length-1):0;
+  show(n);
+}
+
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>setMode(b.dataset.m));
+
+ed.addEventListener('input',()=>{st.code[key()]=ed.value;save();pg()});
+ed.addEventListener('keydown',e=>{
+  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ed.setRangeText('    ',ed.selectionStart,ed.selectionEnd,'end');ed.dispatchEvent(new Event('input'))}
+});
+$('reset').addEventListener('click',()=>{delete st.code[key()];save();ed.value=def();pg()});
+$('prev').addEventListener('click',()=>{if(cur>0)location.hash=hashOf(cur-1)});
+$('done').addEventListener('click',()=>{
+  if(!st.done.includes(cur))st.done.push(cur);save();
+  if(cur<S.length-1)location.hash=hashOf(cur+1);else nav();
+  window.scrollTo({top:0});
+});
+window.addEventListener('hashchange',route);
+
+route();
+
+}
+</script>
+</body>
+</html>

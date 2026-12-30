@@ -17,6 +17,7 @@
 - `distillation/` … AIの蒸留攻撃を英語で読む(英語教材)
 - `chunks/` … 英語はかたまりで話す(決まった言い回し80個)。表現は `chunks.js` に追加する
 - `design-of-experiments/` … 実験計画法
+- `rust/` … Rust ステップ学習(Python・C++・JSの経験者向け。付録に言語の歴史)
 - `neko-narabe/` … ねこならべ(ゲーム。実験計画法の考え方が役に立つ)
 
 ## 教材を増やすとき
