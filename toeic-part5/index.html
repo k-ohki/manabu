@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC Part 5 | manabu</title>
+<meta name="description" content="短文穴埋め問題を、英文を全部訳さずに解く手順を、触って身につける教材。練習問題60問つき">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62;--Fbg:#f7d3e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+.nb{white-space:nowrap}
+section{padding:clamp(56px,9vw,96px) 0 0}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.row{padding:14px 18px;border-top:1px solid var(--line)}
+.lab>.row:first-child{border-top:0}
+.row>p{margin:0 0 8px;font-weight:700;line-height:1.5}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,select{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:9px 14px;border:2px solid var(--ink);border-radius:0;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover:not(:disabled),button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:disabled{cursor:default}
+.btns button:disabled:not(.ok):not(.ng){opacity:.4}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.en{font-size:clamp(1.2rem,3.2vw,1.55rem);line-height:2;padding:18px;margin:0;max-width:none;font-weight:700}
+.en.sm{font-size:clamp(1.05rem,2.6vw,1.25rem);line-height:1.8;padding:0}
+.gap{display:inline-block;min-width:4.5em;line-height:1.4;text-align:center;border-bottom:3px solid var(--ink)}
+.hid{color:transparent;background:var(--line);user-select:none;line-height:1.3;display:inline-block}
+mark{background:var(--Rbg);color:inherit;padding:.1em .2em;margin:0 -.1em}
+mark.b{background:var(--Lbg)}mark.f{background:var(--Fbg)}
+.ok{color:var(--L);border-color:var(--L)}.ng{color:var(--F);border-color:var(--F)}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.15rem;line-height:1.5;display:block}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.grid{table-layout:fixed}
+.grid th,.grid td{padding:8px;line-height:1.5;overflow-wrap:anywhere}
+.grid tr>:first-child{width:5.5em;padding-left:18px}
+.grid button{width:100%;min-height:64px;padding:6px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.slots>div{background:var(--panel);padding:14px 18px;line-height:1.7}
+.slots p{margin:0}.slots small,.ch small{display:block;font-size:.92rem;font-weight:400;color:var(--sub);line-height:1.6}
+.set{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.set label{font-weight:700;display:flex;gap:8px;align-items:center}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 18px}
+.ch button{display:flex;flex-direction:column;justify-content:center;text-align:left;font-size:1.05rem;padding:12px 14px}
+.ch small{color:var(--ink);margin-top:2px}
+.top{display:flex;justify-content:space-between;gap:12px;padding:12px 18px 0;color:var(--sub);font-weight:700}
+.bar{height:14px;background:var(--line);min-width:80px;margin-top:.55em}.bar i{display:block;height:100%;background:var(--L)}
+.note{color:var(--sub);font-size:.95rem}
+.miss{margin:0;padding:0;list-style:none}.miss li{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.7}.miss li:last-child{border:0}
+[hidden]{display:none!important}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.ch,.slots{grid-template-columns:1fr}#record th,#record td{white-space:nowrap;padding-right:10px}#record td:last-child{font-size:.88rem;padding-right:0}.bar{min-width:50px}.read>div{padding:10px}.read strong{font-size:1rem}
+#where thead{display:none}#where tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#where td,#where th{display:block;border:0;padding:2px 0}
+.grid th,.grid td{padding:5px 3px;font-size:.88rem}.grid tr>:first-child{width:3.2em;padding-left:8px}.grid button{font-size:.8rem;padding:6px 0}
+}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>全部読まなくても、<wbr>解ける。</h1>
+<p>TOEICのPart 5は、短い英文の空所に入る語を4つから選ぶ問題です。頭から訳したくなりますが、空所の周りの数語だけで決まる問題がたくさんあります。</p>
+<p>下の英文は隠してあります。<b>できるだけ少ない語だけ開いて</b>、答えてください。</p>
+<div class="lab" id="hero">
+<div class="top"><span id="hn"></span><span id="ho"></span></div>
+<p class="en" id="hs" lang="en"></p>
+<div class="row"><div class="btns"><button id="hl">左を1語開く</button><button id="hr">右を1語開く</button><button id="hrr">右端から1語開く</button></div></div>
+<div class="row"><div class="btns" id="hc" lang="en"></div></div>
+<p class="say" id="hm" aria-live="polite"></p>
+<div class="row" id="hx" hidden><button id="hnext"></button></div>
+</div>
+<p>3問とも、開く場所が違います。すぐ隣で決まる問題、右側の形で決まる問題、文の端で決まる問題です。では、どこを開くかはどうすれば先にわかるのでしょうか。</p>
+</header>
+
+<section id="type">
+<h2>どこを見るかは、選択肢が教えてくれる</h2>
+<p>英文より先に、選択肢を見ます。4つの並び方で問題の型がわかり、型がわかれば見る場所が決まります。</p>
+<table id="where">
+<thead><tr><th>選択肢の並び</th><th>型</th><th>見る場所</th></tr></thead>
+<tr><td>同じ語の形違い<br><span lang="en">quick / quickly / quickness</span></td><th>品詞</th><td>空所の両隣</td></tr>
+<tr><td>同じ動詞の形違い<br><span lang="en">sent / sends / has sent</span></td><th>動詞の形</th><td>主語、目的語、時を表す語</td></tr>
+<tr><td>前置詞や接続詞<br><span lang="en">despite / although / however</span></td><th>つなぐ語</th><td>空所の右に主語+動詞があるか</td></tr>
+<tr><td>代名詞や関係詞<br><span lang="en">who / whose / which</span></td><th>指す語</th><td>前の名詞と、右側に欠けている部品</td></tr>
+<tr><td>別の意味の語<br><span lang="en">expire / exceed / expose</span></td><th>語彙</th><td>一緒に使う語。足りなければ文全体</td></tr>
+</table>
+<p style="margin-top:1.6rem">選択肢だけを見て、型を当ててください。英文は出しません。</p>
+<div class="lab">
+<div class="top"><span>この4つの型は?</span><span id="ts"></span></div>
+<p class="en" id="tq" lang="en"></p>
+<div class="row"><div class="btns" id="tb"></div></div>
+<p class="say" id="tm" aria-live="polite"></p>
+<div class="row"><button id="tn">次の4つ</button></div>
+</div>
+</section>
+
+<section id="pos">
+<h2>品詞は、席で決まる</h2>
+<p>英語の文には席があり、席ごとに座れる品詞が決まっています。意味を考える前に、席だけで選択肢を減らせます。語を選んで、4つの席に座らせてみてください。</p>
+<div class="lab">
+<div class="row"><p>座らせる語</p><div class="btns" id="pw"></div></div>
+<div class="slots" id="ps"></div>
+<p class="say" id="pm" aria-live="polite"></p>
+</div>
+<p class="key">名詞を飾るのは形容詞。それ以外を飾るのは副詞。</p>
+<p>知らない語でも、終わり方で品詞の見当がつきます。<span lang="en" class="nb">-tion</span>、<span lang="en" class="nb">-ment</span>、<span lang="en" class="nb">-ness</span>、<span lang="en" class="nb">-ity</span> は名詞、<span lang="en" class="nb">-ful</span>、<span lang="en" class="nb">-able</span>、<span lang="en" class="nb">-ive</span>、<span lang="en" class="nb">-ous</span> は形容詞、<span lang="en">-ly</span> は副詞が多い形です。</p>
+<p class="note">例外もあります。<span lang="en">friendly、timely、costly</span> は -ly で終わりますが形容詞です。</p>
+</section>
+
+<section id="verb">
+<h2>動詞の形は、3つの質問で決まる</h2>
+<p>聞くことは3つです。<b>主語は1つか複数か。主語は「する」側か「される」側か。いつのことか。</b>主語と時を入れ替えて、動詞のどこが変わるか見てください。</p>
+<div class="lab">
+<p class="en" id="vs" lang="en" aria-live="polite"></p>
+<div class="row"><p>主語</p><div class="btns" id="v1" lang="en"></div></div>
+<div class="row"><p>時を表す語</p><div class="btns" id="v2" lang="en"></div></div>
+<div class="read"><div><span>主語の数</span><strong id="va"></strong></div><div><span>主語の立場</span><strong id="vb"></strong></div><div><span>時</span><strong id="vc"></strong></div></div>
+<p class="say" id="vm"></p>
+</div>
+<p>選択肢では、まず数が合わないもの、次に立場が合わないものを消します。時を表す語を探すのは、それでも2つ以上残ったときで十分です。</p>
+<h3>すでに動詞があるとき</h3>
+<p>1つの文に、そのまま使える動詞は1つです。空所の外に動詞があるなら、入るのは <span lang="en">to</span> や <span lang="en" class="nb">-ing</span>、過去分詞の形です。先に文の動詞を探すと、この見落としを防げます。</p>
+</section>
+
+<section id="link">
+<h2>つなぐ語は、右側の形で決まる</h2>
+<p><span lang="en">although</span> と <span lang="en">despite</span> は、どちらも「〜なのに」です。訳では区別できません。違うのは、右に置けるものです。表のマスを押して、右側がどう変わるか見てください。</p>
+<div class="lab">
+<table class="grid"><thead><tr><th>関係</th><th>右が<br>主語+動詞</th><th>右が<br>名詞だけ</th><th>文が<br>切れている</th></tr></thead><tbody id="lt"></tbody></table>
+<p class="en" id="ls" lang="en" aria-live="polite"></p>
+<p class="say" id="lm"></p>
+</div>
+<p>解くときは、<b>先に列、次に行</b>です。右側に動詞があるかを確かめるだけで、残る候補は大きく減ります。意味を考えるのは、同じ列に2つ以上残ったときだけです。</p>
+</section>
+
+<section id="ref">
+<h2>関係詞は、代名詞が化けたもの</h2>
+<p><span lang="en">who</span> や <span lang="en">whose</span> は、2つの文を1つにするとき、代名詞が姿を変えたものです。元の代名詞に戻せば、どれを使うか迷いません。</p>
+<div class="lab">
+<div class="row"><p>2つ目の文で、共通の相手がどんな形で出てくるか</p><div class="btns" id="rb"></div></div>
+<div class="row"><p>もとの2文</p><p class="en sm" id="r1" lang="en"></p></div>
+<div class="row"><p>1文にすると</p><p class="en sm" id="r2" lang="en" aria-live="polite"></p></div>
+<p class="say" id="rm"></p>
+</div>
+<p>問題では逆にたどります。空所の右を見て、<b>何が欠けているか</b>を探します。主語がなければ <span lang="en">who</span>、すぐ右に冠詞のない名詞があれば <span lang="en">whose</span>、何も欠けていなければ <span lang="en">where</span> の仲間です。</p>
+</section>
+
+<section id="vocab">
+<h2>語彙は、訳ではなく相手で決まる</h2>
+<p>日本語では同じ「連絡する」でも、英語では後ろに続く形が動詞ごとに違います。語彙の問題には、この違いだけで解けるものがあります。</p>
+<div class="lab">
+<div class="row"><p>日本語の意味</p><div class="btns" id="c1"></div></div>
+<div class="row"><p>動詞</p><div class="btns" id="c2" lang="en"></div></div>
+<p class="en" id="cs" lang="en" aria-live="polite"></p>
+<p class="say" id="cm"></p>
+</div>
+<p>だから単語は、訳と1対1で覚えるより、<b>後ろの1語まで</b>まとめて覚えるほうが使えます。<span lang="en">refrain</span> ではなく <span lang="en">refrain from -ing</span> です。</p>
+<p class="note">形で決まらない語彙問題もあります。そのときは文全体の意味を読みます。ほかの型で時間を節約するのは、ここに使うためです。</p>
+</section>
+
+<section id="practice">
+<h2>60問で練習する</h2>
+<p>選択肢を見る。型を決める。見る場所を開く。この順番で解いてください。答えると、4つの選択肢すべてについて、選べる理由と選べない理由が出ます。</p>
+<div class="lab">
+<div class="row set">
+<label>型<select id="qt"><option value="all">まぜて</option><option value="pos">品詞</option><option value="verb">動詞の形</option><option value="link">つなぐ語</option><option value="ref">指す語</option><option value="vocab">語彙</option></select></label>
+<label>難しさ<select id="ql"><option value="0">全部</option><option value="600">600点めやす</option><option value="730">730点めやす</option><option value="860">860点めやす</option></select></label>
+<label>問題数<select id="qc"><option>5</option><option>10</option><option>20</option></select></label>
+</div>
+<div id="play" style="border-top:2px solid var(--ink)"></div>
+</div>
+<div id="record"></div>
+<h3>時間のめやす</h3>
+<p>本番のリーディングは75分で100問です。Part 5は30問で、あとに長文を読むPart 6が16問、Part 7が54問続きます。Part 5を1問平均20秒で解くと10分で終わり、残り70問に65分使えます。</p>
+</section>
+
+<section id="limits">
+<h2>この教材が省いていること</h2>
+<p>5つの型は、解く手順を覚えやすくするための分類です。公式の分類ではありません。実際には、型をまたぐ問題もあります。</p>
+<p>問題はすべてこの教材のための自作で、過去の試験問題ではありません。600、730、860という難しさもめやすで、スコアを予測するものではありません。</p>
+<p>学習の記録は、このブラウザの中だけに保存されます。別の端末には引き継がれません。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://www.iibc-global.org/toeic/test/lr/about/format.html">テストの形式と構成(IIBC公式サイト)</a></li>
+<li><a href="https://www.iibc-global.org/toeic/toeic_program/sample_all.html">TOEIC Programのサンプル問題(IIBC公式サイト)</a></li>
+</ul>
+<p class="note">TOEICはETSの登録商標です。この教材はETSやIIBCの承認や推奨を受けたものではありません。</p>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script src="./questions.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const TYPE={
+  pos:{name:'品詞',see:'同じ語の形違いなので「品詞」。空所の両隣を見ます。'},
+  verb:{name:'動詞の形',see:'同じ動詞の形違いなので「動詞の形」。主語、目的語、時を表す語を見ます。'},
+  link:{name:'つなぐ語',see:'前置詞や接続詞が並ぶので「つなぐ語」。空所の右に主語+動詞があるかを見ます。'},
+  ref:{name:'指す語',see:'代名詞や関係詞が並ぶので「指す語」。前の名詞と、右側に欠けている部品を見ます。'},
+  vocab:{name:'語彙',see:'別の意味の語が並ぶので「語彙」。一緒に使う語を見て、足りなければ文全体を読みます。'},
+};
+const KEYS=Object.keys(TYPE);
+function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+// {手がかり} と _ を含む英文を組み立てる。fill があれば空所に入れる
+function sentence(q,{clue=false,fill=''}={}){
+  return q.split(/(\{[^}]*\}|_)/).filter(Boolean).map(s=>{
+    if(s==='_')return fill?el('span',{className:'gap ok'},fill):el('span',{className:'gap'},el('span',{className:'hid',style:'background:none'},'空所'));
+    if(s[0]==='{')return clue?el('mark',{},s.slice(1,-1)):s.slice(1,-1);
+    return s;
+  });
+}
+// 1つだけ選べるボタンの列
+function pick(box,items,start,onPick){
+  const bs=items.map((t,i)=>el('button',{textContent:t,onclick:()=>choose(i)}));
+  const choose=i=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));onPick(i)};
+  box.replaceChildren(...bs);choose(start);
+}
+// [青] <黄> (赤) で囲んだ部分に色をつける
+function paint(box,s){
+  const cls={'[':'b','<':'','(':'f'};
+  box.replaceChildren(...s.split(/(\[[^\]]*\]|<[^>]*>|\([^)]*\))/).filter(Boolean).map(t=>t[0] in cls?el('mark',{className:cls[t[0]]},t.slice(1,-1)):t));
+}
+
+/* 1. 導入: 開く語を減らす */
+{
+  // need = 決め手になる語の位置(空所を除いて数える)。left = 空所より左の語数
+  const Q=[
+    {s:'The committee reached a _ decision after reviewing two proposals from local contractors.',need:[3,4],a:['quick','quickly','quickness','quicken'],why:'a と名詞 decision の間なので、名詞を飾る形容詞の quick です。決め手は両隣だけでした。'},
+    {s:'The outdoor concert was held as planned _ the forecast warned of heavy rain that afternoon.',need:[7,8,9],a:['although','despite','however','because of'],why:'右に the forecast warned という主語+動詞があります。主語+動詞をつなげるのは、4つのうち although だけです。'},
+    {s:'Ms. Ruiz _ the Madrid office, which now employs more than sixty people, since 2019.',need:[12,13],a:['has managed','managed','manages','is managing'],why:'文の右端に since 2019 があります。2019年から今まで続くので has managed です。隣をいくら見ても決まりません。'},
+  ];
+  let n=0,open,words,left,done;
+  function load(){
+    const q=Q[n],parts=q.s.split('_').map(s=>s.trim().split(' ').filter(Boolean));
+    words=parts.flat();left=parts[0].length;open=new Set();done=false;
+    $('hx').hidden=true;
+    $('hc').replaceChildren(...shuffle(q.a).map(o=>el('button',{textContent:o,onclick:e=>answer(o,e.currentTarget)})));
+    $('hm').textContent='選択肢を見てから、開く場所を決めてください。';draw();
+  }
+  function draw(){
+    const q=Q[n],out=[];
+    words.forEach((w,i)=>{
+      if(i===left)out.push(gap(),' ');
+      const show=open.has(i)||done;
+      out.push(show?(done&&q.need.includes(i)?el('mark',{},w):w):el('span',{className:'hid',ariaHidden:'true'},w),' ');
+    });
+    $('hs').replaceChildren(...out);
+    $('hn').textContent=`${n+1} / ${Q.length} 問目`;
+    $('ho').textContent=`${words.length}語のうち ${open.size}語を開いた`;
+    $('hl').disabled=done||next(left-1,-1)<0;
+    $('hr').disabled=$('hrr').disabled=done||next(left,1)<0;
+  }
+  const gap=()=>el('span',{className:'gap'+(done?' ok':'')},done?Q[n].a[0]:el('span',{className:'hid',style:'background:none'},'空所'));
+  function next(i,d){for(;i>=0&&i<words.length;i+=d){if(d>0&&i<left)break;if(!open.has(i))return i}return -1}
+  function fromEnd(){for(let i=words.length-1;i>=left;i--)if(!open.has(i))return i;return -1}
+  const reveal=i=>{if(i>=0){open.add(i);draw()}};
+  function answer(o,b){
+    if(done)return;
+    const q=Q[n],ok=o===q.a[0],seen=q.need.every(i=>open.has(i));
+    done=true;
+    for(const c of $('hc').children){c.disabled=true;if(c.textContent===q.a[0])c.className='ok'}
+    if(!ok)b.className='ng';
+    $('hm').textContent=(ok?(seen?`正解。${words.length}語のうち${open.size}語で決まりました。`:'正解。ただし決め手の語は、まだ開いていませんでした。'):`正解は ${q.a[0]} です。`)+q.why;
+    draw();
+    $('hnext').textContent=n<Q.length-1?'次の問題':'もう一度';$('hx').hidden=false;
+  }
+  $('hl').onclick=()=>reveal(next(left-1,-1));
+  $('hr').onclick=()=>reveal(next(left,1));
+  $('hrr').onclick=()=>reveal(fromEnd());
+  $('hnext').onclick=()=>{n=(n+1)%Q.length;load()};
+  load();
+}
+
+/* 2. 型当て(選択肢だけでは型を決めにくい問題は除く) */
+{
+  const skip=['600-link-4','730-link-4','860-link-3','860-link-4'];
+  const all=QUESTIONS.filter(q=>!skip.includes(q.id));
+  let deck=[],cur,right=0,total=0,done;
+  function load(){
+    if(!deck.length)deck=shuffle(all);
+    cur=deck.pop();done=false;
+    $('tq').textContent=shuffle(cur.a).map(x=>x[0]).join(' / ');
+    $('tm').textContent='型のボタンを押してください。';
+    $('tn').disabled=true;
+    $('tb').replaceChildren(...KEYS.map(k=>el('button',{textContent:TYPE[k].name,onclick:e=>answer(k,e.currentTarget)})));
+  }
+  function answer(k,b){
+    if(done)return;
+    done=true;total++;const ok=k===cur.t;if(ok)right++;
+    [...$('tb').children].forEach((c,i)=>{c.disabled=true;if(KEYS[i]===cur.t)c.className='ok'});
+    if(!ok)b.className='ng';
+    $('tm').textContent=(ok?'正解。':'')+TYPE[cur.t].see;
+    $('ts').textContent=`${total}回中 ${right}回正解`;
+    $('tn').disabled=false;$('tn').focus({preventScroll:true});
+  }
+  $('tn').onclick=load;load();
+}
+
+/* 3. 品詞の席 */
+{
+  const W=[['care','名詞'],['careful','形容詞'],['carefully','副詞']];
+  const S=[
+    ['The _ inspector checked the machine.','形容詞','名詞の前','名詞 inspector を飾る席'],
+    ['The inspector _ checked the machine.','副詞','動詞の前','動詞 checked を飾る席'],
+    ['The inspector checked it with _.','名詞','前置詞のあと','前置詞 with の相手になる席'],
+    ['The inspector is always _.','形容詞','be動詞のあと','主語の性質を述べる席'],
+  ];
+  pick($('pw'),W.map(w=>`${w[0]}(${w[1]})`),1,i=>{
+    const [w,k]=W[i];
+    $('ps').replaceChildren(...S.map(([s,need,place,why])=>{
+      const ok=need===k,[a,b]=s.split('_');
+      return el('div',{},el('b',{},place),el('p',{lang:'en'},a,el('b',{className:ok?'ok':'ng'},w),b),
+        el('small',{},ok?`○ 座れる。${why}`:`× 座れない。${why}なので${need}が要る`));
+    }));
+    $('pm').textContent=`${k}の ${w} が座れるのは「${S.filter(s=>s[1]===k).map(s=>s[2]).join('」と「')}」です。`;
+  });
+}
+
+/* 4. 動詞の形 */
+{
+  const SUB=[['The manager',1,1],['The managers',0,1],['The report',1,0],['The reports',0,0]];
+  // [時の語, 名前, 能動, 受け身, 説明]。| の左が単数、右が複数
+  const T=[
+    ['yesterday','過去','reviewed','was|were reviewed','yesterday は終わった時点を指すので過去形。'],
+    ['every Monday','習慣','reviews|review','is|are reviewed','every Monday は習慣なので現在形。'],
+    ['next Monday','未来','will review','will be reviewed','next Monday はこれからなので will。'],
+    ['three times since April','過去から今まで','has|have reviewed','has|have been reviewed','since April は4月から今までを指すので現在完了。'],
+    ['before the meeting started','過去より前','had reviewed','had been reviewed','会議の開始という過去の時点より前なので過去完了。'],
+    ['by the end of next month','未来の期限まで','will have reviewed','will have been reviewed','来月末という未来の時点までに終わるので未来完了。'],
+  ];
+  let s=0,t=0,ready=false;
+  const number=(f,one)=>f.replace(/(\S+)\|(\S+)/,(_,a,b)=>one?a:b);
+  function draw(){
+    if(!ready)return;
+    const [sub,one,act]=SUB[s],x=T[t],form=x[act?2:3],v=number(form,one);
+    paint($('vs'),`[${sub}] (${v})${act?' the report':''} <${x[0]}>.`);
+    $('va').textContent=one?'1つ':'複数';$('vb').textContent=act?'する側':'される側';$('vc').textContent=x[1];
+    const same=!form.includes('|');
+    $('vm').textContent=x[4]+(act?'管理者は確認する側なので能動。':'報告書は確認される側なので be + 過去分詞。うしろに目的語がないことも目印です。')+(same?'この形は、主語が1つでも複数でも変わりません。':`主語が${one?'1つ':'複数'}なので ${v.split(' ')[0]}。`);
+  }
+  pick($('v1'),SUB.map(x=>x[0]),0,i=>{s=i;draw()});
+  pick($('v2'),T.map(x=>x[0]),0,i=>{t=i;draw()});
+  ready=true;draw();
+}
+
+/* 5. つなぐ語 */
+{
+  const COL=['右に主語+動詞があるので接続詞。','右が名詞だけなので前置詞。','前の文がピリオドで終わっているので副詞。2つの文をつなぐ力はありません。'];
+  const ROW=[
+    ['逆',[['although','even though'],'The event was held (although) [it rained heavily].'],[['despite','in spite of'],'The event was held (despite) [the heavy rain].'],[['however','nevertheless'],'It rained heavily[.] (However), the event was held.'],'雨なのに開催した、という逆の関係です。'],
+    ['理由',[['because','since'],'The event was canceled (because) [it rained heavily].'],[['because of','due to'],'The event was canceled (because of) [the heavy rain].'],[['therefore','as a result'],'It rained heavily[.] (Therefore), the event was canceled.'],'雨が中止の理由です。'],
+    ['同時',[['while','when'],'Staff stayed indoors (while) [it was raining].'],[['during'],'Staff stayed indoors (during) [the rain].'],[['meanwhile'],'It rained all day[.] (Meanwhile), staff worked indoors.'],'雨と同じ時間に起きています。'],
+  ];
+  const bs=[];
+  function show(r,c){
+    bs.forEach(b=>b.el.setAttribute('aria-pressed',b.r===r&&b.c===c));
+    paint($('ls'),ROW[r][c+1][1]);$('lm').textContent=COL[c]+ROW[r][4];
+  }
+  $('lt').replaceChildren(...ROW.map((x,r)=>el('tr',{},el('th',{},x[0]),...[0,1,2].map(c=>{
+    const b=el('button',{lang:'en',onclick:()=>show(r,c)});
+    x[c+1][0].forEach((w,i)=>b.append(...(i?[el('br'),w]:[w])));
+    bs.push({el:b,r,c});return el('td',{},b);
+  }))));
+  show(0,0);
+}
+
+/* 6. 関係詞 */
+{
+  const R=[
+    ['主語として','The woman is my boss.  [She] works upstairs.','The woman ([who]) works upstairs is my boss.','She は works の主語です。who に変わり、右側では主語が欠けて見えます。'],
+    ['持ち主として','The woman is my boss.  [Her] office is upstairs.','The woman ([whose]) office is upstairs is my boss.','Her は office の持ち主です。whose に変わり、すぐ右に冠詞のない名詞が来ます。'],
+    ['目的語として','The woman is my boss.  You met [her] yesterday.','The woman ([whom]) you met yesterday is my boss.','her は met の目的語です。whom に変わって前へ動き、右側では目的語が欠けて見えます。who や that も使え、省くこともできます。'],
+    ['場所として','The office is upstairs.  She works [there].','The office ([where]) she works is upstairs.','there は「そこで」です。where に変わって前へ動きます。she works はそれだけで成り立つ文なので、欠けて見える部品はありません。'],
+  ];
+  pick($('rb'),R.map(x=>x[0]),0,i=>{const x=R[i];paint($('r1'),x[1]);paint($('r2'),x[2].replace('([','(').replace('])',')'));$('rm').textContent=x[3]});
+}
+
+/* 7. 語彙の相手 */
+{
+  const C=[
+    ['連絡する・答える',[['contact','Please (contact) [our office] by Friday.','contact は相手を直接続けます。to は要りません。'],['reply','Please (reply) <to> [our office] by Friday.','reply は相手の前に to が要ります。'],['respond','Please (respond) <to> [our office] by Friday.','respond も相手の前に to が要ります。'],['communicate','Please (communicate) <with> [our office] by e-mail.','communicate は相手の前に with が要ります。']]],
+    ['知らせる',[['inform','We will (inform) [customers] <of> the change.','inform は「人」が先で、内容の前に of が来ます。'],['notify','We will (notify) [customers] <of> the change.','notify も「人」が先で、内容の前に of が来ます。'],['announce','We will (announce) the change <to> [customers].','announce は「内容」が先で、人の前に to が来ます。'],['explain','We will (explain) the change <to> [customers].','explain も「内容」が先です。explain customers the change とは言えません。']]],
+    ['しない・させない',[['avoid','Please (avoid) [using phones] here.','avoid は -ing を直接続けます。'],['refrain','Please (refrain) <from> [using phones] here.','refrain は from が要ります。止めるのは自分自身なので「人」は入りません。'],['prevent','The rule (prevents) guests <from> [using phones] here.','prevent は止める相手の「人」が先に要ります。'],['forbid','The rule (forbids) guests <to> [use phones] here.','forbid は「人」のあとに to + 原形が続きます。']]],
+  ];
+  pick($('c1'),C.map(x=>x[0]),0,i=>{
+    const V=C[i][1];
+    pick($('c2'),V.map(v=>v[0]),0,k=>{paint($('cs'),V[k][1]);$('cm').textContent=V[k][2]});
+  });
+}
+
+/* 8. 練習 */
+{
+  // 学習記録: k=通算の回答数, q[id]={n:回数, w:誤答数, ok:前回正解か, k:前回答えた時点}
+  const Store={
+    key:'manabu-toeic-part5-v1',data:{k:0,q:{}},
+    load(){try{const d=JSON.parse(localStorage.getItem(this.key));if(d&&Number.isFinite(d.k)&&d.q&&typeof d.q==='object')this.data=d}catch{}},
+    save(){try{localStorage.setItem(this.key,JSON.stringify(this.data))}catch{}},
+    add(id,ok){const d=this.data,r=d.q[id]||{n:0,w:0};d.k++;d.q[id]={n:r.n+1,w:r.w+(ok?0:1),ok,k:d.k};this.save()},
+    clear(){this.data={k:0,q:{}};this.save()},
+  };
+  const REVIEW_GAP=8; // 間違えた問題は、この問題数だけ間をあけて再び出す
+  const REVIEW_MAX=.4; // 1セットのうち、復習に使う割合の上限
+  const isDue=q=>{const r=Store.data.q[q.id];return !!r&&!r.ok&&Store.data.k-r.k>=REVIEW_GAP};
+  // 小さいほど先に出す: 未出題 → 前回正解(古い順) → 前回不正解(古い順)
+  function rank(q){
+    const r=Store.data.q[q.id];
+    return r?(r.ok?1:3)+1/(1+Store.data.k-r.k):0;
+  }
+  const sorted=list=>shuffle(list).sort((a,b)=>rank(a)-rank(b));
+  // 型がかたよらないように1問ずつ取る
+  function spread(pool,count){
+    const by=shuffle(KEYS).map(k=>sorted(pool.filter(q=>q.t===k))).filter(b=>b.length),out=[];
+    while(out.length<count&&by.some(b=>b.length))for(const b of by)if(b.length&&out.length<count)out.push(b.shift());
+    return out;
+  }
+  function choose(type,level,count){
+    const pool=QUESTIONS.filter(q=>(type==='all'||q.t===type)&&(!level||q.lv===level));
+    const review=shuffle(pool.filter(isDue)).slice(0,Math.floor(count*REVIEW_MAX));
+    return shuffle([...review,...spread(pool.filter(q=>!review.includes(q)),count-review.length)]);
+  }
+  let set,at,log,began;
+  function start(list){
+    set=list||choose($('qt').value,+$('ql').value,+$('qc').value);at=0;log=[];ask();
+  }
+  function ask(focus){
+    const q=set[at],opts=shuffle(q.a.map(([w,why],i)=>({w,why,ok:i===0})));
+    const en=el('p',{className:'en',lang:'en',tabIndex:-1},...sentence(q.q));
+    const hint=el('button',{textContent:'手がかりに色をつける',onclick:()=>{en.replaceChildren(...sentence(q.q,{clue:true}));hint.disabled=true}});
+    const say=el('p',{className:'say',hidden:true}),foot=el('div',{className:'row'},el('div',{className:'btns'},hint));
+    const ch=el('div',{className:'ch'});
+    const btns=opts.map(o=>el('button',{onclick:()=>answer(o)},el('span',{lang:'en'},o.w)));
+    ch.append(...btns);
+    const live=el('div',{ariaLive:'polite'},say);
+    $('play').replaceChildren(el('div',{className:'top'},el('span',{},`${at+1} / ${set.length} 問目`),el('span',{},`${q.lv}点めやす`)),en,ch,live,foot);
+    if(focus)en.focus({preventScroll:true});
+    began=performance.now();
+    function answer(o){
+      if(btns[0].disabled)return;
+      const sec=(performance.now()-began)/1000;
+      log.push({q,ok:o.ok,sec});Store.add(q.id,o.ok);
+      en.replaceChildren(...sentence(q.q,{clue:true,fill:q.a[0][0]}));
+      opts.forEach((x,i)=>{const b=btns[i];b.disabled=true;b.className=x.ok?'ok':x===o?'ng':'';
+        b.firstChild.textContent=(x.ok?'○ ':'× ')+x.w;b.append(el('small',{},x.why))});
+      say.hidden=false;
+      say.append(`${o.ok?'正解':'不正解'}。${sec.toFixed(0)}秒。型は「${TYPE[q.t].name}」。`,el('br'),el('span',{style:'font-weight:400'},q.j));
+      const last=at===set.length-1;
+      const go=el('button',{textContent:last?'結果を見る':'次の問題',onclick:()=>{if(last)finish();else{at++;ask(true)}}});
+      foot.replaceChildren(go);go.focus({preventScroll:true});record();
+    }
+  }
+  function finish(){
+    const ok=log.filter(x=>x.ok).length,avg=log.reduce((s,x)=>s+x.sec,0)/log.length,miss=log.filter(x=>!x.ok);
+    const head=el('p',{className:'en',tabIndex:-1},`${log.length}問中 ${ok}問正解。1問平均 ${avg.toFixed(0)}秒`);
+    const btns=el('div',{className:'btns'},el('button',{textContent:'次のセットへ',onclick:()=>start()}));
+    if(miss.length)btns.append(el('button',{textContent:'間違えた問題をもう一度',onclick:()=>start(shuffle(miss.map(x=>x.q)))}));
+    const kids=[head];
+    if(miss.length)kids.push(el('div',{className:'row'},el('p',{},'間違えた問題'),el('ul',{className:'miss'},...miss.map(({q})=>
+      el('li',{},el('span',{lang:'en'},...sentence(q.q,{clue:true,fill:q.a[0][0]})),el('br'),`${q.a[0][1]}。`,el('a',{href:`#${q.t}`},`「${TYPE[q.t].name}」の説明へ`))))));
+    $('play').replaceChildren(...kids,el('div',{className:'row'},btns));head.focus({preventScroll:true});
+  }
+  function record(){
+    const d=Store.data.q,rows=KEYS.map(k=>{
+      const rs=QUESTIONS.filter(q=>q.t===k).map(q=>d[q.id]).filter(Boolean),n=rs.reduce((s,r)=>s+r.n,0),w=rs.reduce((s,r)=>s+r.w,0);
+      return {k,n,p:n?Math.round((n-w)/n*100):0};
+    });
+    const seen=QUESTIONS.filter(q=>d[q.id]).length;
+    if(!seen){$('record').replaceChildren();return}
+    $('record').replaceChildren(el('h3',{},`これまでの記録(${QUESTIONS.length}問中 ${seen}問に挑戦)`),
+      el('table',{},el('tbody',{},...rows.map(r=>el('tr',{},el('th',{},TYPE[r.k].name),el('td',{style:'width:45%'},el('div',{className:'bar'},el('i',{style:`width:${r.p}%`}))),el('td',{},r.n?`正解率 ${r.p}%(${r.n}回)`:'まだ'))))),
+      el('p',{style:'margin-top:1rem'},el('button',{textContent:'記録を消す',onclick:()=>{if(confirm('学習の記録をすべて消しますか?')){Store.clear();record();start()}}})));
+  }
+  Store.load();
+  for(const id of ['qt','ql','qc'])$(id).onchange=()=>start();
+  record();start();
+}
+</script>
+</body>
+</html>
