@@ -4,6 +4,7 @@
 
 - `index.html` … 教材を選ぶメニュー
 - `josephson/` … ジョセフソン電流
+- `distillation/` … AIの蒸留攻撃を英語で読む(英語教材)
 
 ## 教材を増やすとき
 
