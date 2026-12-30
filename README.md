@@ -15,6 +15,7 @@
 - `toeic-part6/` … TOEIC Part 6(長文穴埋め)。問題は `questions.js` に追加する
 - `toeic-part7/` … TOEIC Part 7(読解)。問題は `questions.js` に追加する
 - `distillation/` … AIの蒸留攻撃を英語で読む(英語教材)
+- `chunks/` … 英語はかたまりで話す(決まった言い回し80個)。表現は `chunks.js` に追加する
 - `design-of-experiments/` … 実験計画法
 - `neko-narabe/` … ねこならべ(ゲーム。実験計画法の考え方が役に立つ)
 
