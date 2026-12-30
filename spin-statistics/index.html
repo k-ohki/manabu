@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スピンと統計 | manabu</title>
+<meta name="description" content="同じ種類の粒子を入れ替えると、なぜ符号が残るのか。その符号をなぜスピンが決めるのかを、触って確かめる教材">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+b.l{color:var(--L)}b.r{color:var(--Rt)}b.f{color:var(--F)}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;min-height:4.6em}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px 0;font-weight:700;line-height:1.5}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+pre{margin:0;padding:18px;overflow-x:auto;font:400 14.5px/1.75 ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;tab-size:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.num td,.num th{text-align:right;padding:7px 18px}
+.bar{padding:12px 18px 4px}.bar p{margin:0;line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:700;max-width:none}
+.bar i{display:block;height:20px;margin-top:4px;min-width:3px}
+.note{color:var(--sub);font-size:.95rem}
+[data-drag]{cursor:grab;touch-action:none}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.lab>svg text{font-size:23px!important}.two{grid-template-columns:1fr}.two>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.1rem}
+}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.num th{white-space:nowrap}li{max-width:40em}
+.row{display:grid;grid-template-columns:11em 1fr;gap:8px 14px;align-items:center;font-weight:700}
+@media(max-width:620px){.row{grid-template-columns:1fr}td,th{padding-right:10px}}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>入れ替えても同じ。<wbr>でも、符号が残る。</h1>
+<p>半分は通し、半分は跳ね返す壁に、左右から粒子を1個ずつ同時にぶつけます。粒子どうしに力は働きません。それでも、粒子の種類によって結果がまるで変わります。</p>
+<div class="lab">
+<svg id="hero" viewBox="0 0 640 190" role="img" aria-label="中央の壁に左右から粒子が1個ずつぶつかり、通り抜けるか跳ね返る"></svg>
+<div class="ctl">
+<div class="btns" id="hk"><button data-v="0">見分けられる2個</button><button data-v="1">光子2個</button><button data-v="-1">電子2個</button></div>
+<div class="btns"><button id="h100">100回まとめて試す</button></div>
+</div>
+<div class="bar"><p><span>左右に1個ずつ出た</span><span id="h1"></span></p><i id="h1b" style="background:var(--F)"></i></div>
+<div class="bar" style="padding-bottom:16px"><p><span>同じ側に2個出た</span><span id="h2"></span></p><i id="h2b" style="background:#7b8b9b"></i></div>
+<p class="say" id="hs" aria-live="polite"></p>
+</div>
+<p>光子は必ず同じ側に出ます。電子は必ず別々に出ます。違いを生むのは、2個を入れ替えたときに残る<b>符号</b>です。そして符号は、<b>スピン</b>という一見無関係な性質で決まっています。この教材は、その理由を順に突き止めます。</p>
+<p class="note">光子は同じ偏光、電子は同じスピンの向きにそろえ、壁に同時に着いた場合です。電子どうしの電気の反発は無視しています。</p>
+</header>
+
+<section id="name">
+<h2>「どちらが自分か」に答えがないと、何が変わるか</h2>
+<p>左右に1個ずつ出る道筋は2つあります。<b class="l">両方とも通り抜けた</b>か、<b class="r">両方とも跳ね返った</b>かです。</p>
+<p>量子の世界では、道筋ごとに矢印が1本あり、確率は長さの2乗です。使う規則は1つだけです。</p>
+<p class="key">区別が残る道筋は、2乗してから足す。<br>区別がどこにも残らない道筋は、足してから2乗する。</p>
+<p>2個に違いがあれば、出てきた粒子を調べて道筋を言い当てられます。違いがなければ、記録は世界のどこにもありません。「知らない」のではなく、<b>「どちらだったか」という事実がない</b>のです。</p>
+<p>2個の到着をずらすと、到着時刻が目印になり、区別が戻ります。ずらして確かめてください。</p>
+<div class="lab">
+<svg id="dip" viewBox="0 0 640 330" role="img" aria-label="左は2つの道筋の矢印、右は到着のずれと、1個ずつ出る確率のグラフ"></svg>
+<div class="ctl">
+<label>到着のずれ<input type="range" id="dx" min="-3" max="3" step="0.1" value="2.6"><output id="dxo"></output></label>
+<div class="row"><span>入れ替えの符号</span><div class="btns" id="dk"><button data-v="1">＋(光子)</button><button data-v="-1">−(電子)</button></div></div>
+</div>
+<p class="say" id="dm" aria-live="polite"></p>
+</div>
+<p>跳ね返ると矢印は90度回ります。2個とも跳ね返れば180度で、逆向きです。だから、そのまま足すと消えます。電子では「跳ね返った」道筋にもう1つ<b>−</b>が掛かり、逆向きが同じ向きに戻って強め合います。2つの道筋の違いは「どちらの粒子がどちらへ出たか」、つまり<b>入れ替え</b>だけです。この − は入れ替えに付いた符号です。</p>
+<p class="note">90度になる理由は、粒子の数が増減しないためです。<a href="../josephson/#ninety">ジョセフソン電流の教材</a>と同じ理屈です。光子の谷は1987年に実測され、到着のずれを測る道具にもなっています。</p>
+<h3>符号ひとつで、世界が変わる</h3>
+<p>2個を<b>同じ状態</b>に置くと、入れ替え前後の矢印は同じものです。符号が − なら、矢印は自分自身の逆と等しくなければならず、長さは0しかありません。つまり<b>同じ状態に2個は入れません</b>。電子が原子の中で外側へ積み上がり、物がかさばるのはこのためです。符号が + の粒子は、逆に同じ状態へ集まりやすくなります。</p>
+</section>
+
+<section id="two">
+<h2>なぜ、符号は2種類しかないのか</h2>
+<p>区別がないなら、入れ替えで変わってよいのは、測っても分からないもの、つまり矢印の向きだけです。では、なぜ30度や90度ではいけないのでしょうか。</p>
+<p>一方の粒子から見た、もう一方の位置を追います。入れ替えは<b>半周</b>、2回の入れ替えは<b>1周</b>です。この1周の輪を、出発点を固定したまま縮めてください。2個が重なる点は通れません。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap">空間(3次元)</div><svg id="l3" viewBox="0 0 320 270" role="img" aria-label="球面上の輪が、持ち上がりながら1点に縮む"></svg></div>
+<div><div class="cap">平面(2次元)</div><svg id="l2" viewBox="0 0 320 270" role="img" aria-label="平面上の輪が、中央の重なる点に引っかかる"></svg></div>
+</div>
+<div class="ctl"><label>輪を縮める<input type="range" id="lp" min="0" max="100" value="0"><output id="lpo"></output></label></div>
+<p class="say" id="lm" aria-live="polite"></p>
+</div>
+<p>入れ替えの矢印の回転が、道を少しずらしても変わらないとします。空間では、2回の入れ替えは「何もしない」まで縮むので、2回で必ず元の向きに戻ります。<b>2回で元に戻る回転は、0度か180度だけ</b>です。だから符号は + か − です。</p>
+<p>平面では輪が引っかかるので、この理屈は使えず、中間の角度も許されます。薄い層に閉じ込めた電子の集団で、そのような粒子(エニオン)が2020年に観測されました。2種類しかないのは、<b>空間が3次元だから</b>です。</p>
+</section>
+
+<section id="spin">
+<h2>符号とスピンが、いつも一致する</h2>
+<p>スピンは、回転に対する性質です。物を1回転させたとき、<b>矢印が何回転するか</b>を表す数だと思ってください。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap">物の向き</div><svg id="sA" viewBox="0 0 320 240" role="img" aria-label="回転する物体"></svg></div>
+<div><div class="cap">その状態を表す矢印</div><svg id="sB" viewBox="0 0 320 240" role="img" aria-label="スピン倍の速さで回る矢印"></svg></div>
+</div>
+<div class="ctl">
+<div class="row"><span>スピン</span><div class="btns" id="ss"><button data-v="0">0</button><button data-v="0.5">1/2</button><button data-v="1">1</button><button data-v="1.5">3/2</button></div></div>
+<label>物を回す角度<input type="range" id="sr" min="0" max="720" step="10" value="360"><output id="sro"></output></label>
+</div>
+<p class="say" id="sm" aria-live="polite"></p>
+</div>
+<p>スピン1/2では、360度回しても元に戻りません。矢印が逆向きになり、720度でようやく戻ります。日常の感覚にはない性質ですが、1975年に中性子を2つの道に分け、片方だけ回して重ね合わせる実験で確認されました。</p>
+<p>ここで、2つの符号を並べます。</p>
+<div class="scroll"><table>
+<thead><tr><th>粒子</th><th>スピン</th><th>1回転の符号</th><th>入れ替えの符号</th></tr></thead>
+<tr><td>電子、陽子、中性子</td><td>1/2</td><td><b class="f">−</b></td><td><b class="f">−</b></td></tr>
+<tr><td>ヘリウム3の原子</td><td>1/2</td><td><b class="f">−</b></td><td><b class="f">−</b></td></tr>
+<tr><td>ヘリウム4の原子</td><td>0</td><td>＋</td><td>＋</td></tr>
+<tr><td>光子</td><td>1</td><td>＋</td><td>＋</td></tr>
+</table></div>
+<p style="margin-top:1.2rem">左の符号は、1個を回す話です。右の符号は、2個を入れ替える話です。例外なく一致するのに、ここまでの議論にはそうなる理由がありません。<b>何か別の条件が、2つを結びつけているはずです。</b></p>
+</section>
+
+<section id="order">
+<h2>手がかりは「順番が決まらない2点」</h2>
+<p>足りないのは相対論です。離れた2か所の出来事は、見る人の速さによって<b>どちらが先か</b>が変わることがあります。</p>
+<div class="lab">
+<svg id="st" viewBox="0 0 640 340" role="img" aria-label="横が場所、縦が時刻の図。観測者にとっての同時の線が、速さに応じて傾く"></svg>
+<div class="ctl">
+<label>Bの時刻<input type="range" id="tb0" min="0" max="4" step="0.1" value="1"><output id="tbo"></output></label>
+<label>見る人の速さ<input type="range" id="tv" min="-0.9" max="0.9" step="0.05" value="0"><output id="tvo"></output></label>
+</div>
+<p class="say" id="tm" aria-live="polite"></p>
+</div>
+<p>光でも届かない2点では、順番に意味がありません。ならば、<b>どちらを先に操作しても、結果は同じ</b>でなければなりません。そうでないと、結果が原因より先に起きて見える人が出てきます。</p>
+<p>この条件が、符号を選びます。</p>
+</section>
+
+<section id="cancel">
+<h2>打ち消せる符号は、片方だけ</h2>
+<p>順に考えます。Aで粒子を作り、Bで消します。</p>
+<ol>
+<li>粒子がAからBへ届く矢印は、光でも届かない2点でも<b>ゼロになりません</b>。小さいながら残ります。</li>
+<li>操作の順番で結果が変わらないためには、<b>順番を逆にしたときの矢印</b>で打ち消すしかありません。</li>
+<li>逆の順番では、Bの操作が先です。まだ消す相手の粒子がいません。そこで、Bの操作は「反粒子を作る」ことも兼ねている必要があります。反粒子は<b>BからAへ、逆向きに</b>進みます。</li>
+<li>順番を逆にするのは、入れ替えです。だから<b>入れ替えの符号</b>を掛けて比べます。</li>
+</ol>
+<p class="key">残る影響 = 粒子の矢印 − (入れ替えの符号)×(反粒子の矢印)</p>
+<p>あとは2本の矢印の向きだけが問題です。スピンがあると、粒子の矢印は<b class="l">＋180度×スピン</b>、逆向きに進む反粒子の矢印は<b class="r">−180度×スピン</b>だけ回って届きます。2本の開きは<b>360度×スピン</b>、つまり<b>1回転の符号そのもの</b>です。</p>
+<div class="lab">
+<svg id="cn" viewBox="0 0 640 270" role="img" aria-label="粒子の矢印、反粒子の矢印、差し引きの矢印"></svg>
+<div class="ctl">
+<div class="row"><span>スピン</span><div class="btns" id="cs"><button data-v="0">0</button><button data-v="0.5">1/2</button><button data-v="1">1</button><button data-v="1.5">3/2</button></div></div>
+<div class="row"><span>入れ替えの符号</span><div class="btns" id="ck"><button data-v="1">＋</button><button data-v="-1">−</button></div></div>
+<div class="row"><span>あきらめる条件</span><div class="btns" id="cg"><button data-v="none">なし</button><button data-v="prob">確率は正</button><button data-v="energy">エネルギーに底がある</button></div></div>
+</div>
+<p class="say" id="cm" aria-live="polite"></p>
+</div>
+<p>スピンが整数なら2本は同じ向きで、符号が + のときだけ消えます。半整数なら逆向きで、符号が − のときだけ消えます。<b>1個を回す符号と、2個を入れ替える符号が一致しなければ、影響が光より速く漏れる。</b>これが答えです。</p>
+<h3>なぜ、進む向きが回転になるのか</h3>
+<p>相対論では、速さを変えて見ることは、時間と空間を混ぜる一種の回転です。スピンを持つ粒子の矢印は、これにも反応します。運動量 p、エネルギー E の粒子には (E+p) を 2×スピン 回掛けた重みが付きます。これは、どの速さの人が見てもつじつまが合うために必要な重みです。</p>
+<p>この重みを付けて全部の運動量を足すと、矢印の向きがちょうど 180度×スピン 回ります。進む向きが逆なら、回る向きも逆です。信じる必要はありません。<a href="#code">後の節</a>で、このページが実際に足し算した値を載せています。</p>
+<h3>抜け道はないのか</h3>
+<p>間違った符号のまま影響を消すこともできます。ただし、必ず別の条件が壊れます。上の「あきらめる条件」で確かめてください。</p>
+<div class="scroll"><table>
+<thead><tr><th>間違った組み合わせ</th><th>そのまま</th><th>確率は正、をあきらめる</th><th>エネルギーの底をあきらめる</th></tr></thead>
+<tr><td>整数で −</td><td>影響が漏れる</td><td>消せるが、確率が負になる</td><td>それでも漏れる</td></tr>
+<tr><td>半整数で ＋</td><td>影響が漏れる</td><td>消せるが、確率が負になる</td><td>消せるが、際限なくエネルギーが下がる</td></tr>
+</table></div>
+<p style="margin-top:1.2rem">使った前提は4つです。<b>相対論が成り立つ。離れた2点は影響し合わない。確率は負にならない。エネルギーに底がある。</b>この4つを同時に守れる符号は、スピンごとに1つしかありません。これをスピン統計定理と呼びます。</p>
+</section>
+
+<section id="nitrogen">
+<h2>符号が、原子核の中身を暴いた</h2>
+<p>1929年、中性子はまだ知られていませんでした。窒素の原子核は、陽子14個と電子7個でできていると考えられていました。重さと電気の量は、それで合います。</p>
+<p>複合した粒子の入れ替えは、中身を全部入れ替えることです。だから符号は、− の粒子の<b>個数</b>だけ − を掛けたものになります。奇数個なら −、偶数個なら + です。</p>
+<p>この符号は、窒素分子の光で見えます。分子を半回転させると、2つの原子核が入れ替わるからです。符号が + なら回転の段の<b>偶数番</b>が、− なら<b>奇数番</b>が強く光ります。</p>
+<div class="lab">
+<svg id="ni" viewBox="0 0 640 415" role="img" aria-label="上は予想される線の強さ、下は観測された線の強さ"></svg>
+<div class="ctl"><div class="row"><span>原子核の中身</span><div class="btns" id="nk"><button data-v="old">陽子14＋電子7</button><button data-v="new">陽子7＋中性子7</button></div></div></div>
+<p class="say" id="nm" aria-live="polite"></p>
+</div>
+<p>ラセッティが測った線の強弱から、ハイトラーとヘルツベルクは符号が + だと見抜きました。当時の考えとは正反対です。食い違いは、1932年に中性子が見つかって解けました。<b>核を壊さず、光の濃淡だけで、中身の数え方が誤りだと分かった</b>のです。</p>
+<p class="note">強弱の比も情報を持ちます。核のスピンを I とすると (I+1):I で、窒素の 2:1 は I=1 を意味します。図の棒は室温での計算値で、陽子と電子の場合の比は目安です。</p>
+</section>
+
+<section id="history">
+<h2>当時の人は、納得できたのか</h2>
+<p>できませんでした。「区別がないから符号が残る」という説明は、あとから整理されたものです。実際には、実験に合う数え方が先に見つかり、意味は後から追いつきました。</p>
+<p>抵抗が大きかったのは、数え方です。2個の粒子を2つの箱に入れる場合の数を比べてください。</p>
+<div class="scroll"><table>
+<thead><tr><th>粒子</th><th>数える配置</th><th>同じ箱に入る割合</th></tr></thead>
+<tr><td>見分けられる</td><td>4通り</td><td>1/2</td></tr>
+<tr><td>区別がない、符号 ＋</td><td>3通り</td><td>2/3</td></tr>
+<tr><td>区別がない、符号 −</td><td>1通り</td><td>0</td></tr>
+</table></div>
+<p style="margin-top:1.2rem">力が働かないのに、互いを知っているかのように割合が変わります。エーレンフェストは、粒子が独立に扱われていないと批判しました。アインシュタインは1925年の論文で、その指摘は<b>正しい</b>と認め、どんな依存なのかは分からないままだとしました。</p>
+<table id="ev">
+<thead><tr><th>年</th><th>できごと</th><th>確かになったこと</th></tr></thead>
+<tr><th>1924</th><td>ボースが、光の粒の新しい数え方で熱放射の式を導いた</td><td>数え方を変えると実験に合う</td></tr>
+<tr><th>1925</th><td>パウリが、同じ状態に電子は2個入らないという規則を出した</td><td>規則は正しい。理由は本人にも不明</td></tr>
+<tr><th>1926</th><td>ハイゼンベルクとディラックが、入れ替えの符号で整理した</td><td>+ と − の2種類がある。どちらになるかは決められない</td></tr>
+<tr><th>1940</th><td>パウリが、相対論を使って符号とスピンを結びつけた</td><td>符号はスピンで決まる(力の働かない粒子の場合)</td></tr>
+<tr><th>1967</th><td>ダイソンとレナードが、物質が潰れないことを証明した</td><td>電子の − が、物の安定に欠かせない</td></tr>
+<tr><th>1975</th><td>中性子を360度回し、矢印の反転を見た</td><td>1回転の符号は実在する</td></tr>
+<tr><th>1987</th><td>ホン、オウ、マンデルが光子2個を壁にぶつけた</td><td>区別をなくすと、別々に出なくなる</td></tr>
+<tr><th>2007</th><td>ヘリウム3と4を、同じ装置で比べた</td><td>前者は互いを避け、後者は集まる。力ではなく符号の違い</td></tr>
+</table>
+<p style="margin-top:1.2rem">ファインマンも講義で、規則は簡単に言えるのに簡単な説明ができない、と学生に詫びています。</p>
+</section>
+
+<section id="code">
+<h2>足し算して確かめる</h2>
+<p>「180度×スピン 回る」という主張を、計算で確かめます。下は、このページの図を<b>実際に動かしているコードそのもの</b>です。角度も符号も書き込んでいません。運動量ごとの矢印を足しているだけです。</p>
+<div class="lab"><pre id="src" tabindex="0" aria-label="モデルのコード"></pre></div>
+<p>結果です。残る影響は、粒子の矢印の長さを1とした値です。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th>スピン</th><th>距離</th><th>粒子の向き</th><th>反粒子の向き</th><th>符号＋で残る影響</th><th>符号−で残る影響</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p>距離を変えても、角度は変わりません(180度と−180度、270度と−90度は同じ向きです)。どのスピンでも、残る影響が0になる符号は1つだけです。</p>
+</section>
+
+<section id="limits">
+<h2>この説明が省いていること</h2>
+<p>「符号は2種類」の節では、入れ替えの効果が矢印1本の回転だけで表せると仮定しました。3個以上では、もっと複雑な規則も数学的には考えられますが、基本的な粒子では見つかっていません。</p>
+<p>「入れ替えは半回転だから、スピンの符号が出る」という短い説明もよく見かけます。覚え方としては便利ですが、それだけでは証明になりません。相対論を使わずに同じ結論を出すには、別の仮定を足す必要があります。</p>
+<p>「打ち消せる符号」の節の計算は、粒子どうしに力が働かない場合のものです。スピンの成分のうち、2点を結ぶ方向にそろったものを扱っています。力が働く場合の一般的な証明は1950年代以降に完成しました。そこでは、間違った符号を選ぶと場そのものが0になる、という形になります。</p>
+<p>コードの tilt は、激しく振動する足し算を収束させる標準的な工夫です。足す経路をずらしても合計は変わりません。値を変えても表の数字は同じです。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://arxiv.org/pdf/2006.09335">光子2個の干渉(ホン・オウ・マンデル効果)の解説</a></li>
+<li><a href="https://arxiv.org/abs/cond-mat/0612278">ヘリウム3とヘリウム4の比較実験(2007年)</a></li>
+<li><a href="https://faculty.cst.temple.edu/~tuf43817/PHYS5701/PhysRevLett.35.1053.pdf">中性子の回転と符号の反転(1975年)</a></li>
+<li><a href="https://physicstoday.aip.org/letters/heitler-herzberg-observed-that-nitrogen-nuclei-obey-bose">窒素の原子核の符号を見抜いた経緯(Physics Today)</a></li>
+<li><a href="https://arxiv.org/pdf/1004.5567">アインシュタインの理想気体の理論と、独立性をめぐる批判</a></li>
+<li><a href="https://arxiv.org/pdf/2006.14115">エニオンの観測(2020年)</a></li>
+<li><a href="https://arxiv.org/pdf/1902.00499">パウリの排他律とその理論的基礎(ファインマンの発言を含む)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Stability_of_matter">物質の安定性</a></li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script id="model">
+// 矢印。持っているのは数2つだけ
+class Arrow {
+  constructor(x, y) { this.x = x; this.y = y; }
+  static at(angle, len = 1) { return new Arrow(len * Math.cos(angle), len * Math.sin(angle)); }
+  add(o, k = 1) { return new Arrow(this.x + k * o.x, this.y + k * o.y); }
+  get length() { return Math.hypot(this.x, this.y); }
+  get degrees() { return Math.atan2(this.y, this.x) * 180 / Math.PI; }
+}
+
+// 同じ時刻に、距離 r だけ離れた場所へ届く矢印。
+// dir = 1 は粒子、-1 は逆向きに進む反粒子
+function reach(spin, r, dir, tilt = 0.6) {
+  let sum = new Arrow(0, 0);
+  for (let u = -12; u <= 12; u += 0.01) {
+    // 運動量 p = sinh(u)、重み (E + p) の 2×spin 乗 = exp(2×spin×u)
+    const len = Math.exp(2 * spin * u - r * Math.cosh(u) * Math.sin(tilt));
+    const angle = r * Math.sinh(u) * Math.cos(tilt) + 2 * spin * tilt;
+    sum = sum.add(Arrow.at(dir * angle, len * 0.01 / 2));
+  }
+  return sum;
+}
+
+// 残る影響 = 粒子の矢印 − 符号 × 反粒子の矢印
+function leak(spin, sign, r) {
+  return reach(spin, r, 1).add(reach(spin, r, -1), -sign);
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), C={L:'#1c4fd6',R:'#c98600',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73'};
+const rad=d=>d*Math.PI/180;
+const num=(x,n=2)=>{const s=Math.abs(x).toFixed(n);return (x<0&&+s!==0?'−':'')+s};
+const line=(x1,y1,x2,y2,c,w=2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const circ=(x,y,r,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" ${ex}/>`;
+const text=(x,y,s,ex='')=>`<text x="${x}" y="${y}" font-size="16" fill="${C.ink}" ${ex}>${s}</text>`;
+const mid='text-anchor="middle"';
+// 数学の向き(上が正)の矢印 (dx,dy) を (x,y) から描く
+function arrow(x,y,dx,dy,c,w=6){
+  const l=Math.hypot(dx,dy); if(l<.5) return '';
+  const h=Math.min(w*2.6,l*.6), ux=dx/l, uy=-dy/l, ex=x+dx, ey=y-dy, bx=ex-ux*h, by=ey-uy*h, s=h*.52;
+  return line(x,y,bx+ux,by+uy,c,w)+`<path fill="${c}" d="M${ex} ${ey}L${bx-uy*s} ${by+ux*s}L${bx+uy*s} ${by-ux*s}Z"/>`;
+}
+const poly=(p,c,w,ex='')=>`<path d="M${p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const on=(id,f)=>$(id).addEventListener('input',f);
+const put=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
+// 1つだけ選べるボタン列
+function choice(id,first,f){let v=first;const b=[...$(id).children];
+  const show=()=>b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));
+  b.forEach(x=>x.onclick=()=>{v=x.dataset.v;show();f()});show();return ()=>v}
+function animate(el,f){let v=false,last=0,raf=0;
+  const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;f(dt);if(v)raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(e=>{const n=e[e.length-1].isIntersecting;if(n&&!v){v=true;last=0;raf=requestAnimationFrame(loop)}else if(!n){v=false;cancelAnimationFrame(raf)}}).observe(el)}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 左右に1個ずつ出る確率。same は区別のなさ(0から1)、sign は入れ替えの符号
+function apart(same,sign){
+  const pass=Arrow.at(0,.5), bounce=Arrow.at(Math.PI,.5);
+  return same*pass.add(bounce,sign).length**2+(1-same)*(pass.length**2+bounce.length**2);
+}
+
+/* 1. 導入 */
+{
+  const s=$('hero'); let n1=0,n2=0,t=still?.35:0,out=[-1,1];
+  const kind=choice('hk','0',()=>{n1=n2=0;t=still?.35:0;draw();score()});
+  const p=()=>+kind()===0?apart(0,1):apart(1,+kind());
+  // out[i] は i 番目の粒子が出ていく側
+  function toss(){const c=Math.random()<.5?1:-1;out=Math.random()<p()?[c,-c]:[c,c]}
+  function draw(){
+    const k=+kind(),col=k?[C.ink,C.ink]:[C.L,C.R],q=t<.5?1-t*2:t*2-1;
+    s.innerHTML='<path fill="#c9d8f7" opacity=".45" d="M0 0h314v190H0z"/><path fill="#f8e2b2" opacity=".5" d="M326 0h314v190H326z"/><path fill="#14263d" d="M314 0h12v190h-12z" opacity=".25"/>'
+      +[-1,1].map((side,i)=>{const o=t<.5?side:out[i],pair=t>=.5&&out[0]===out[1];return circ(320+o*(18+q*270),95+(pair?(i?17:-17):0)*Math.min(1,q*4),15,`fill="${col[i]}"`)}).join('');
+  }
+  function score(){
+    const n=n1+n2,a=n?n1/n*100:0,b=n?n2/n*100:0;
+    $('h1').textContent=n1+'回';$('h2').textContent=n2+'回';$('h1b').style.width=a+'%';$('h2b').style.width=b+'%';
+    put('hs',+kind()===0?'それぞれが勝手に通るか跳ね返るので、別々に出るのは半分です。硬貨を2枚投げるのと同じです。'
+      :+kind()===1?'区別のない光子2個。別々に出ることは一度もありません。':'区別のない電子2個。同じ側に出ることは一度もありません。');
+  }
+  const count=()=>{out[0]===out[1]?n2++:n1++};
+  $('h100').onclick=()=>{for(let i=0;i<100;i++){toss();count()}score()};
+  draw();score();
+  if(!still)animate(s,dt=>{const b=t;t+=dt*.75;if(b<.5&&t>=.5){toss()}if(t>=1){count();score();t=0}draw()});
+}
+
+/* 2. 区別と到着のずれ */
+{
+  const X=v=>465+v*48,Y=p=>265-p*215;
+  function draw(){
+    const x=+$('dx').value,k=+kind(),V=Math.exp(-x*x*1.4),p=apart(V,k),same=V>.98;
+    const curve=[];for(let v=-3;v<=3.01;v+=.1)curve.push([X(v),Y(apart(Math.exp(-v*v*1.4),k))]);
+    const L=170,b=k>0?-1:1;
+    let h=arrow(b<0?97:55,110,L/2,0,C.L,8)+(b<0?arrow(182,128,-L/2,0,C.R,8):arrow(140,110,L/2,0,C.R,8));
+    h+=text(140,60,V<.05?'区別が残る':same?'区別がない':'区別が残りかけ',mid+' font-weight="700"')
+      +text(140,195,V<.05?'2乗してから足す':same?'足してから2乗する':'2つの中間',mid)+text(140,228,V<.05?'¼ + ¼ = ½':same?(k>0?'(½ − ½)² = 0':'(½ + ½)² = 1'):num(p),mid+' font-weight="700" style="fill:#c21f62"');
+    h+=line(284,20,284,310,C.line,1.5)+line(X(-3),Y(0),X(3),Y(0),C.ink,1.5)+line(X(-3),Y(.5),X(3),Y(.5),C.line,1.5,'stroke-dasharray="5 5"')+line(X(0),Y(0),X(0),Y(1),C.line,1)
+      +poly(curve,C.ink,3)+circ(X(x),Y(p),9,`fill="${C.F}"`)+text(X(0),30,'1個ずつ出る確率',mid)+text(X(-3)+4,Y(.5)-8,'½')+text(X(0),298,'同時',mid);
+    $('dip').innerHTML=h;$('dxo').textContent=num(x,1);
+    put('dm',V<.05?'到着時刻を見れば、どちらの粒子か分かります。2つの道筋は別の出来事なので、半分ずつです。':same?`区別がなくなりました。1個ずつ出る確率は ${k>0?0:1} です。`:`区別が消えるにつれて、確率は半分から ${k>0?0:1} へ近づきます。いま ${num(p)} です。`);
+  }
+  const kind=choice('dk','1',()=>draw());on('dx',draw);draw();
+}
+
+/* 3. 輪を縮める */
+{
+  const cx=160,cy=138,R=100;
+  // 斜め上から見た投影
+  const pr=(x,y,z)=>[cx+R*(y*.94+x*.34),cy-R*(z*.93-x*.34*.9+y*.12*.9)];
+  function draw(){
+    const q=+$('lp').value/100,a=q*Math.PI/2,c=Math.cos(a),n=Math.sin(a),pts=[];
+    for(let i=0;i<=72;i++){const f=i/72*2*Math.PI;pts.push(pr(n*n+c*c*Math.cos(f),c*Math.sin(f),n*c-n*c*Math.cos(f)))}
+    const eq=[];for(let i=0;i<=72;i++){const f=i/36*Math.PI;eq.push(pr(Math.cos(f),Math.sin(f),0))}
+    const s=pr(1,0,0);
+    $('l3').innerHTML=circ(cx,cy,R,'fill="#c9d8f7" opacity=".45"')+poly(eq,C.line,1.5,'stroke-dasharray="4 5"')+circ(cx,cy,6,`fill="${C.ink}"`)+poly(pts,C.F,5)+circ(...s,9,`fill="${C.L}"`);
+    const hole=11,rr=Math.max(R*(1-q),(R+hole+4)/2),stuck=R*(1-q)<(R+hole+4)/2;
+    $('l2').innerHTML=`<path d="M10 20h300v236H10z" fill="#f8e2b2" opacity=".5"/>`+circ(cx,cy,R,`fill="none" stroke="${C.line}" stroke-width="1.5" stroke-dasharray="4 5"`)+circ(cx,cy,hole,`fill="${C.ink}"`)+circ(cx,cy+R-rr,rr,`fill="none" stroke="${C.F}" stroke-width="5"`)+circ(cx,cy+R,9,`fill="${C.L}"`);
+    $('lpo').textContent=$('lp').value+'%';
+    put('lm',q===1?'空間では1点まで縮みました。2回の入れ替えは「何もしない」と同じです。平面では引っかかったままです。':stuck?'平面の輪が、2個の重なる点に引っかかりました。空間の輪は、上へ逃げて縮み続けます。':'青い点が出発点、中央の黒い点が2個の重なる場所です。輪は1周、つまり2回の入れ替えです。');
+  }
+  on('lp',draw);draw();
+}
+
+/* 4. 回転とスピン */
+{
+  const name={0:'0','0.5':'1/2',1:'1','1.5':'3/2'};
+  function draw(){
+    const s=+sp(),d=+$('sr').value,t=rad(d),a=Math.PI/2+s*t;
+    $('sA').innerHTML=circ(160,120,92,`fill="none" stroke="${C.line}" stroke-width="1.5"`)+`<g transform="rotate(${-d} 160 120)"><path d="M112 72h96v96h-96z" fill="#c9d8f7" stroke="${C.ink}" stroke-width="2"/><path d="M160 80l22 34h-44z" fill="${C.L}"/></g>`;
+    $('sB').innerHTML=circ(160,120,92,`fill="none" stroke="${C.line}" stroke-width="1.5"`)+arrow(160,120,0,88,C.line,6)+arrow(160,120,88*Math.cos(a),88*Math.sin(a),C.F,9)+circ(160,120,6,`fill="${C.F}"`);
+    $('sro').textContent=d+'°';
+    const m=((s*d)%360+360)%360,full=d%360===0&&d>0;
+    put('sm',s===0?'スピン0。どれだけ回しても、矢印は動きません。':`矢印は ${s*d}度 回りました。`+(full?(m===0?'物も矢印も、元の向きです。':'物は元の向きなのに、矢印は逆向きです。符号は − です。'):`物の ${name[s]} 倍です。`));
+  }
+  const sp=choice('ss','0.5',()=>draw());on('sr',draw);draw();
+}
+
+/* 5. 順番 */
+{
+  const X=x=>200+x*62,Y=t=>272-t*62;
+  function draw(){
+    const tb=+$('tb0').value,v=+$('tv').value,d=tb-v*3,sp=tb<3,E=Math.abs(d)<.03;
+    $('st').innerHTML=`<path d="M${X(0)} ${Y(0)}L${X(4.2)} ${Y(4.2)}L${X(-3.2)} ${Y(4.2)}L${X(-3.2)} ${Y(3.2)}Z" fill="#c9d8f7" opacity=".55"/>`
+      +line(20,Y(0),625,Y(0),C.line,1.5)+line(X(0),325,X(0),15,C.line,1.5)+text(625,Y(0)+24,'場所','text-anchor="end"')+text(X(0)+8,26,'時刻')
+      +text(X(-1.1),62,'光が届く範囲',mid+` style="fill:${C.L}"`)
+      +line(X(-3.1),Y(-3.1*v),X(6.9),Y(6.9*v),C.F,3)
+      +circ(X(0),Y(0),9,`fill="${C.ink}"`)+text(X(0)-14,Y(0)+28,'A','text-anchor="end" font-weight="700"')+circ(X(3),Y(tb),9,`fill="${C.ink}"`)+text(X(3)+16,Y(tb)-10,'B','font-weight="700"');
+    $('tbo').textContent=num(tb,1);$('tvo').textContent=num(v);
+    put('tm',(E?'この人には、AとBは同時です。':d>0?'この人には、Aが先です。':'この人には、Bが先です。')+(sp?'赤い線が「Aと同時」の線です。速さを変えると、順番が入れ替わります。':'BはAからの光が届く範囲にあります。どんな速さで見ても、Aが先です。'));
+  }
+  on('tb0',draw);on('tv',draw);draw();
+}
+
+/* 6. 打ち消し */
+{
+  function draw(){
+    const s=+sp(),k=+sg(),g=give(),A=reach(s,1,1),B=reach(s,1,-1),l=A.length;
+    // 確率を負にすると反粒子の寄与が逆転。底を外すと反粒子を作る代わりに負のエネルギーの粒子を消す
+    const f=g==='none'?-k:g==='prob'?k:1, T=A.add(B,f), z=T.length/l<.01, Z=46/l;
+    const pan=(x,t,c,v,w)=>circ(x,140,96,`fill="none" stroke="${C.line}" stroke-width="1.5"`)+text(x,26,t,mid+' font-weight="700"')+(v?arrow(x,140,v.x*Z*w,v.y*Z*w,c,9):'')+circ(x,140,6,`fill="${c}"`);
+    $('cn').innerHTML=pan(106,'粒子',C.L,A,1.7)+pan(320,'反粒子',C.R,B,1.7)+pan(534,'残る影響',C.F,z?null:T,1)
+      +text(213,148,f>0?'＋':'−',mid+' font-weight="700" style="font-size:26px"')+text(427,148,'＝',mid+' font-weight="700" style="font-size:26px"')
+      +(z?text(534,190,'消えた',mid+' font-weight="700"'):'');
+    const whole=s%1===0,right=k===(whole?1:-1),kind=whole?'同じ向き':'逆向き';
+    put('cm',g==='none'?(right?`2本は${kind}。符号 ${k>0?'＋':'−'} で差し引くと、ちょうど消えます。この組み合わせは存在できます。`:`2本は${kind}。符号 ${k>0?'＋':'−'} では強め合い、影響が光より速く漏れます。この組み合わせは存在できません。`)
+      :right&&!z?'正しい符号なら、あきらめる必要はありません。あきらめると、かえって影響が漏れます。'
+      :right?'影響は消えますが、もともと消えていました。エネルギーの底を捨てる理由がありません。'
+      :g==='prob'?'影響は消えました。しかし反粒子が見つかる確率が負になります。確率として意味を持ちません。'
+      :z?'影響は消えました。しかし粒子を作るほどエネルギーが下がり、世界は安定しません。':'底をあきらめても、影響は消えません。整数のスピンでは、この抜け道も使えません。');
+  }
+  const sp=choice('cs','0.5',()=>draw()),sg=choice('ck','1',()=>draw()),give=choice('cg','none',()=>draw());draw();
+}
+
+/* 7. 窒素 */
+{
+  // 室温(エネルギー 207)での、回転の段 J の強さ。段の間隔 2.0 は窒素分子の値
+  const w=J=>(2*J+1)*Math.exp(-2*J*(J+1)/207);
+  function draw(){
+    const old=nk()==='old',n=old?21:14,bars=(y,ev,od,c)=>{const v=[...Array(19)].map((_,J)=>w(J)*(J%2?od:ev)),m=Math.max(...v);
+      return line(30,y,610,y,C.ink,1.5)+v.map((q,J)=>`<path fill="${J%2?c[1]:c[0]}" d="M${42+J*30} ${y}v${-q/m*120}h18v${q/m*120}z"/>`).join('')+[0,4,8,12,16].map(J=>text(51+J*30,y+22,J,mid)).join('')};
+    const col=[C.L,C.R];
+    $('ni').innerHTML=text(30,24,`予想: − が${n}個で、符号は ${old?'−':'＋'}`,'font-weight="700"')+bars(165,old?1:2,old?3:1,col)+text(30,220,'観測','font-weight="700"')+bars(350,2,1,col)+text(320,404,'回転の段の番号(青が偶数、黄が奇数)',mid);
+    put('nm',old?'予想では奇数番が強いはずです。観測は偶数番が強く、正反対です。':'14個なら偶数なので、符号は + です。偶数番が強くなり、観測と一致します。');
+  }
+  const nk=choice('nk','old',()=>draw());draw();
+}
+
+/* 8. コードと実測 */
+$('src').textContent=$('model').textContent.trim();
+$('tb').innerHTML=[0,.5,1,1.5].flatMap(s=>[1,3].map(r=>{const A=reach(s,r,1),B=reach(s,r,-1),q=k=>num(leak(s,k,r).length/A.length,3),d=a=>num(Math.abs(Math.abs(a)-180)<.01?180*Math.sign(s?a:1):a,1)+'°';
+  return `<tr><td>${{0:'0',.5:'1/2',1:'1',1.5:'3/2'}[s]}</td><td>${r}</td><td>${d(A.degrees)}</td><td>${d(B.degrees)}</td><td>${q(1)}</td><td>${q(-1)}</td></tr>`})).join('');
+</script>
+</body>
+</html>
