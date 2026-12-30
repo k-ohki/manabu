@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>マイクロ波を基板で学ぶ | manabu</title>
+<meta name="description" content="反射、整合、校正を動かして理解し、自分で加工した基板で確かめていく教材">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+b.l{color:var(--L)}b.r{color:var(--Rt)}b.f{color:var(--F)}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;min-height:4.6em}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px 0;font-weight:700;line-height:1.5}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+pre{margin:0;padding:18px;overflow-x:auto;font:400 14.5px/1.75 ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;tab-size:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.num td,.num th{text-align:right;padding:7px 18px}
+.bar{padding:12px 18px 4px}.bar p{margin:0;line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:700;max-width:none}
+.bar i{display:block;height:20px;margin-top:4px;min-width:3px}
+.note{color:var(--sub);font-size:.95rem}
+[data-drag]{cursor:grab;touch-action:none}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=number]{font:inherit;width:100%;padding:4px 8px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.st th{min-width:8.5em}.st th label{display:flex;gap:8px;align-items:baseline;cursor:pointer}.st input{width:18px;height:18px;flex:none;accent-color:var(--F);transform:translateY(3px)}
+.st td b{font-variant-numeric:tabular-nums}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.lab>svg text{font-size:24px!important}.two{grid-template-columns:1fr}.two>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.1rem}
+.st thead{display:none}.st tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.st td,.st th{display:block;border:0;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>つないだのに、<wbr>戻ってくる。</h1>
+<p>マイクロ波の信号は、線の中を<b>波</b>として進みます。線の先に何をつなぐかで、波は吸い込まれたり、跳ね返ったりします。</p>
+<p>下の線は、特性インピーダンスが50Ωの線路です。先につなぐ抵抗を変えて、<b class="r">戻る波</b>が消える値を探してください。</p>
+<div class="lab">
+<svg id="hero" viewBox="0 0 640 300" role="img" aria-label="線路を進む波、負荷で反射して戻る波、その合計の波形"></svg>
+<div class="ctl">
+<label>先につなぐ抵抗<input type="range" id="hr" min="0" max="100" value="80"><output id="hro"></output></label>
+<div class="btns" id="hb"><button data-v="0">ショート</button><button data-v="50">50Ω</button><button data-v="100">何もつながない</button></div>
+</div>
+<div class="read"><div><span>戻ってくる電力</span><strong id="hp"></strong></div><div><span>リターンロス</span><strong id="hl"></strong></div><div><span>VSWR</span><strong id="hv"></strong></div></div>
+<p class="say" id="hs" aria-live="polite"></p>
+</div>
+<p>戻る波の大きさは、進む波に対する比で表します。これが反射係数で、測定器では <b>S11</b> と呼びます。通り抜けた波の比が <b>S21</b> です。この2つが読めれば、マイクロ波の回路は測れます。</p>
+<p class="key">反射係数 = (つないだ値 − 50) ÷ (つないだ値 + 50)</p>
+<p>この教材は、1〜3 GHzの回路をFR-4基板で自作しながら学ぶためのものです。前半で考え方をつかみ、後半で実際に作る順番と寸法を決めます。</p>
+</header>
+
+<section id="when">
+<h2>配線は、いつ部品に変わるのか</h2>
+<p>低い周波数では、配線はただの接続です。周波数が上がって波長が縮むと、同じ配線の途中で電圧が変わり始めます。目安は<b>波長の10分の1</b>です。</p>
+<p>先端に何もつながない1本の配線を、入口からのぞいてみます。</p>
+<div class="lab">
+<svg id="wl" viewBox="0 0 640 270" role="img" aria-label="配線に沿った電圧の大きさの分布と、基板上の波長"></svg>
+<div class="ctl">
+<label>周波数<input type="range" id="wf" min="0" max="100" value="20"><output id="wfo"></output></label>
+<label>配線の長さ<input type="range" id="wn" min="5" max="100" value="30"><output id="wno"></output></label>
+<div class="btns" id="wb"><button data-v="o" aria-pressed="true">先端を開放</button><button data-v="s" aria-pressed="false">先端をショート</button><button id="wq">ちょうど1/4波長にする</button></div>
+</div>
+<div class="read"><div><span>基板上の波長</span><strong id="wa"></strong></div><div><span>配線は波長の</span><strong id="wr"></strong></div><div><span>入口から見ると</span><strong id="wz"></strong></div></div>
+<p class="say" id="wm" aria-live="polite"></p>
+</div>
+<p class="key">1/4波長の線は、先端の状態をひっくり返して見せる。</p>
+<p>開放はショートに、ショートは開放に見えます。長さを変えるだけで、コンデンサにもコイルにもなります。つまり<b>銅箔の形がそのまま部品</b>です。基板を自分で加工できることが、ここで大きな強みになります。</p>
+</section>
+
+<section id="width">
+<h2>線の幅で、50Ωを作る</h2>
+<p>裏面がすべてGNDの基板に線を1本引いたものを、マイクロストリップ線路と呼びます。特性インピーダンスは、線の幅と板の厚さの比、それに基板の比誘電率 εr で決まります。</p>
+<div class="lab">
+<svg id="ms" viewBox="0 0 640 210" role="img" aria-label="マイクロストリップ線路の断面図"></svg>
+<div class="ctl">
+<div class="btns" id="mh"><button data-v="0.6">板厚0.6 mm</button><button data-v="0.8">0.8 mm</button><button data-v="1">1.0 mm</button><button data-v="1.6">1.6 mm</button><button id="m50">50Ωの幅に合わせる</button></div>
+<label>描いた線の幅<input type="range" id="mw" min="0.2" max="5" step="0.01" value="1"><output id="mwo"></output></label>
+<label>片側の細り<input type="range" id="mu" min="0" max="100" step="5" value="0"><output id="muo"></output></label>
+<label>基板の εr<input type="range" id="me" min="3.8" max="4.8" step="0.01" value="4.4"><output id="meo"></output></label>
+</div>
+<div class="read"><div><span>仕上がりの幅</span><strong id="ma"></strong></div><div><span>特性インピーダンス</span><strong id="mz"></strong></div><div><span>2 GHzの1/4波長</span><strong id="mq"></strong></div></div>
+<p class="say" id="mm" aria-live="polite"></p>
+</div>
+<p>「片側の細り」は、エッチングで銅が横から溶ける量です。50Ωにそろえてから細りを30 µmにしても、インピーダンスはわずかしか変わりません。<b>線の幅は、思ったより甘くて大丈夫</b>です。</p>
+<p>精度が要るのは<b>すき間</b>のほうです。2本の線を0.15 mmまで近づける回路では、両側が30 µmずつ細ると、すき間は0.21 mmへ4割も広がり、結合の強さが変わります。リソグラフィはそこに使います。</p>
+<p>εr も動かしてください。インピーダンスより、<b>波長が変わる</b>ことが問題です。FR-4の εr は品種やロットで変わるので、カタログの4.4のまま作ると、共振する周波数がずれます。</p>
+</section>
+
+<section id="match">
+<h2>整合は、丸い地図の中心へ行くゲーム</h2>
+<p>反射係数は大きさと向きを持つので、平面上の点として描けます。それがスミスチャートです。<b>中心が反射ゼロ</b>、外周が全反射です。</p>
+<p>100+j50Ω の部品を、50Ωにつなぎたいとします。使えるのは銅箔だけです。手順は2つです。</p>
+<ol>
+<li><b class="l">線の長さ</b>を変えて、点を点線の円の上に乗せる</li>
+<li>先端を開放した<b class="r">枝(スタブ)</b>を生やし、その長さで中心まで運ぶ</li>
+</ol>
+<div class="lab">
+<div class="two">
+<div><div class="cap">2 GHzでの反射</div><svg id="sm" viewBox="0 0 320 320" role="img" aria-label="スミスチャート上の点の移動"></svg></div>
+<div><div class="cap">周波数を変えたときの反射</div><svg id="sf" viewBox="0 0 320 320" role="img" aria-label="1から3 GHzのリターンロスのグラフ"></svg></div>
+</div>
+<div class="ctl">
+<label><b class="l">部品までの線</b><input type="range" id="sd" min="0" max="360" value="20"><output id="sdo"></output></label>
+<label><b class="r">枝の長さ</b><input type="range" id="sl" min="0" max="180" value="0"><output id="slo"></output></label>
+<div class="btns"><button id="s1">答え1</button><button id="s2">答え2</button><button id="s3">答え1の線を半波長長くする</button></div>
+</div>
+<p class="say" id="ss" aria-live="polite"></p>
+</div>
+<p>短い範囲に答えは2つあり、効く周波数の広さはほぼ同じです。一方、線を半波長だけ長くしても、2 GHzでは同じ点に戻って整合します。ところが右のグラフの谷は狭くなります。<b>整合の部品は、できるだけ近くに短く作る</b>のが原則です。長い線ほど、周波数が変わったときに点が大きく回るからです。</p>
+<p class="note">長さは、いま「線の幅」の節で選んでいる板厚と εr での値です。部品の値は周波数で変わらないものとしています。</p>
+</section>
+
+<section id="cal">
+<h2>その谷は、本物か</h2>
+<p>自作でいちばん多いつまずきは、結果が悪いときに<b>設計が悪いのか、測り方が悪いのか</b>わからないことです。測定器が見ているのは、回路だけではありません。コネクタと、そこから回路までの線も一緒に見ています。</p>
+<p>下は、2.00 GHzで反射が消えるはずの回路です。</p>
+<div class="lab">
+<div class="cap"><span style="color:#d7799f">太線</span>:本当の値 / <b class="l">青</b>:コネクタ込み / <b class="r">点線</b>:補正後</div>
+<svg id="ca" viewBox="0 0 640 330" role="img" aria-label="真の特性、コネクタ込みの測定、基板上の基準で補正した結果の比較"></svg>
+<div class="ctl">
+<label>コネクタの影響<input type="range" id="cc" min="0" max="100" value="60"><output id="cco"></output></label>
+<label>ハンダ付けの差<input type="range" id="cv" min="0" max="100" value="0"><output id="cvo"></output></label>
+</div>
+<div class="read"><div><span>本当の谷</span><strong id="c0"></strong></div><div><span>コネクタ込み</span><strong id="c1"></strong></div><div><span>補正後</span><strong id="c2"></strong></div></div>
+<p class="say" id="cm" aria-live="polite"></p>
+</div>
+<p>付属の校正キットで補正できるのは、ケーブルの先端までです。その先のコネクタを差し引くには、<b>同じ基板の上に基準を作ります</b>。代表的な方法がTRL校正です。</p>
+<ul>
+<li><b>Thru</b> … 左右をまっすぐつないだ線</li>
+<li><b>Reflect</b> … 左右それぞれを開放かショートで終えた線</li>
+<li><b>Line</b> … Thruより1/4波長だけ長い線</li>
+</ul>
+<p>LineとThruの位相差は20〜160度に収めます。2 GHzで90度にすれば、1〜3 GHzで45〜135度となり、線1本で足ります。計算はPythonの scikit-rf に任せられます。</p>
+<p><b>弱点は「ハンダ付けの差」です。</b>補正は、基準の基板と測る基板でコネクタが同じだという前提に立っています。スライダーを上げると、補正後の線がずれていきます。校正の理論より、コネクタを毎回同じように付ける手順のほうが先です。</p>
+</section>
+
+<section id="ring">
+<h2>自分の基板の εr を測る</h2>
+<p>輪の形の線路は、1周がちょうど波長の整数倍になる周波数で共振します。輪の直径はわかっているので、共振周波数を測れば波長が、波長から εr が逆算できます。</p>
+<div class="lab">
+<div class="two">
+<svg id="rg" viewBox="0 0 320 260" role="img" aria-label="リング共振器と、輪に沿った電圧の強弱"></svg>
+<div class="ctl" style="border-top:0;align-content:center">
+<label>平均直径 mm<input type="number" id="rd" min="5" max="150" step="0.1" value="26.4"></label>
+<label>共振 GHz<input type="number" id="rf" min="0.3" max="10" step="0.001" value="2.03"></label>
+<label>何番目の共振<input type="number" id="rn" min="1" max="4" step="1" value="1"></label>
+<div class="btns"><button id="ru">この εr を全体に使う</button></div>
+</div>
+</div>
+<div class="read"><div><span>基板上の波長</span><strong id="rl"></strong></div><div><span>実効比誘電率</span><strong id="re"></strong></div><div><span>基板の εr</span><strong id="rr"></strong></div></div>
+<p class="say" id="rm" aria-live="polite"></p>
+</div>
+<p class="note">実効比誘電率は、基板と空気の両方を通る波が感じる平均の値です。輪と入出力の線のすき間は広めにします。近すぎると結合が共振を引っぱり、周波数がずれます。線幅は、いまの板厚で εr=4.4 のとき50Ωになる幅として計算しています。</p>
+</section>
+
+<section id="build">
+<h2>作る順番と、寸法</h2>
+<p>前の基板が次の基板の測定を支えるように並べています。<b>合格の目安を満たすまで、次へ進まない</b>のがいちばんの近道です。寸法は、板厚と εr、中心周波数から計算しています。</p>
+<div class="lab"><div class="ctl" style="border-top:0">
+<label>中心周波数<input type="range" id="bf" min="1" max="3" step="0.05" value="2"><output id="bfo"></output></label>
+<div class="btns" id="bh"><button data-v="0.6">板厚0.6 mm</button><button data-v="0.8">0.8 mm</button><button data-v="1">1.0 mm</button><button data-v="1.6">1.6 mm</button></div>
+<p class="note" style="margin:0" id="bn"></p>
+</div></div>
+<table class="st" id="bt"><thead><tr><th>作るもの</th><th>寸法</th><th>合格の目安</th><th>身につくこと</th></tr></thead><tbody></tbody></table>
+<p class="note" style="margin-top:1rem">チェックはこのブラウザに保存されます。寸法は損失や角の影響を含まない出発点です。製作前に電磁界シミュレータで確認し、出力が3つ以上ある回路は、測らない端子を必ず50Ωで終端してください。合格の目安は、自作のFR-4で現実的に狙える値として置いたものです。</p>
+<p>毎回、<b>手計算、シミュレーション、製作、測定、ずれの原因を1つ書く</b>、の順で1周します。原因を1つに絞るため、一度に変えるのは1か所だけにします。</p>
+<h3>狭いフィルタは、FR-4では報われない</h3>
+<p>このあとに結合線路のバンドパスフィルタを作ると、損失の大きさに驚くはずです。FR-4の共振器のQ値は50前後で、帯域10%の3段フィルタなら、通すべき信号も約3 dB(半分)失います。設計の失敗ではなく材料の限界です。ここで初めて、RO4350Bなどの低損失基板を買う理由ができます。</p>
+</section>
+
+<section id="shop">
+<h2>加工と道具で、つまずく所</h2>
+<table class="st">
+<thead><tr><th>対象</th><th>おすすめ</th><th>理由と注意</th></tr></thead>
+<tr><th>リソグラフィ</th><td>0.15〜0.3 mmのすき間がある回路</td><td>銅箔18 µmを選ぶ。35 µmより横の溶けが小さい。幅のわかる試験線を毎回1本入れ、細りを記録する</td></tr>
+<tr><th>CNC</th><td>スルー線、変成器、分配器、段付きフィルタ</td><td>Vビットは深さが幅になる。先端角30度なら、深さ0.05 mmの差で溝幅が約0.03 mm変わる。基板の反りを高さ補正してから削る</td></tr>
+<tr><th>表裏の接続</th><td>0.6 mmのリベットか、錫メッキ線を両面ハンダ</td><td>穴1つは厚さ1.6 mmで約1 nH。2 GHzでは約14Ωで、もう0Ωではない。並列に複数打つ。薄い板ほど有利</td></tr>
+<tr><th>板厚</th><td>0.8 mm</td><td>50Ω線が約1.5 mmで、SMAの芯線とも合わせやすい。端に付けるSMAは対応する板厚を確認して買う。1.6 mmでも始められるが、線が約3 mmと太く、分岐の形の影響が大きい</td></tr>
+<tr><th>ネットワークアナライザ</th><td>LiteVNA 64(50 kHz〜6.3 GHz)など</td><td><b>最初に買う。</b>NanoVNA-H4は上限が1.5 GHzなので、2 GHzの基板は測れない</td></tr>
+<tr><th>スペクトラムアナライザ</th><td>tinySA Ultraなど</td><td>電源を入れる回路に進んでからでよい。余計な周波数の確認に使う</td></tr>
+<tr><th>小物</th><td>50Ω終端を2個以上、10 dB減衰器、短いSMAケーブル2本、SMA多数</td><td>増幅器の出力を測定器へ直結しない。必ず減衰器をはさむ</td></tr>
+<tr><th>ソフト</th><td>KiCad、openEMS、Qucs-S、scikit-rf</td><td>いずれも無料。最初に覚えるのは、測定ファイル(.s2p)を読み込む scikit-rf</td></tr>
+</table>
+</section>
+
+<section id="fpga">
+<h2>FPGAで、波を距離に変える</h2>
+<p>受け身の回路ができたら、電源を入れる回路に進みます。検波器、増幅器、信号源、ミキサの順です。増幅器は、狙った周波数だけでなく<b>全周波数</b>で安定係数Kが1を超えることを確認します。使わない周波数で発振するのが、よくある失敗です。</p>
+<p>その先でFPGAが生きます。周波数を少しずつ変えながら反射を記録し、フーリエ変換すると、<b>どの距離で反射したか</b>がわかります。レーダと同じ原理で、ケーブルの中でも試せます。</p>
+<div class="lab">
+<svg id="td" viewBox="0 0 640 300" role="img" aria-label="距離に対する反射の強さ。2つの反射が分かれるかどうか"></svg>
+<div class="ctl">
+<label>周波数を動かす幅<input type="range" id="tb" min="0.1" max="3" step="0.05" value="0.3"><output id="tbo"></output></label>
+<label>2つの反射の間隔<input type="range" id="ts" min="5" max="80" value="40"><output id="tso"></output></label>
+</div>
+<p class="say" id="tm" aria-live="polite"></p>
+</div>
+<p class="key">細かさを決めるのは周波数の高さではなく、動かす幅。</p>
+<p>作る順番は次のとおりです。</p>
+<ol>
+<li><b>反射の大きさを測る装置</b> … 自作の方向性結合器、対数検波IC、ADCをFPGAにつなぐ。信号源はADF4351(35 MHz〜4.4 GHz)をSPIで動かす。出力は高調波が多く、3次は−10 dBc程度なので、<b>表の7番で作ったローパスフィルタ</b>が必要になる</li>
+<li><b>ケーブル距離計</b> … ミキサを足して位相も測り、FPGAでフーリエ変換する。上の図を実物で再現する</li>
+<li><b>ソフトウェア無線機の改造</b> … ADALM-PLUTOのHDLに自作の復調器を入れる</li>
+</ol>
+<p class="note">周波数をなめらかに掃引するFMCW方式には、掃引機能を持つPLLが向きます。ADF4351にその機能はないため、1点ずつ止めて測る上の方式(ステップ周波数)から始めるのが自然です。</p>
+</section>
+
+<section id="law">
+<h2>アンテナをつなぐ前に</h2>
+<p>免許がいらない「微弱無線」の上限は、322 MHz〜10 GHzでは3 m離れて <b>35 µV/m</b> です。どの向きにも等しく出るアンテナの電力に直すと、約 −64 dBm、0.4ナノワットほどしかありません。</p>
+<p>ADF4351の出力は最大 +5 dBmです。そのままアンテナへつなぐと、上限の<b>約850万倍</b>になります。「弱い実験用だから大丈夫」とは言えません。</p>
+<ul>
+<li>基本は<b>同軸ケーブルで閉じた回路</b>で行う。距離計もケーブルの中で成立する</li>
+<li>アンテナの測定は、外へ漏れないシールド箱に電波吸収体を入れて行う。測定器自身も電波を出していることを忘れない</li>
+<li>空間でレーダを試したいときは、技適を取得した24 GHz帯などの市販モジュールを、改造せずに使う</li>
+</ul>
+<p class="note">制度の概要です。個別の実験が該当するかは、地域の総合通信局に確認してください。</p>
+</section>
+
+<section id="limits">
+<h2>この説明が省いていること</h2>
+<p>図の計算では、線路の損失、角や分岐の影響、周波数による実効比誘電率の変化を省いています。1〜3 GHz、板厚1.6 mm以下なら、最初の寸法を決めるには足ります。校正の図は、コネクタを小さなコンデンサとコイルに置きかえた模型です。</p>
+<p>図も寸法表も、下の同じ関数で計算しています。複素数は [実部, 虚部] で書いています。</p>
+<div class="lab"><pre id="src" tabindex="0" aria-label="計算のコード"></pre></div>
+<h3>参考資料</h3>
+<ul>
+<li>市川古都美・市川裕一『<a href="https://www.cqpub.co.jp/hanbai/books/30/30251.htm">高周波回路設計のためのSパラメータ詳解</a>』(CQ出版)。S11と校正、増幅器の安定性を学ぶときに</li>
+<li>David M. Pozar『Microwave Engineering』(Wiley)。線路、整合、分配器、フィルタ、増幅器までの標準的な教科書</li>
+<li><a href="https://helpfiles.keysight.com/csg/e5080b/S3_Cals/TRL_Calibration.htm">TRL Calibration(Keysight)</a></li>
+<li><a href="https://hackaday.io/project/158175-measuring-the-effective-permittivity-of-pcbs/log/145938-the-physics-of-ring-resonators">リング共振器による基板の測定例(Hackaday.io)</a></li>
+<li><a href="https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/data-sheets/ADF4351.pdf">ADF4351 データシート(Analog Devices)</a></li>
+<li><a href="https://eleshop.eu/litevna.html">LiteVNA 64 の仕様(販売店)</a></li>
+<li><a href="https://www.soumu.go.jp/soutsu/kinki/dempa/radio/bijaku/bijyaku.html">微弱無線局の規定(総務省 近畿総合通信局)</a>、<a href="https://www.soumu.go.jp/main_content/000466214.pdf">許容値の数値(総務省)</a></li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script id="model">
+// 複素数の四則
+const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const div = (a, b) => {
+  const m = b[0] ** 2 + b[1] ** 2;
+  return [(a[0] * b[0] + a[1] * b[1]) / m, (a[1] * b[0] - a[0] * b[1]) / m];
+};
+
+// 反射係数: 50Ωの線の先に Z をつないだとき
+const reflect = (Z, Z0 = 50) => div(sub(Z, [Z0, 0]), add(Z, [Z0, 0]));
+
+// 長さ deg 度(1波長 = 360度)の線を通して見た反射係数。向きだけが回る
+const through = (g, deg) => {
+  const t = -2 * deg * Math.PI / 180;
+  return mul(g, [Math.cos(t), Math.sin(t)]);
+};
+
+// マイクロストリップ線路: 幅 w、板厚 h (mm)、比誘電率 er (Hammerstad-Jensen の式)
+function microstrip(w, h, er) {
+  const u = w / h;
+  const a = 1 + Math.log((u ** 4 + (u / 52) ** 2) / (u ** 4 + 0.432)) / 49
+              + Math.log(1 + (u / 18.1) ** 3) / 18.7;
+  const b = 0.564 * ((er - 0.9) / (er + 3)) ** 0.053;
+  const ee = (er + 1) / 2 + (er - 1) / 2 * (1 + 10 / u) ** (-a * b);
+  const F = 6 + (2 * Math.PI - 6) * Math.exp(-((30.666 / u) ** 0.7528));
+  return { ee, Z: 60 / Math.sqrt(ee) * Math.log(F / u + Math.sqrt(1 + 4 / u ** 2)) };
+}
+
+// 狙った特性インピーダンスになる幅を、二分法で探す
+function widthFor(Z, h, er) {
+  let lo = 0.02 * h, hi = 20 * h;
+  for (let i = 0; i < 50; i++) {
+    const m = (lo + hi) / 2;
+    if (microstrip(m, h, er).Z > Z) lo = m; else hi = m;
+  }
+  return lo;
+}
+
+// 基板上の波長 (mm)。f は GHz
+const wavelength = (f, ee) => 299.792 / f / Math.sqrt(ee);
+</script>
+<script>
+const $=id=>document.getElementById(id), C={L:'#1c4fd6',R:'#c98600',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73'};
+const rad=d=>d*Math.PI/180, abs=z=>Math.hypot(z[0],z[1]), PI2=2*Math.PI;
+const dB=m=>20*Math.log10(Math.max(m,1e-6));
+const num=(x,n=2)=>{const s=Math.abs(x).toFixed(n);return (x<0&&+s!==0?'−':'')+s};
+const line=(x1,y1,x2,y2,c,w=2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const circ=(x,y,r,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" ${ex}/>`;
+const text=(x,y,s,ex='')=>`<text x="${x}" y="${y}" font-size="16" fill="${C.ink}" ${ex}>${s}</text>`;
+const curve=(f,a,b,n,c,w,ex='')=>{let s='';for(let i=0;i<=n;i++){const p=f(a+(b-a)*i/n);s+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return `<path d="${s}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${ex}/>`};
+const on=(id,f)=>$(id).addEventListener('input',f);
+const press=(box,v)=>$(box).querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+// 画面内にあるときだけ動かす
+function animate(el,f){let v=false,last=0,raf=0;
+  const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;f(dt);if(v)raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(e=>{const n=e[e.length-1].isIntersecting;if(n&&!v){v=true;last=0;raf=requestAnimationFrame(loop)}else if(!n){v=false;cancelAnimationFrame(raf)}}).observe(el)}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 板厚と εr はページ全体で共有する
+const B={h:.8,er:4.4}, users=[], changed=()=>users.forEach(f=>f());
+const lam=(f,Z=50)=>wavelength(f,microstrip(widthFor(Z,B.h,B.er),B.h,B.er).ee);
+
+/* 1. 反射 */
+{
+  const s=$('hero'),X0=60,X1=520; let t=.6,G=0;
+  const wave=()=>{
+    const k=PI2*2/(X1-X0),P=(f,y,a)=>x=>[x,y-a*f(x)];
+    const fw=x=>Math.cos(PI2*t-k*(x-X1)),bw=x=>G*Math.cos(PI2*t+k*(x-X1));
+    const env=x=>Math.sqrt(1+G*G+2*G*Math.cos(2*k*(x-X1)));
+    let d='';for(let x=X0;x<=X1;x+=5)d+=(d?'L':'M')+x+' '+(212-34*env(x)).toFixed(1);for(let x=X1;x>=X0;x-=5)d+='L'+x+' '+(212+34*env(x)).toFixed(1);
+    $('hw').innerHTML=`<path d="${d}Z" fill="${C.F}" opacity=".13"/>`+curve(P(fw,52,24),X0,X1,120,C.L,3.5)+curve(P(bw,112,24),X0,X1,120,C.R,3.5)+curve(P(x=>fw(x)+bw(x),212,34),X0,X1,120,C.F,5);
+  };
+  s.innerHTML=line(X0,52,X1,52,C.line,1)+line(X0,112,X1,112,C.line,1)+line(X0,212,X1,212,C.line,1)
+    +`<rect x="${X1}" y="20" width="16" height="264" fill="${C.ink}"/><g id="hw"></g>`
+    +text(6,58,'進む',`style="fill:${C.L}" font-weight="700"`)+text(6,118,'戻る','style="fill:#875800" font-weight="700"')+text(6,218,'合計',`style="fill:${C.F}" font-weight="700"`)
+    +text(586,158,'','id="hz" text-anchor="middle" font-weight="700"');
+  function draw(){
+    const v=+$('hr').value,R=v===0?0:v===100?Infinity:50*10**((v-50)/25);
+    G=R===Infinity?1:(R-50)/(R+50); const g=Math.abs(G),l=R===Infinity?'開放':R<10?num(R,1)+'Ω':Math.round(R)+'Ω';
+    $('hro').textContent=l;$('hz').textContent=l;$('hp').textContent=(g*g*100).toFixed(g*g<.1?1:0)+'%';
+    $('hl').textContent=g<1e-3?'∞':num(Math.abs(dB(g)),1)+' dB';$('hv').textContent=g>.999?'∞':((1+g)/(1-g)).toFixed(2);
+    $('hs').textContent=g<1e-3?'戻る波が消えました。線と同じ50Ωなら、波は境目に気づかず吸い込まれます。これを整合と呼びます。'
+      :g>.999?(G>0?'全部戻ります。合計の波は進まず、その場で振動します。先端の揺れは2倍です。':'全部戻ります。先端の電圧はゼロに固定され、波は裏返って戻ります。')
+      :`${g*g<.01?'戻る電力は1%未満で、実用では十分な整合です。':'進む波と戻る波が重なり、場所によって揺れの大きさが変わります。'}薄い色の帯が、揺れる範囲です。`;
+    wave();
+  }
+  on('hr',draw);$('hb').onclick=e=>{const v=e.target.dataset.v;if(v!=null){$('hr').value=v;draw()}};draw();
+  if(!still)animate(s,dt=>{t=(t+dt*.45)%1;wave()});
+}
+
+/* 2. 配線が部品になる */
+{
+  let end='o';const root=Math.sqrt(3.33);
+  const F=()=>.03*10**(+$('wf').value/100*Math.log10(100)); // 30 MHz〜3 GHz
+  function draw(){
+    const f=F(),len=+$('wn').value,L=299.792/f/root,r=len/L,th=PI2*r,X=v=>70+v*5;
+    const amp=x=>{const a=PI2*(len-x)/L;return Math.abs(end==='o'?Math.cos(a):Math.sin(a))};
+    let area=`M${X(0)} 140`;for(let i=0;i<=80;i++){const x=len*i/80;area+=`L${X(x).toFixed(1)} ${(140-amp(x)*95).toFixed(1)}`}area+=`L${X(len)} 140Z`;
+    const q=L/4;
+    $('wl').innerHTML=`<path fill="#c9d8f7" d="M40 140h560v26H40z"/>${line(40,168,600,168,C.ink,4)}<path fill="${C.F}" opacity=".3" d="${area}"/>`
+      +curve(x=>[X(x),140-amp(x)*95],0,len,80,C.F,3)+line(X(0),140,X(len),140,C.L,8)
+      +(end==='s'?line(X(len),136,X(len),168,C.L,6):'')+text(X(0),30,'入口')+text(X(len)+8,132,end==='o'?'開放':'ショート')
+      +(q<=106?line(X(0),200,X(q),200,C.ink,3)+line(X(0),192,X(0),208,C.ink,3)+line(X(q),192,X(q),208,C.ink,3)+text(X(0),232,'1/4波長'):text(X(0),216,'1/4波長は、この図に入らないほど長い'))
+      +text(600,258,'桃色の高さは、その場所の電圧の大きさ','text-anchor="end"');
+    const c=Math.cos(th),s=Math.sin(th),x=end==='o'?-50*c/s:50*s/c,ax=Math.abs(x),w=PI2*f;
+    const z=ax<2.5?'ショート':ax>1000?'開放':x>0?`コイル ${num(x/w,1)} nH`:`コンデンサ ${num(1000/(w*ax),ax>200?2:1)} pF`;
+    $('wfo').textContent=f<1?Math.round(f*1000)+' MHz':f.toFixed(2)+' GHz';$('wno').textContent=len+' mm';
+    $('wa').textContent=L>=1000?(L/1000).toFixed(1)+' m':Math.round(L)+' mm';$('wr').textContent=r<.1?'1/'+Math.round(1/r):r.toFixed(2)+'倍';$('wz').textContent=z;
+    $('wm').textContent=r<.1?'波長の1/10より短いので、電圧はどこでもほぼ同じです。ただの配線とみなせます。'
+      :Math.abs(r-.25)<.004?`1/4波長です。先端は${end==='o'?'開放なのに、入口からはショート':'ショートなのに、入口からは開放'}に見えます。`
+      :Math.abs(r-.5)<.006?'1/2波長です。1周して元に戻り、先端の状態がそのまま入口に見えます。'
+      :'配線の途中で電圧が変わっています。もう、ただの接続としては扱えません。';
+  }
+  on('wf',draw);on('wn',draw);
+  $('wb').onclick=e=>{const v=e.target.dataset.v;if(v){end=v;press('wb',v);draw()}};
+  $('wq').onclick=()=>{if(F()<.45)$('wf').value=Math.round(100*Math.log10(1/.03)/2);$('wn').value=299.792/F()/root/4;
+    $('wf').step='any';$('wf').value=100*Math.log10(299.792/(+$('wn').value*4*root)/.03)/2;draw()};
+  draw();
+}
+
+/* 3. 線の幅 */
+{
+  function draw(){
+    const w=+$('mw').value,u=+$('mu').value/1000,fin=Math.max(.05,w-2*u),m=microstrip(fin,B.h,B.er),k=62,cx=320,top=70,hh=B.h*k,g=Math.abs(m.Z-50)/(m.Z+50);
+    $('mwo').textContent=w.toFixed(2)+' mm';$('muo').textContent=Math.round(u*1000)+' µm';$('meo').textContent=B.er.toFixed(2);$('me').value=B.er;press('mh',B.h);press('bh',B.h);
+    let f='';for(let i=-2;i<=2;i++)f+=line(cx+i*fin*k*.21,top+3,cx+i*fin*k*.21,top+hh-3,C.F,2,'opacity=".55"');
+    for(const s of[-1,1])for(const j of[1,2]){const a=cx+s*fin*k/2,b=a+s*(8+j*hh*.42);f+=`<path fill="none" stroke="${C.F}" stroke-width="2" opacity="${.65-j*.18}" d="M${a} ${top-3}C${a+s*j*14} ${top-14*j} ${b} ${top-10*j} ${b} ${top+hh-3}"/>`}
+    $('ms').innerHTML=`<path fill="#c9d8f7" d="M60 ${top}h520v${hh}H60z"/>`+f+`<path fill="${C.ink}" d="M60 ${top+hh}h520v7H60z"/><rect x="${cx-w*k/2}" y="${top-7}" width="${w*k}" height="7" fill="${C.R}" opacity=".45"/><rect x="${cx-fin*k/2}" y="${top-7}" width="${fin*k}" height="7" fill="${C.L}"/>`
+      +text(68,top+hh/2+6,'基板 '+B.h+' mm')+text(68,top+hh+28,'GND')+text(cx,24,'線 '+fin.toFixed(2)+' mm','text-anchor="middle" font-weight="700"')+text(580,top+hh+28,'桃色は電気力線の略図','text-anchor="end"');
+    $('ma').textContent=fin.toFixed(2)+' mm';$('mz').textContent=m.Z.toFixed(1)+' Ω';$('mq').textContent=(wavelength(2,m.ee)/4).toFixed(1)+' mm';
+    $('mm').textContent=g<.01?'50Ωとみなせます。この幅なら、測定器やケーブルとつないでも反射はほとんど出ません。'
+      :`${m.Z>50?'細すぎて50Ωより高く':'太すぎて50Ωより低く'}なっています。50Ωの線とのつなぎ目で、電力の ${(g*g*100).toFixed(g<.05?2:1)}% が戻ります${g<.05?'。実用上は問題ない小ささです。':'。'}`;
+  }
+  ['mw','mu'].forEach(i=>on(i,draw));on('me',()=>{B.er=+$('me').value;changed()});
+  const pick=e=>{const v=e.target.dataset.v;if(v){B.h=+v;fit();changed()}},fit=()=>$('mw').value=widthFor(50,B.h,B.er).toFixed(2);
+  $('mh').onclick=pick;$('bh').onclick=pick;$('m50').onclick=()=>{$('mu').value=0;fit();draw()};
+  users.push(draw);
+}
+
+/* 4. 整合 */
+{
+  const gL=reflect([100,50]),cx=160,cy=160,r=138,P=g=>[cx+r*g[0],cy-r*g[1]],one=[1,0];
+  const stub=(g,deg)=>{const y=add(div(sub(one,g),add(one,g)),[0,Math.tan(rad(deg))]);return div(sub(one,y),add(one,y))};
+  const res=(d,l,k=1)=>stub(through(gL,d*k),l*k);
+  function draw(){
+    const d=+$('sd').value,l=+$('sl').value,L=lam(2),g1=through(gL,d),g=res(d,l),m=dB(abs(g)),onC=Math.abs(Math.hypot(g1[0]+.5,g1[1])-.5)<.02;
+    let h=circ(cx,cy,r,`fill="#fff" stroke="${C.ink}" stroke-width="2"`)+line(cx-r,cy,cx+r,cy,C.line,1.5);
+    for(const R of[.2,.5,1,2,5])h+=circ(cx+r*R/(1+R),cy,r/(1+R),`fill="none" stroke="${C.line}"`);
+    for(const X of[.5,1,2])for(const s of[1,-1]){const a=[];for(let i=0;i<=60;i++){const R=(i/60)**3*60;a.push(P(reflect([R*50,s*X*50])).map(v=>v.toFixed(1)).join(' '))}h+=`<path fill="none" stroke="${C.line}" d="M${a.join('L')}"/>`}
+    h+=circ(cx-r/2,cy,r/2,`fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="5 5"`)
+      +curve(t=>P(through(gL,t)),0,d,60,C.L,5);
+    if(l)h+=curve(t=>P(stub(g1,t)),0,l,240,C.R,5);
+    const a=P(gL),b=P(g1),e=P(g);
+    h+=circ(...a,6,`fill="${C.ink}"`)+text(a[0]+8,a[1]-8,'部品')+circ(...b,6,`fill="${C.L}"`)+circ(...e,8,`fill="${C.F}" stroke="#fff" stroke-width="2"`)+circ(cx,cy,13,`fill="none" stroke="${C.F}" stroke-width="2"`);
+    $('sm').innerHTML=h;
+    const X=f=>48+(f-1)/2*256,Y=v=>24-Math.max(v,-40)/40*236;
+    let q='';for(const v of[0,-10,-20,-30,-40])q+=line(48,Y(v),304,Y(v),v===-20?C.ink:C.line,1.2,v===-20?'stroke-dasharray="5 5"':'')+text(42,Y(v)+5,num(v,0),'text-anchor="end" style="font-size:13px"');
+    for(const f of[1,1.5,2,2.5,3])q+=text(X(f),280,f,'text-anchor="middle" style="font-size:13px"');
+    $('sf').innerHTML=q+text(176,304,'周波数 GHz','text-anchor="middle" style="font-size:14px"')+text(48,14,'S11 dB','style="font-size:13px"')+line(X(2),24,X(2),260,C.line,1.2)+curve(f=>[X(f),Y(dB(abs(res(d,l,f/2))))],1,3,200,C.F,4)+circ(X(2),Y(m),6,`fill="${C.F}"`);
+    const o=v=>`${(v/360*L).toFixed(1)} mm`;$('sdo').textContent=o(d);$('slo').textContent=o(l);
+    let bw='';if(m<-20){let lo=2,hi=2;while(lo>1&&dB(abs(res(d,l,lo/2)))<-10)lo-=.005;while(hi<3&&dB(abs(res(d,l,hi/2)))<-10)hi+=.005;bw=`−10 dB以下の幅は約 ${Math.round((hi-lo)*100)*10} MHzです。`}
+    $('ss').textContent=m<-20?`整合しました。S11は ${m<-40?'−40 dB以下':num(m,0)+' dB'}、戻る電力は1%未満です。${bw}`
+      :onC?`線の長さは合いました。点線の円の上です。あとは枝を伸ばして中心へ運びます。いまのS11は ${num(m,1)} dBです。`
+      :`S11は ${num(m,1)} dB。まず青い点が点線の円に乗るまで、線の長さを変えてください。`;
+  }
+  on('sd',draw);on('sl',draw);const set=(a,b)=>()=>{$('sd').value=a;$('sl').value=b;draw()};
+  $('s1').onclick=set(135,45);$('s2').onclick=set(72,135);$('s3').onclick=set(315,45);users.push(draw);
+}
+
+/* 5. 校正。2端子回路を ABCD 行列で縦につなぐ */
+{
+  const I=[1,0],O=[0,0],mm=(A,D)=>[add(mul(A[0],D[0]),mul(A[1],D[2])),add(mul(A[0],D[1]),mul(A[1],D[3])),add(mul(A[2],D[0]),mul(A[3],D[2])),add(mul(A[2],D[1]),mul(A[3],D[3]))];
+  const inv=M=>[M[3],mul([-1,0],M[1]),mul([-1,0],M[2]),M[0]]; // 相反回路なので行列式は1
+  const tl=(Z,deg)=>{const c=Math.cos(rad(deg)),s=Math.sin(rad(deg));return[[c,0],[0,Z*s],[0,s/Z],[c,0]]};
+  const S11=([a,b,c,d])=>{const x=div(b,[50,0]),y=mul(c,[50,0]);return div(sub(sub(add(a,x),y),d),add(add(add(a,x),y),d))};
+  const box=(f,pF,nH)=>mm(mm([I,O,[0,PI2*f*pF/1000],I],[I,[0,PI2*f*nH],O,I]),tl(50,360*f*15*1.82/299.8));
+  const flip=M=>[M[3],M[1],M[2],M[0]];
+  function draw(){
+    const k=+$('cc').value/100,v=+$('cv').value/100,X=f=>70+(f-1)/2*540,Y=y=>40-Math.max(y,-40)/40*220;
+    const at=f=>{const D=tl(35,90*f),n=box(f,.6*k,.8*k),bad=box(f,.6*k+.25*v,.8*k),M=mm(mm(bad,D),flip(n));return[D,M,mm(mm(inv(n),M),inv(flip(n)))].map(m=>dB(abs(S11(m))))};
+    const dip=i=>{let b=[0,9];for(let f=1.2;f<=2.8;f+=.005){const y=at(f)[i];if(y<b[1])b=[f,y]}return b};
+    let h='';for(const y of[0,-10,-20,-30,-40])h+=line(70,Y(y),610,Y(y),C.line,1.2)+text(62,Y(y)+5,num(y,0),'text-anchor="end"');
+    for(const f of[1,1.5,2,2.5,3])h+=text(X(f),284,f,'text-anchor="middle"');
+    h+=text(340,314,'周波数 GHz','text-anchor="middle"')+line(X(2),40,X(2),260,C.line,1.5);
+    [[0,C.F,11,'opacity=".3"'],[1,C.L,3.5,''],[2,C.R,3.5,'stroke-dasharray="9 5"']].forEach(([i,c,w,e])=>h+=curve(f=>[X(f),Y(at(f)[i])],1,3,240,c,w,e));
+    $('ca').innerHTML=h+text(70,26,'S11 dB');
+    const d=[0,1,2].map(dip);d.forEach((q,i)=>$('c'+i).textContent=q[0].toFixed(2)+' GHz');
+    $('cco').textContent=Math.round(k*100)+'%';$('cvo').textContent=Math.round(v*100)+'%';
+    const e=Math.round((d[1][0]-d[0][0])*1000),r=Math.round((d[2][0]-d[0][0])*1000);
+    $('cm').textContent=(Math.abs(e)<8?'コネクタ込みでも谷の位置は合っています。':`コネクタ込みでは、谷が ${num(e,0)} MHzずれて見えます。回路を直しても、このずれは消えません。`)
+      +(v<.02?'補正後は、本当の値と重なります。':`片方のコネクタの付き方が違うため、補正しても谷の深さや位置に誤差が残ります(${num(r,0)} MHz)。`);
+  }
+  on('cc',draw);on('cv',draw);draw();
+}
+
+/* 6. リング共振器 */
+{
+  let er=4.4;
+  function draw(){
+    const D=+$('rd').value,f=+$('rf').value,n=Math.round(+$('rn').value); if(!(D>0&&f>0&&n>0))return;
+    const L=Math.PI*D/n,ee=(299.792/f/L)**2,w=widthFor(50,B.h,4.4);let lo=1,hi=30;
+    for(let i=0;i<50;i++){const m=(lo+hi)/2;if(microstrip(w,B.h,m).ee<ee)lo=m;else hi=m}er=lo;
+    let h=`<path stroke="${C.L}" stroke-width="16" d="M0 130H64M256 130H320"/>`;
+    for(let i=0;i<72;i++){const a=i/72*PI2,b=(i+1.03)/72*PI2,v=Math.abs(Math.cos(n*(a+b)/2));h+=`<path fill="none" stroke="${C.F}" stroke-opacity="${(.15+.85*v).toFixed(2)}" stroke-width="16" d="M${160+80*Math.cos(a)} ${130-80*Math.sin(a)}A80 80 0 0 0 ${160+80*Math.cos(b)} ${130-80*Math.sin(b)}"/>`}
+    $('rg').innerHTML=h+text(160,126,'1周 = 波長','text-anchor="middle"')+text(160,148,'× '+n,'text-anchor="middle" font-weight="700"')+text(160,248,'濃い所ほど電圧が大きい','text-anchor="middle" style="font-size:14px"');
+    const ok=er>=3.5&&er<=5.2;
+    $('rl').textContent=L.toFixed(1)+' mm';$('re').textContent=ee.toFixed(2);$('rr').textContent=er<1.01||er>29?'範囲外':er.toFixed(2);$('ru').disabled=!ok;
+    $('rm').textContent=ok?`4.4として作った回路は、周波数が約 ${num((Math.sqrt(microstrip(w,B.h,4.4).ee/ee)-1)*100,1)}% ずれます。次の設計からこの値を使えば、ずれを先に消せます。`
+      :'FR-4としては不自然な値です。何番目の共振か、直径が輪の内側と外側の平均になっているかを確認してください。';
+  }
+  ['rd','rf','rn'].forEach(i=>on(i,draw));
+  $('ru').onclick=()=>{B.er=Math.min(4.8,Math.max(3.8,+er.toFixed(2)));changed();$('rm').textContent=`εr=${B.er.toFixed(2)} を、線の幅、整合、次の寸法表に反映しました。`};
+  users.push(draw);
+}
+
+/* 7. 作る順番 */
+{
+  const key='manabu-microwave';let done={};try{done=JSON.parse(localStorage.getItem(key))||{}}catch{}
+  const n1=v=>v.toFixed(1)+' mm',n2=v=>v.toFixed(2)+' mm';
+  function draw(){
+    const f=+$('bf').value,W=Z=>widthFor(Z,B.h,B.er),q=Z=>lam(f,Z)/4,r2=Math.SQRT2;
+    const pw=299.792/(2*f)*Math.sqrt(2/(B.er+1)),pe=microstrip(pw,B.h,B.er).ee,u=pw/B.h,dl=.412*B.h*(pe+.3)*(u+.264)/((pe-.258)*(u+.8)),pl=299.792/(2*f*Math.sqrt(pe))-2*dl;
+    // 5段バターワース。遮断は中心の1.25倍
+    const lp=[.618,1.618,2,1.618,.618].map((g,i)=>g*(i%2?.5:.4)/PI2*lam(f*1.25,i%2?100:20));
+    const rows=[
+      ['スルー線を2枚',`幅 <b>${n2(W(50))}</b>、長さ 50 mm`,'2枚ともS11が−20 dB以下で、差が小さい','コネクタを同じように付ける手順'],
+      ['リング共振器',`平均直径 <b>${n1(q(50)*4/Math.PI)}</b>、線幅 ${n2(W(50))}`,'2番目の共振が、1番目のほぼ2倍に出る','自分の基板の εr'],
+      ['TRL校正キット',`LineはThruより <b>${n1(q(50))}</b> 長くする`,'別の長さの線を測り、位相が計算と数度以内で合う','コネクタを差し引いた測定'],
+      ['1/4波長変成器',`100Ωのチップ抵抗の手前に、幅 <b>${n2(W(50*r2))}</b>、長さ <b>${n1(q(50*r2))}</b>`,'谷が狙いの±5%以内、−20 dB以下','整合。設計と実測を合わせる経験'],
+      ['ウィルキンソン分配器',`枝の幅 <b>${n2(W(50*r2))}</b>、長さ <b>${n1(q(50*r2))}</b>、出力間に100Ω`,'2つの出力がそろい(差0.3 dB以内)、出力どうしは−20 dB以下','3端子の測り方、出力の分離'],
+      ['ブランチライン結合器',`横の線 <b>${n2(W(50/r2))} × ${n1(q(50/r2))}</b>、縦の線 <b>${n2(W(50))} × ${n1(q(50))}</b>`,'2つの出力の差1 dB以内、位相差90±5度','位相を作る。ミキサの土台'],
+      ['段付きローパスフィルタ',`太い線(20Ω) 幅 <b>${n1(W(20))}</b>、細い線(100Ω) 幅 <b>${n2(W(100))}</b>。太細太細太の順に、長さ <b>${lp.map(v=>v.toFixed(1)).join('、')} mm</b>`,'中心周波数の損失1 dB以下、3倍の周波数で−20 dB以下','フィルタ。後で信号源の高調波を取る'],
+      ['パッチアンテナ',`幅 <b>${n1(pw)}</b>、長さ <b>${n1(pl)}</b>`,'S11の谷が狙いの±3%以内','放射。測定はシールド箱の中で行う']];
+    $('bt').tBodies[0].innerHTML=rows.map((r,i)=>`<tr><th><label><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}>${i+1}. ${r[0]}</label></th><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+    $('bfo').textContent=f.toFixed(2)+' GHz';$('bn').textContent=`板厚 ${B.h} mm、εr ${B.er.toFixed(2)} で計算しています。`;
+  }
+  $('bt').onchange=e=>{done[e.target.dataset.i]=e.target.checked;try{localStorage.setItem(key,JSON.stringify(done))}catch{}};
+  on('bf',draw);users.push(draw);
+}
+
+/* 8. 帯域と距離 */
+{
+  const v=299.792*.7/10; // ケーブル中の速さ (cm × GHz)
+  function draw(){
+    const b=+$('tb').value,s=+$('ts').value,d=[100,100+s],N=120,E=250,out=[];
+    for(let x=0;x<=E;x+=1){let re=0,im=0;for(let i=0;i<N;i++){const f=b*i/(N-1),w=.5-.5*Math.cos(PI2*i/(N-1));for(const p of d){const t=2*PI2*f*(x-p)/v+(p===100?0:-PI2*2*(p-100)/v);re+=w*Math.cos(t);im+=w*Math.sin(t)}}out.push(Math.hypot(re,im)/(N/2))}
+    const X=x=>50+x/E*550,Y=y=>232-Math.min(y,2)*98,i1=out[100],i2=out[100+s];
+    let mn=9;for(let i=100;i<=100+s;i++)mn=Math.min(mn,out[i]);const ok=mn<.75*Math.min(i1,i2),res=v/(2*b);
+    let area=`M${X(0)} 232`;out.forEach((y,x)=>area+=`L${X(x).toFixed(1)} ${Y(y).toFixed(1)}`);
+    $('td').innerHTML=d.map(p=>line(X(p),24,X(p),232,C.ink,1.5,'stroke-dasharray="5 5"')).join('')+`<path d="${area}L${X(E)} 232Z" fill="${C.F}" opacity=".25"/>`+curve(x=>[X(x),Y(out[Math.round(x)])],0,E,E,C.F,4)+line(50,232,600,232,C.ink,2)
+      +[0,50,100,150,200,250].map(x=>text(X(x),256,x,'text-anchor="middle"')).join('')+text(325,286,'ケーブルに沿った距離 cm','text-anchor="middle"')+text(X(100)-8,38,'本当の位置','text-anchor="end"');
+    $('tbo').textContent=b.toFixed(2)+' GHz';$('tso').textContent=s+' cm';
+    $('tm').textContent=ok?`2つに分かれました。動かす幅 ${b.toFixed(2)} GHzで見分けられる間隔の下限は約 ${res<10?res.toFixed(1):Math.round(res)} cmで、その2〜3倍あると確実です。`:`はっきり分かれず、山の位置もずれます。見分けられる間隔の下限は約 ${res<10?res.toFixed(1):Math.round(res)} cmで、その2〜3倍あると確実です。動かす幅を広げてください。`;
+  }
+  on('tb',draw);on('ts',draw);draw();
+}
+
+$('mw').value=widthFor(50,B.h,B.er).toFixed(2);
+changed();
+$('src').textContent=$('model').textContent.trim();
+</script>
+</body>
+</html>
