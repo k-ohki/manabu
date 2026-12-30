@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>位相と個数 | manabu</title>
+<meta name="description" content="位相と個数の関係を円周の上の波として組み立て、ジョセフソン効果、磁束の干渉、量子ビットまでを1本の筋で理解する教材">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+b.l{color:var(--L)}b.r{color:var(--Rt)}b.f{color:var(--F)}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;min-height:4.6em}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px 0;font-weight:700;line-height:1.5}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+pre{margin:0;padding:18px;overflow-x:auto;font:400 14.5px/1.75 ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;tab-size:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.num td,.num th{text-align:right;padding:7px 18px}
+.bar{padding:12px 18px 4px}.bar p{margin:0;line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:700;max-width:none}
+.bar i{display:block;height:20px;margin-top:4px;min-width:3px}
+.note{color:var(--sub);font-size:.95rem}
+[data-drag]{cursor:grab;touch-action:none}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.lab>svg text{font-size:24px!important}.two{grid-template-columns:1fr}.two>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.1rem}
+}
+button:disabled{opacity:.4;pointer-events:none}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-size:1.08em}
+.eq{margin:1.3rem 0;padding:4px 0 4px 18px;border-left:6px solid var(--line);overflow-x:auto;overflow-y:hidden;font-size:1.12rem;max-width:none}
+.eq.main{border-color:var(--F);font-size:1.3rem}
+.eq math{display:block math;width:max-content;margin:0}
+label sub{line-height:0}
+.read strong small{font-size:.8em}
+details{margin:1.4rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:700;cursor:pointer}
+details>*:not(summary){margin-top:.8rem}
+.map{list-style:none;padding:0;margin:1.6rem 0;border-top:2px solid var(--ink)}
+.map li{display:grid;grid-template-columns:15em 1fr;gap:4px 24px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.map a{font-weight:700}
+.map math{font-size:1.1em}
+.steps{padding-left:1.4em;max-width:40em}.steps li{margin-bottom:.6rem}
+td.ng{color:var(--F);font-weight:700}
+.wide td,.wide th{padding-right:22px}
+@media(max-width:620px){.map li{grid-template-columns:1fr}.eq{font-size:1rem;padding-left:12px}.eq.main{font-size:1.1rem}
+.num td,.num th{padding:7px 10px;font-size:.88rem;white-space:nowrap}}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>位相を決めると、<wbr>個数がぼける。</h1>
+<p>超伝導体の<b class="l">位相</b>（矢印の向き）と、そこにいる電子ペアの<b class="r">個数</b>は、別々の量に見えて、じつは1つの波を2通りに見たものです。下の円と棒グラフは、同じ波を描いています。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap"><b class="l">位相</b>で見る</div><svg id="hP" viewBox="0 0 320 270" role="img" aria-label="位相の分布。円の外側に張り出しているほど、その向きが見つかりやすい"></svg></div>
+<div><div class="cap"><b class="r">個数</b>で見る</div><svg id="hN" viewBox="0 0 320 270" role="img" aria-label="個数の分布を示す棒グラフ。棒の上の矢印は、その個数の成分が持つ向き"></svg></div>
+</div>
+<div class="ctl">
+<label>位相のそろい具合<input type="range" id="hk" min="0" max="100" value="45"><output id="hko"></output></label>
+<label>位相を回す<input type="range" id="hf" min="-180" max="180" value="0"><output id="hfo"></output></label>
+</div>
+<div class="read"><div><span>位相の広がり</span><strong id="hdp"></strong></div><div><span>個数の広がり</span><strong id="hdn"></strong></div><div><span>2つの積</span><strong id="hpr"></strong></div></div>
+<p class="say" id="hs" aria-live="polite"></p>
+</div>
+<p class="note">個数は、平均からのずれを表します。位相の広がりはラジアンの標準偏差で、積もその値で計算しています。棒グラフの縦の縮尺は、見やすいように状態ごとに変えています。</p>
+<p>この教材は<a href="../josephson/">ジョセフソン電流</a>の続きです。あちらでは矢印を動かして直感をつかみました。ここでは、同じ現象が<b>「円周の上の波」という1つの対象</b>からどう出てくるかを、式で組み立てます。</p>
+<h3>全体の見取り図</h3>
+<p>1番の「円周の上の波」が土台です。そこへ物理として足すのは、3番のエネルギーの式と、4番の磁場の効き方だけです。</p>
+<ol class="map">
+<li><a href="#circle">1. 円周の上の波</a><span><math display="inline"><mrow><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>n</mi></msub><msub><mi>c</mi><mi>n</mi></msub><msup><mi>e</mi><mrow><mi>i</mi><mi>n</mi><mi>&#x003C6;</mi></mrow></msup></mrow></math></span></li>
+<li><a href="#unc">2. 同時には決まらない</a><span><math display="inline"><mrow><mi>&#x00394;</mi><mi>n</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mo stretchy="false">&#x00028;</mo><mi>sin</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo><mtext>&#x000A0;</mtext><mo>&#x02265;</mo><mtext>&#x000A0;</mtext><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mi>&#x027E8;</mi><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mi>&#x027E9;</mi><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow></mrow></math></span></li>
+<li><a href="#pend">3. エネルギーは振り子</a><span><math display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mn>4</mn><msub><mi>E</mi><mi>C</mi></msub><msup><mi>n</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mi>E</mi><mi>J</mi></msub><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></math></span></li>
+<li><a href="#slit">4. 磁場が位相差をずらす</a><span><math display="inline"><mrow><msub><mi>I</mi><mrow><mo>max</mo></mrow></msub><mo>&#x0221D;</mo><mo stretchy="false">&#x0007C;</mo><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mi>&#x003A6;</mi><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><msub><mi>&#x003A6;</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math></span></li>
+<li><a href="#band">5. 量子ビットは結晶と同じ</a><span><math display="inline"><mrow><mtext>ゆれ幅</mtext><mi>&#x0007E;</mi><msup><mi>e</mi><mrow><mo>&#x02212;</mo><msqrt><mrow><mn>8</mn><msub><mi>E</mi><mi>J</mi></msub><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><msub><mi>E</mi><mi>C</mi></msub></mrow></msqrt></mrow></msup></mrow></math></span></li>
+<li><a href="#exist">6. 位相は測る前からあるか</a><span><math display="inline"><mrow><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02192;</mo><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo><mi>cos</mi><mspace width="0.167em" /><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mi>&#x003C6;</mi><mo>&#x02212;</mo><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math></span></li>
+</ol>
+</header>
+
+<section id="circle">
+<h2>1. なぜ、個数と位相が1つの波になるのか</h2>
+<p>位相は角度です。360度回すと元に戻ります。だから、位相の関数 <math display="inline"><mrow><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo></mrow></math> は<b>円周の上の波</b>です。円周の上にぴったり収まる波は、1周で0回、1回、2回……と整数回だけ振動するものに限られます。どんな波も、それらの足し算で書けます。</p>
+<div class="eq main"><math display="block"><mrow><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>n</mi></mrow></munder><msub><mi>c</mi><mi>n</mi></msub><mspace width="0.167em" /><msup><mi>e</mi><mrow><mi>i</mi><mi>n</mi><mi>&#x003C6;</mi></mrow></msup><mspace width="2em" /><mi>n</mi><mo>&#x0003D;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi></mrow></math></div>
+<p>この整数 <math display="inline"><mrow><mi>n</mi></mrow></math> が、ペアの個数です。<math display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>c</mi><mi>n</mi></msub><msup><mo stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></math> は、数えたときに <math display="inline"><mrow><mi>n</mi></mrow></math> 個と出る確率です。つまり個数の分布は、位相の波を<b>振動数ごとに分けたもの</b>（フーリエ級数）です。音を音程に分けるのと同じ計算です。</p>
+<p>音と同じことが起きます。一瞬だけ鳴る鋭い音には、多くの音程が混ざります。同じように、狭い範囲に集まった位相を作るには、多くの個数を混ぜるしかありません。冒頭の図で位相をそろえると棒が増えたのは、このためです。</p>
+<h3>個数を取り出す操作、個数を変える操作</h3>
+<p><math display="inline"><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>n</mi><mi>&#x003C6;</mi></mrow></msup></mrow></math> を <math display="inline"><mrow><mi>&#x003C6;</mi></mrow></math> で微分すると、<math display="inline"><mrow><mi>n</mi></mrow></math> が前に出てきます。また、<math display="inline"><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003C6;</mi></mrow></msup></mrow></math> を掛けると <math display="inline"><mrow><mi>n</mi></mrow></math> が1つ増えます。</p>
+<div class="eq"><math display="block"><mrow><mover accent="true"><mi>n</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>i</mi><mfrac><mrow><mo>&#x02202;</mo></mrow><mrow><mo>&#x02202;</mo><mi>&#x003C6;</mi></mrow></mfrac><mspace width="2em" /><mspace width="2em" /><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003C6;</mi></mrow></msup><mo>&#x000B7;</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>n</mi><mi>&#x003C6;</mi></mrow></msup><mo>&#x0003D;</mo><msup><mi>e</mi><mrow><mi>i</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>&#x003C6;</mi></mrow></msup></mrow></math></div>
+<p><b>個数とは、位相を回したときの変化の速さ</b>です。冒頭の「位相を回す」を動かすと、棒の高さは変わらず、上の矢印だけが回ります。<math display="inline"><mrow><mi>n</mi></mrow></math> 番目の矢印は、<math display="inline"><mrow><mi>n</mi></mrow></math> 倍の速さで回っています。</p>
+<div class="scroll"><table class="wide">
+<thead><tr><th></th><th>直線の上の粒子</th><th>円周の上の波</th></tr></thead>
+<tr><th>波の変数</th><td>位置 <math display="inline"><mrow><mi>x</mi></mrow></math></td><td>位相 <math display="inline"><mrow><mi>&#x003C6;</mi></mrow></math></td></tr>
+<tr><th>相手の量</th><td>運動量 <math display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>i</mi><mi>&#x0210F;</mi><mspace width="0.167em" /><mo>&#x02202;</mo><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mo>&#x02202;</mo><mi>x</mi></mrow></math></td><td>個数 <math display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>i</mi><mspace width="0.167em" /><mo>&#x02202;</mo><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mo>&#x02202;</mo><mi>&#x003C6;</mi></mrow></math></td></tr>
+<tr><th>相手の値</th><td>連続</td><td><b>整数だけ</b></td></tr>
+</table></div>
+<p style="margin-top:1.2rem">違いは、舞台が直線か円周かだけです。個数がとびとびなのは、位相が1周で元に戻るからです。</p>
+</section>
+
+<section id="unc">
+<h2>2. 「同時に決まらない」の正しい書き方</h2>
+<p>位置と運動量をまねると、<math display="inline"><mrow><mi>&#x00394;</mi><mi>n</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mi>&#x003C6;</mi><mo>&#x02265;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math> と書きたくなります。実際、よくそう書かれます。しかし冒頭の図で「位相のそろい具合」を0%にすると、積は<b>0</b>になります。個数は1つに決まり、位相の広がりは約104度で止まるからです。円周は有限なので、それ以上は広がれません。</p>
+<p>角度を直線の座標のように扱ったのが原因です。1周しても値が変わらない <math display="inline"><mrow><mi>sin</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></math> と <math display="inline"><mrow><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></math> を使えば、いつでも成り立つ式になります。</p>
+<div class="eq main"><math display="block"><mrow><mi>&#x00394;</mi><mi>n</mi><mspace width="0.278em" /><mi>&#x00394;</mi><mo stretchy="false">&#x00028;</mo><mi>sin</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo><mtext>&#x000A0;</mtext><mo>&#x02265;</mo><mtext>&#x000A0;</mtext><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mi>&#x027E8;</mi><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mi>&#x027E9;</mi><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow></mrow></math></div>
+<p>4つの状態で、このページが実際に計算した値です。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th style="text-align:left">状態</th><th>Δn·Δφ</th><th>0.5以上か</th><th>Δn·Δ(sin φ)</th><th>右辺</th><th>成り立つか</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p>右辺の <math display="inline"><mrow><mi>&#x027E8;</mi><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mi>&#x027E9;</mi></mrow></math> は、位相のそろい具合です。ばらばらなら0なので、何も制限しません。よくそろっていれば1に近く、<math display="inline"><mrow><mi>sin</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mo>&#x02248;</mo><mi>&#x003C6;</mi></mrow></math> でもあるので、見慣れた <math display="inline"><mrow><mi>&#x00394;</mi><mi>n</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mi>&#x003C6;</mi><mo>&#x02265;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math> に戻ります。</p>
+<details><summary>導き方と、等号が成り立つ波</summary>
+<p>一般に、2つの量 <math display="inline"><mrow><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi></mrow></math> について <math display="inline"><mrow><mi>&#x00394;</mi><mi>A</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mi>B</mi><mo>&#x02265;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x0007C;</mo><mi>&#x027E8;</mi><mo stretchy="false">[</mo><mi>A</mi><mo>&#x0002C;</mo><mi>B</mi><mo stretchy="false">]</mo><mi>&#x027E9;</mi><mo stretchy="false">&#x0007C;</mo></mrow></math> が成り立ちます。<math display="inline"><mrow><mover accent="true"><mi>n</mi><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>i</mi><mspace width="0.167em" /><mo>&#x02202;</mo><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mo>&#x02202;</mo><mi>&#x003C6;</mi></mrow></math> から <math display="inline"><mrow><mo stretchy="false">[</mo><mi>sin</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mo>&#x0002C;</mo><mover accent="true"><mi>n</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>i</mi><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></math> なので、上の式が出ます。</p>
+<p>等号になるのは <math display="inline"><mrow><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0221D;</mo><msup><mi>e</mi><mrow><mi>&#x003BA;</mi><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></msup></mrow></math> のときです。冒頭の図は、この波で <math display="inline"><mrow><mi>&#x003BA;</mi></mrow></math> を動かしています。つまり、いつも限界ぎりぎりの状態を見ていました。このとき <math display="inline"><mrow><msub><mi>c</mi><mi>n</mi></msub></mrow></math> は変形ベッセル関数 <math display="inline"><mrow><msub><mi>I</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003BA;</mi><mo stretchy="false">&#x00029;</mo></mrow></math> に比例します。</p>
+<p><math display="inline"><mrow><mi>&#x00394;</mi><mi>&#x003C6;</mi></mrow></math> を使い続けたいなら、円周の切れ目（<math display="inline"><mrow><mi>&#x000B1;</mi><mi>&#x003C0;</mi></mrow></math>）での確率密度 <math display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo></mrow></math> による補正が必要です。<math display="inline"><mrow><mi>&#x00394;</mi><mi>n</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mi>&#x003C6;</mi><mo>&#x02265;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x0007C;</mo><mn>1</mn><mo>&#x02212;</mo><mn>2</mn><mi>&#x003C0;</mi><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007C;</mo></mrow></math> となり、<math display="inline"><mrow><mi>&#x003C6;</mi><mo>&#x0003D;</mo><mi>&#x000B1;</mi><mi>&#x003C0;</mi></mrow></math> にほとんど確率がないときだけ補正を無視できます。</p>
+</details>
+</section>
+
+<section id="pend">
+<h2>3. 接合のエネルギーは、振り子と同じ</h2>
+<p>ここで初めて物理を入れます。エネルギーは2つです。</p>
+<h3>個数がずれると、電気のエネルギーがかかる</h3>
+<p>ペアが片側に <math display="inline"><mrow><mi>n</mi></mrow></math> 組余ると、電荷 <math display="inline"><mrow><mn>2</mn><mi>e</mi><mi>n</mi></mrow></math> がたまります。コンデンサと同じで、エネルギーは <math display="inline"><mrow><mi>n</mi></mrow></math> の2乗に比例します。<math display="inline"><mrow><msub><mi>E</mi><mi>C</mi></msub><mo>&#x0003D;</mo><msup><mi>e</mi><mn>2</mn></msup><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mn>2</mn><mi>C</mi></mrow></math> と置くと <math display="inline"><mrow><mn>4</mn><msub><mi>E</mi><mi>C</mi></msub><msup><mi>n</mi><mn>2</mn></msup></mrow></math> です。</p>
+<h3>位相がずれると、結合のエネルギーがかかる</h3>
+<p>こちらは <math display="inline"><mrow><mo>&#x02212;</mo><msub><mi>E</mi><mi>J</mi></msub><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></math> です。なぜ cos なのかは、ほとんど対称性だけで決まります。</p>
+<ol class="steps">
+<li>両側の位相を同じだけ回しても、何も変わらない。だから<b>差</b> <math display="inline"><mrow><mi>&#x003C6;</mi></mrow></math> だけで決まる。</li>
+<li><math display="inline"><mrow><mi>&#x003C6;</mi></mrow></math> を1周させると元に戻る。だから <math display="inline"><mrow><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>sin</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>cos</mi><mspace width="0.167em" /><mn>2</mn><mi>&#x003C6;</mi><mo>&#x0002C;</mo><mi>&#x02026;</mi></mrow></math> の足し算になる。</li>
+<li>磁場がなければ、時間を逆に流しても物理は同じ。<math display="inline"><mrow><mi>&#x003C6;</mi></mrow></math> と <math display="inline"><mrow><mo>&#x02212;</mo><mi>&#x003C6;</mi></mrow></math> が同じエネルギーなので、sin は消える。</li>
+<li>壁が厚ければ、2組が同時に渡る <math display="inline"><mrow><mi>cos</mi><mspace width="0.167em" /><mn>2</mn><mi>&#x003C6;</mi></mrow></math> 以降はごく小さい。残るのは <math display="inline"><mrow><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></math>。</li>
+</ol>
+<p>1節の「掛けると1増える」を使うと、中身も見えます。<b>cos は、ペアを1組渡す操作そのもの</b>です。</p>
+<div class="eq"><math display="block"><mrow><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo minsize="1.2em" maxsize="1.2em">(</mo><munder><munder><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003C6;</mi></mrow></msup></mrow><mo>&#x23DF;</mo></munder><mrow><mtext>1組増やす</mtext></mrow></munder><mo>&#x0002B;</mo><munder><munder><mrow><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>i</mi><mi>&#x003C6;</mi></mrow></msup></mrow><mo>&#x23DF;</mo></munder><mrow><mtext>1組減らす</mtext></mrow></munder><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
+<h3>1つの式から、2つのジョセフソン効果が出る</h3>
+<div class="eq main"><math display="block"><mrow><mi>H</mi><mo>&#x0003D;</mo><mn>4</mn><msub><mi>E</mi><mi>C</mi></msub><mspace width="0.167em" /><msup><mi>n</mi><mn>2</mn></msup><mo>&#x02212;</mo><msub><mi>E</mi><mi>J</mi></msub><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></math></div>
+<p><math display="inline"><mrow><mi>&#x003C6;</mi></mrow></math> を位置、<math display="inline"><mrow><mi>&#x0210F;</mi><mi>n</mi></mrow></math> を運動量と見て、力学の運動方程式を書きます。それだけです。</p>
+<div class="eq"><math display="block"><mrow><mi>&#x0210F;</mi><mfrac><mrow><mi>d</mi><mi>&#x003C6;</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>H</mi></mrow><mrow><mo>&#x02202;</mo><mi>n</mi></mrow></mfrac><mo>&#x0003D;</mo><mn>8</mn><msub><mi>E</mi><mi>C</mi></msub><mi>n</mi><mo>&#x0003D;</mo><mn>2</mn><mi>e</mi><mi>V</mi></mrow></math></div>
+<div class="eq"><math display="block"><mrow><mi>&#x0210F;</mi><mfrac><mrow><mi>d</mi><mi>n</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>H</mi></mrow><mrow><mo>&#x02202;</mo><mi>&#x003C6;</mi></mrow></mfrac><mo>&#x0003D;</mo><mo>&#x02212;</mo><msub><mi>E</mi><mi>J</mi></msub><mi>sin</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mspace width="1em" /><mo>&#x021D2;</mo><mspace width="1em" /><mi>I</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>e</mi><msub><mi>E</mi><mi>J</mi></msub></mrow><mrow><mi>&#x0210F;</mi></mrow></mfrac><mi>sin</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></math></div>
+<p>1行目は「電圧があると位相が回る」、2行目は「位相の差が電流を生む」です。別々の法則ではなく、同じ <math display="inline"><mrow><mi>H</mi></mrow></math> を <math display="inline"><mrow><mi>n</mi></mrow></math> と <math display="inline"><mrow><mi>&#x003C6;</mi></mrow></math> で微分した2つの面です。そしてこの <math display="inline"><mrow><mi>H</mi></mrow></math> は、<b>振り子のエネルギーと同じ形</b>です。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap">振り子（角度が<b class="l">位相</b>）</div><svg id="pA" viewBox="0 0 320 300" role="img" aria-label="位相を振れ角とする振り子"></svg></div>
+<div><div class="cap">横が<b class="l">位相</b>、縦が<b class="r">個数</b>の地図</div><svg id="pB" viewBox="0 0 320 300" role="img" aria-label="位相と個数の平面。閉じた線は揺れ、波打つ線は回転を表す"></svg></div>
+</div>
+<div class="ctl">
+<label>最初の勢い<input type="range" id="pp" min="0" max="3" step="0.05" value="1.2"><output id="ppo"></output></label>
+<div class="btns"><button id="pgo"></button><button data-p="1.2">揺らす</button><button data-p="2.4">回す</button></div>
+</div>
+<div class="read"><div><span>電流 sin φ</span><strong id="pi"></strong></div><div><span>いまの電圧</span><strong id="pv"></strong></div><div><span>電圧の平均</span><strong id="pav"></strong></div></div>
+<p class="say" id="pm" aria-live="polite"></p>
+</div>
+<p>地図の太い線が、揺れと回転の境目です。内側では位相が行ったり来たりするので、平均の電圧はゼロです。外側では位相が回り続け、電圧が残って、電流は交互に向きを変えます。外から電流を流し込む場合は、<a href="../josephson/#push">前の教材の「角度の差は、誰が決めるのか」</a>で動かせます。</p>
+<p class="note">個数、電圧、電流は、それぞれの単位をそろえた値です。境目はちょうど勢い2です。</p>
+</section>
+
+<section id="slit">
+<h2>4. 二重スリットの位相と、同じものなのか</h2>
+<p>同じ規則に従います。2つの経路を通ってきた矢印を足し、足した長さが結果を決めます。それを直接見られるのが、接合を2つ並べた輪（SQUID）です。</p>
+<p>輪に磁束 <math display="inline"><mrow><mi>&#x003A6;</mi></mrow></math> を通すと、2つの接合の位相差が食い違います。食い違いは、磁束が <math display="inline"><mrow><msub><mi>&#x003A6;</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mi>h</mi><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mn>2</mn><mi>e</mi></mrow></math> 増えるごとに1周分です。</p>
+<div class="eq"><math display="block"><mrow><msub><mi>&#x003C6;</mi><mn>2</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003C6;</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>2</mn><mi>&#x003C0;</mi><mfrac><mrow><mi>&#x003A6;</mi></mrow><mrow><msub><mi>&#x003A6;</mi><mn>0</mn></msub></mrow></mfrac><mspace width="1em" /><mo>&#x021D2;</mo><mspace width="1em" /><msub><mi>I</mi><mrow><mo>max</mo></mrow></msub><mo>&#x0003D;</mo><mn>2</mn><msub><mi>I</mi><mi>c</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007C;</mo><mi>cos</mi><mspace width="0.167em" /><mfrac><mrow><mi>&#x003C0;</mi><mi>&#x003A6;</mi></mrow><mrow><msub><mi>&#x003A6;</mi><mn>0</mn></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0007C;</mo></mrow></mrow></math></div>
+<div class="lab">
+<svg id="sq" viewBox="0 0 640 300" role="img" aria-label="左は2本の矢印の足し算、右は位相の食い違いに対する最大電流とスリットの明るさの曲線"></svg>
+<div class="ctl"><label>経路の位相の食い違い<input type="range" id="sx" min="0" max="720" step="5" value="100"><output id="sxo"></output></label></div>
+<div class="read"><div><span>輪に通る磁束</span><strong id="sf"></strong></div><div><span>輪の最大電流</span><strong id="si"></strong></div><div><span>スリットの明るさ</span><strong id="sb"></strong></div></div>
+<p class="say" id="sm" aria-live="polite"></p>
+</div>
+<p>違いは、<b>誰の矢印か</b>と、<b>何として現れるか</b>です。</p>
+<div class="scroll"><table class="wide">
+<thead><tr><th></th><th>電子の二重スリット</th><th>接合2つの輪</th></tr></thead>
+<tr><th>矢印の持ち主</th><td>電子1個</td><td>そろった多数のペア全体</td></tr>
+<tr><th>食い違いを作るもの</th><td>経路の長さの差、磁束</td><td>磁束</td></tr>
+<tr><th>現れ方</th><td>多数回くり返した到達の回数。長さの<b>2乗</b></td><td>1回の測定で読める電流。長さ<b>そのもの</b></td></tr>
+<tr><th>磁束の1周期</th><td><math display="inline"><mrow><mi>h</mi><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mi>e</mi></mrow></math></td><td><math display="inline"><mrow><mi>h</mi><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mn>2</mn><mi>e</mi></mrow></math>（ペアなので半分）</td></tr>
+</table></div>
+<p style="margin-top:1.2rem">磁場に触れなくても、輪の中を通る磁束だけで食い違いが生じます。スリットの電子で起きるアハラノフ・ボーム効果と同じ理屈です。</p>
+<p class="note">2つの接合が同じで、輪に流れる電流自身が作る磁束を無視できる場合の式です。2周期分を見せるため、角度は720度まで動かせます。</p>
+</section>
+
+<section id="band">
+<h2>5. 量子ビットは、どちらをぼかすかで決まる</h2>
+<p>3節の振り子を、1節の波に戻します。<math display="inline"><mrow><mi>n</mi></mrow></math> を <math display="inline"><mrow><mo>&#x02212;</mo><mi>i</mi><mspace width="0.167em" /><mo>&#x02202;</mo><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mo>&#x02202;</mo><mi>&#x003C6;</mi></mrow></math> に置き換えるだけです。まわりの電荷の影響 <math display="inline"><mrow><msub><mi>n</mi><mi>g</mi></msub></mrow></math> も入れます。</p>
+<div class="eq"><math display="block"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mspace width="0.167em" /><mn>4</mn><msub><mi>E</mi><mi>C</mi></msub><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mo>&#x02212;</mo><mi>i</mi><mfrac><mrow><mo>&#x02202;</mo></mrow><mrow><mo>&#x02202;</mo><mi>&#x003C6;</mi></mrow></mfrac><mo>&#x02212;</mo><msub><mi>n</mi><mi>g</mi></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>&#x02212;</mo><msub><mi>E</mi><mi>J</mi></msub><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi><mspace width="0.167em" /><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mi>&#x003C8;</mi><mo>&#x0003D;</mo><mi>E</mi><mspace width="0.167em" /><mi>&#x003C8;</mi></mrow></math></div>
+<p>これは、<b>規則正しく並んだ原子の間を動く電子</b>の式と同じです。<math display="inline"><mrow><mi>cos</mi><mspace width="0.167em" /><mi>&#x003C6;</mi></mrow></math> が原子の並び、<math display="inline"><mrow><msub><mi>n</mi><mi>g</mi></msub></mrow></math> が電子の（結晶）運動量にあたります。だからエネルギーは、固体の教科書と同じ「バンド」になります。</p>
+<p>困るのは、<math display="inline"><mrow><msub><mi>n</mi><mi>g</mi></msub></mrow></math> が周囲の雑音で勝手に動くことです。バンドが波打っていると、量子ビットの周波数もふらつきます。<math display="inline"><mrow><msub><mi>E</mi><mi>J</mi></msub><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><msub><mi>E</mi><mi>C</mi></msub></mrow></math> を上げてみてください。</p>
+<div class="lab">
+<svg id="bE" viewBox="0 0 640 282" role="img" aria-label="電荷のずれに対する、下から3つのエネルギー準位"></svg>
+<div class="two" style="border-top:1px solid var(--line)">
+<div><div class="cap">いちばん下の状態の<b class="l">位相</b></div><svg id="bP" viewBox="0 0 320 250" role="img" aria-label="基底状態の位相の分布"></svg></div>
+<div><div class="cap">いちばん下の状態の<b class="r">個数</b></div><svg id="bN" viewBox="0 0 320 250" role="img" aria-label="基底状態の個数の分布"></svg></div>
+</div>
+<div class="ctl">
+<label><span>比 E<sub>J</sub>/E<sub>C</sub></span><input type="range" id="br" min="-10" max="17" value="0" aria-label="E_J/E_C の比"><output id="bro"></output></label>
+<label><span>まわりの電荷 n<sub>g</sub></span><input type="range" id="bg" min="-1" max="1" step="0.05" value="0.25" aria-label="まわりの電荷 n_g"><output id="bgo"></output></label>
+</div>
+<div class="read"><div><span>周波数のゆれ幅</span><strong id="bd"></strong></div><div><span>段差の違い</span><strong id="ba"></strong></div><div><span>個数の広がり</span><strong id="bn"></strong></div></div>
+<p class="say" id="bm" aria-live="polite"></p>
+</div>
+<p class="note">ゆれ幅は、<math display="inline"><mrow><msub><mi>n</mi><mi>g</mi></msub></mrow></math> を動かしたときの1段目の間隔の変化を、その平均で割ったものです。段差の違いは、2段目の間隔が1段目より何%大きいか（<math display="inline"><mrow><msub><mi>n</mi><mi>g</mi></msub><mo>&#x0003D;</mo><mn>0.5</mn></mrow></math> での値）です。</p>
+<p>なぜ指数関数的に平らになるのでしょうか。<math display="inline"><mrow><msub><mi>n</mi><mi>g</mi></msub></mrow></math> の影響は、位相が<b>円を1周したときにだけ</b>現れるからです。<math display="inline"><mrow><msub><mi>E</mi><mi>J</mi></msub></mrow></math> が大きいと、位相は谷底に閉じ込められます。1周するには山をトンネルで抜けるしかなく、その確率は指数関数的に小さくなります。</p>
+<p>代償もあります。谷底だけを見ると、振り子はただのばねに近づき、段差がどれも同じになります。すると「下の2段だけ」を選んで操作しにくくなります。ただしこちらは <math display="inline"><mrow><msqrt><mrow><msub><mi>E</mi><mi>C</mi></msub><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mn>8</mn><msub><mi>E</mi><mi>J</mi></msub></mrow></msqrt></mrow></math> 程度でゆっくりとしか減りません。<b>雑音は指数関数で減り、使いやすさはゆっくりとしか減らない。</b>この差を利用したのが、広く使われているトランズモンです。</p>
+</section>
+
+<section id="exist">
+<h2>6. 位相は、測る前からあるのか</h2>
+<p>一度も触れ合ったことのない、2つの凝縮体を用意します。どちらも個数はきっちり決まっています。それなら2節により、位相の差は完全にばらばらのはずです。重ねたら、縞は見えるでしょうか。</p>
+<p>原子を1個ずつ検出して、確かめてください。</p>
+<div class="lab">
+<div class="cap">点は検出した原子。<b class="f">赤い線</b>は、次の原子の見つかりやすさ</div><svg id="xS" viewBox="0 0 640 190" role="img" aria-label="検出された原子の位置と、次の原子が見つかりやすい場所の曲線"></svg>
+<div class="two" style="border-top:1px solid var(--line)">
+<div><div class="cap">2つの<b class="l">位相の差</b></div><svg id="xP" viewBox="0 0 320 250" role="img" aria-label="検出結果から決まる位相差の分布"></svg></div>
+<div><div class="cap">左右の<b class="r">個数の偏り</b></div><svg id="xN" viewBox="0 0 320 250" role="img" aria-label="左右の個数の偏りの分布"></svg></div>
+</div>
+<div class="ctl"><div class="btns"><button id="x1">1個検出する</button><button id="x10">10個検出する</button><button id="x0">新しい2つで、やり直す</button></div></div>
+<p class="say" id="xm" aria-live="polite"></p>
+</div>
+<p>縞は現れます。しかも、やり直すたびに<b>違う位置</b>に現れます。円の外の印が、これまでの実験で決まった位相差です。</p>
+<p>理由は、検出した原子が<b>左右どちらから来たか分からない</b>ことにあります。「左が1個減った」と「右が1個減った」の重ね合わせになり、検出するたびに個数の偏りが1つずつぼけます。そのぶん、位相の差が決まっていきます。冒頭の図で起きたことが、測定によって進んでいるのです。位置 <math display="inline"><mrow><mi>x</mi></mrow></math> で1個検出すると、波は次のように変わります。</p>
+<div class="eq"><math display="block"><mrow><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo><mtext>&#x000A0;</mtext><mo>&#x02192;</mo><mtext>&#x000A0;</mtext><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C6;</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mo minsize="1.2em" maxsize="1.2em">(</mo><mn>1</mn><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mi>i</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C6;</mi><mo>&#x02212;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></msup><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></math></div>
+<p>大きさで見ると <math display="inline"><mrow><mi>cos</mi><mspace width="0.167em" /><mfrac><mrow><mi>&#x003C6;</mi><mo>&#x02212;</mo><mi>x</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math> を掛けることと同じで、<math display="inline"><mrow><mi>x</mi></mrow></math> の反対側にあたる位相差が消えます。</p>
+<p>1997年、2つの独立な凝縮体で縞がはっきり観測されました。2004年には約30個の独立な凝縮体で、縞の位置が毎回ばらばらになることも示されています。</p>
+<h3>では、測る前にはなかったのか</h3>
+<p>この実験だけでは決められません。「位相差は最初からあり、毎回違う値だった。知らなかっただけだ」と考えても、縞の現れ方の予測はまったく同じになります。計算は一致し、<b>何が実在したかの解釈は分かれる</b>。量子力学の計算が確かでも意味をめぐる議論が続いている、その典型例です。</p>
+</section>
+
+<section id="dict">
+<h2>1つの構造の、3つの読み方</h2>
+<p>ここまでの接合は、振り子とも結晶とも同じ式で書けました。どれか1つを理解していれば、残りは読み替えられます。</p>
+<div class="scroll"><table class="wide">
+<thead><tr><th>接合</th><th>振り子</th><th>結晶の中の電子</th></tr></thead>
+<tr><td>位相の差 <math display="inline"><mrow><mi>&#x003C6;</mi></mrow></math></td><td>振れ角</td><td>位置</td></tr>
+<tr><td>個数 <math display="inline"><mrow><mi>n</mi></mrow></math>（<math display="inline"><mrow><mi>&#x0210F;</mi></mrow></math> 倍して）</td><td>角運動量</td><td>運動量</td></tr>
+<tr><td>結合 <math display="inline"><mrow><msub><mi>E</mi><mi>J</mi></msub></mrow></math></td><td>重力の強さ <math display="inline"><mrow><mi>m</mi><mi>g</mi><mi>&#x02113;</mi></mrow></math></td><td>原子が作る山と谷の深さ</td></tr>
+<tr><td><math display="inline"><mrow><msup><mi>&#x0210F;</mi><mn>2</mn></msup><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mn>8</mn><msub><mi>E</mi><mi>C</mi></msub></mrow></math>（電気容量に比例）</td><td>慣性モーメント</td><td>質量</td></tr>
+<tr><td>電圧</td><td>回る速さ</td><td>進む速さ</td></tr>
+<tr><td>電流</td><td>重力が戻そうとする力</td><td>原子から受ける力</td></tr>
+<tr><td>まわりの電荷 <math display="inline"><mrow><msub><mi>n</mi><mi>g</mi></msub></mrow></math></td><td>回転する台から見ること</td><td>結晶運動量</td></tr>
+<tr><td>周波数のゆれ幅</td><td>1回転のすり抜けやすさ</td><td>バンドの幅</td></tr>
+</table></div>
+</section>
+
+<section id="limits">
+<h2>この説明が省いていること</h2>
+<p><b>位相そのものを測る量は、円周の上では素直に定義できません。</b>1周で値が飛ぶからです。安全に使えるのは <math display="inline"><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003C6;</mi></mrow></msup></mrow></math> で、このページの式はすべてそれで書き直せます。</p>
+<p><b>個数はマイナスにもなるとしました。</b>大きな数からのずれだからです。光子の数のように0より減れない場合は、<math display="inline"><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003C6;</mi></mrow></msup></mrow></math> も「0個から減らす」ところで破綻し、別の工夫が要ります。</p>
+<p><b>電流の向きの約束が、前の教材と違います。</b>前の教材は時計回りの約束でした。ここでは普通の接合の書き方に合わせています。中身は同じです。</p>
+<p><b>位相差と個数だけで書けるのは、温度とエネルギーが十分に低いときです。</b>ペアが壊れて生じる電子や、回路の抵抗による損失は入れていません。6節は、検出数に比べて原子が十分に多い場合の計算です。</p>
+<h3>電圧の基準</h3>
+<p>3節の1行目から、位相の回る速さは1ボルトあたり毎秒 <math display="inline"><mrow><mn>2</mn><mi>e</mi><mo lspace="0" rspace="0" stretchy="false">&#x0002F;</mo><mi>h</mi><mo>&#x02248;</mo><mn>4.836</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup></mrow></math> 回です。2019年から、国際単位系では <math display="inline"><mrow><mi>e</mi></mrow></math> と <math display="inline"><mrow><mi>h</mi></mrow></math> が定義された値なので、この比も厳密に決まっています。ボルトの定義そのものではなく、ボルトを<b>正確に作り出す方法</b>として使われています。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://doi.org/10.1103/RevModPhys.40.411">Carruthers, Nieto: Phase and Angle Variables in Quantum Mechanics（1968年、2節の不等式）</a></li>
+<li><a href="https://doi.org/10.1103/PhysRevLett.12.159">Jaklevic ほか: Quantum Interference Effects in Josephson Tunneling（1964年、4節）</a></li>
+<li><a href="https://arxiv.org/abs/cond-mat/0703002">Koch ほか: Charge-insensitive qubit design derived from the Cooper pair box（2007年、5節）</a></li>
+<li><a href="https://doi.org/10.1103/PhysRevLett.76.161">Javanainen, Yoo: Quantum Phase of a Bose-Einstein Condensate with an Arbitrary Number of Atoms（1996年、6節の計算）</a></li>
+<li><a href="https://doi.org/10.1126/science.275.5300.637">Andrews ほか: Observation of Interference Between Two Bose Condensates（1997年）</a></li>
+<li><a href="https://arxiv.org/abs/quant-ph/0405113">Hadzibabic ほか: Interference of an array of independent Bose-Einstein condensates（2004年）</a></li>
+<li><a href="https://www.bipm.org/utils/en/pdf/si-mep/SI-App2-ampere.pdf">国際度量衡局: 電気の単位の実現方法</a></li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script>
+// ---- 計算 ----
+const TAU=2*Math.PI, rad=d=>d*Math.PI/180;
+// 状態 = 個数 n(-M..M) ごとの複素係数 [re, im]
+const M=24;
+function normalize(c){const s=Math.sqrt(c.reduce((t,[a,b])=>t+a*a+b*b,0));return c.map(([a,b])=>[a/s,b/s])}
+const state=f=>normalize(Array.from({length:2*M+1},(_,i)=>{const v=f(i-M);return Array.isArray(v)?v:[v,0]}));
+// 位相の確率密度 |Σ c_n e^{inφ}|²/2π
+function density(c,p){let a=0,b=0;c.forEach(([x,y],i)=>{const t=(i-M)*p,k=Math.cos(t),s=Math.sin(t);a+=x*k-y*s;b+=x*s+y*k});return (a*a+b*b)/TAU}
+// c0 を中心に測った統計量
+function stats(c,p0=0){
+  let m=0,m2=0;c.forEach(([a,b],i)=>{const w=a*a+b*b,n=i-M;m+=w*n;m2+=w*n*n});
+  let p1=0,p2=0,s1=0,s2=0,co=0;const K=720;
+  for(let j=0;j<K;j++){const u=-Math.PI+(j+.5)*TAU/K,w=density(c,u+p0)*TAU/K,s=Math.sin(u);p1+=w*u;p2+=w*u*u;s1+=w*s;s2+=w*s*s;co+=w*Math.cos(u)}
+  const sd=(a,b)=>Math.sqrt(Math.max(0,b-a*a));
+  return {dn:sd(m,m2),dp:sd(p1,p2),ds:sd(s1,s2),cos:co};
+}
+// 変形ベッセル関数 I_n(κ)
+function besselI(n,k){n=Math.abs(n);let t=1;for(let j=1;j<=n;j++)t*=k/2/j;let s=t;for(let j=1;j<80;j++){t*=k*k/4/j/(j+n);s+=t}return s}
+const coherent=(k,p0=0)=>state(n=>{const a=besselI(n,k);return [a*Math.cos(n*p0),-a*Math.sin(n*p0)]});
+// 接合のエネルギー準位: 個数で書いた三重対角行列を二分法で解く(E_C=1)
+const Q=14;
+function level(r,g,m){
+  let lo=-r-1,hi=4*(m+2)**2+r+4;
+  for(let it=0;it<60;it++){const x=(lo+hi)/2;let cnt=0,d=1;
+    for(let n=-Q;n<=Q;n++){d=4*(n-g)**2-x-(n>-Q?r*r/4/d:0);if(d===0)d=1e-300;if(d<0)cnt++}
+    if(cnt>m)hi=x;else lo=x}
+  return (lo+hi)/2}
+// 基底状態: 逆反復法
+function ground(r,g){
+  const e=level(r,g,0)-1e-7*(1+r),N=2*Q+1,o=-r/2;let v=Array(N).fill(1);
+  for(let it=0;it<6;it++){const c=[],y=[];
+    for(let i=0;i<N;i++){const w=4*(i-Q-g)**2-e-(i?o*c[i-1]:0);c[i]=o/w;y[i]=(v[i]-(i?o*y[i-1]:0))/w}
+    for(let i=N-2;i>=0;i--)y[i]-=c[i]*y[i+1];
+    const s=Math.hypot(...y);v=y.map(a=>a/s)}
+  return state(n=>Math.abs(n)<=Q?v[n+Q]:0)}
+
+// ---- 描画の部品 ----
+const $=id=>document.getElementById(id),C={L:'#1c4fd6',Lb:'#c9d8f7',R:'#c98600',Rb:'#f8e2b2',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73'};
+const num=(x,n=2)=>{const s=Math.abs(x).toFixed(n);return (x<0&&+s!==0?'−':'')+s};
+const deg=d=>(Math.round(d)<0?'−':'')+Math.abs(Math.round(d))+'°';
+const line=(x1,y1,x2,y2,c,w=2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const circ=(x,y,r,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" ${ex}/>`;
+const text=(x,y,s,ex='')=>`<text x="${x}" y="${y}" font-size="16" fill="${C.ink}" ${ex}>${s}</text>`;
+const path=(pts,c,w,ex='')=>`<path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+function arrow(x,y,dx,dy,c,w=6){
+  const l=Math.hypot(dx,dy);if(l<.5)return '';
+  const h=Math.min(w*2.6,l*.6),ux=dx/l,uy=-dy/l,ex=x+dx,ey=y-dy,bx=ex-ux*h,by=ey-uy*h,s=h*.52;
+  return line(x,y,bx+ux,by+uy,c,w)+`<path fill="${c}" d="M${ex} ${ey}L${bx-uy*s} ${by+ux*s}L${bx+uy*s} ${by-ux*s}Z"/>`}
+const on=(id,f)=>$(id).addEventListener('input',f);
+const say=(id,m)=>{if($(id).textContent!==m)$(id).textContent=m};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 位相の分布: 円の外側への張り出し
+function drawPhase(id,c,marks=[]){
+  const cx=160,cy=125,r=52,d=[];let top=0;
+  for(let j=0;j<180;j++){const p=j*TAU/180,v=density(c,p);d.push([p,v]);top=Math.max(top,v)}
+  // 面積の印象を保つため、一様なときは低く、鋭いほど高く。上限で頭打ち
+  const h=v=>56*v/top*Math.min(1,.28+.72*(1-1/(top*TAU)));
+  let s='';d.forEach(([p,v],j)=>{const q=r+h(v);s+=(j?'L':'M')+(cx+q*Math.cos(p)).toFixed(1)+' '+(cy-q*Math.sin(p)).toFixed(1)});
+  let z=0,w=0;d.forEach(([p,v])=>{z+=v*Math.cos(p)*TAU/180;w+=v*Math.sin(p)*TAU/180});
+  $(id).innerHTML=`<path fill="${C.Lb}" stroke="${C.L}" stroke-width="2.5" d="${s}Z"/>`+circ(cx,cy,r,`fill="#f8fafb" stroke="${C.L}" stroke-width="1"`)
+    +(Math.hypot(z,w)>.02?arrow(cx,cy,(r-5)*z,(r-5)*w,C.L,6):'')+circ(cx,cy,4,`fill="${C.L}"`)
+    +marks.map(p=>line(cx+113*Math.cos(p),cy-113*Math.sin(p),cx+122*Math.cos(p),cy-122*Math.sin(p),C.F,4)).join('');
+}
+// 個数の分布: 棒。arrows なら各成分の向きも描く
+function drawNumber(id,c,span,H,arrows=false,shift=''){
+  const base=H-38,maxh=base-(arrows?52:22),w=290/(2*span+1);const top=Math.max(...c.map(([a,b])=>a*a+b*b)),zoom=(.45+.55*top)/top; // 低い山も見えるように拡大
+  let h=line(10,base,310,base,C.ink,1.5);
+  for(let n=-span;n<=span;n++){const [a,b]=c[n+M],p=a*a+b*b,x=15+(n+span+.5)*w,y=base-maxh*p*zoom;
+    h+=`<rect x="${x-w*.38}" y="${y}" width="${w*.76}" height="${base-y}" fill="${C.R}"/>`;
+    if(arrows&&p>.0008){const l=Math.sqrt(p),k=11;h+=arrow(x-k*a/l,y-20+k*b/l,2*k*a/l,2*k*b/l,C.ink,2.4)}
+    if(n%(span>8?4:span>5?2:1)===0)h+=text(x,base+24,(n<0?'−'+-n:n),'text-anchor="middle"')}
+  $(id).innerHTML=h}
+
+/* 導入 */
+{
+  function draw(){
+    const s=+$('hk').value/100,k=9*s*s,f=+$('hf').value,c=coherent(k,rad(f)),t=stats(c,rad(f)),pr=t.dn*t.dp;
+    drawPhase('hP',c);drawNumber('hN',c,6,270,true);
+    $('hko').textContent=Math.round(s*100)+'%';$('hfo').textContent=deg(f);
+    $('hdp').textContent=deg(t.dp*180/Math.PI);$('hdn').textContent=num(t.dn);$('hpr').textContent=num(pr);
+    say('hs',s===0?'個数は1つに決まり、位相はどの向きも同じ確からしさです。積は0になりました。2節で取り上げます。'
+      :s<.35?'位相が少しそろい始めました。となりの個数が混ざり始めています。'
+      :s<.75?'位相が一方に寄るほど、混ざる個数が増えます。片方を狭めると、もう片方が広がります。'
+      :'位相がよく決まりました。引き換えに、何個いるかは大きくぼけています。積は0.5に近づきます。');
+  }
+  on('hk',draw);on('hf',()=>{draw();say('hs','棒の高さは変わりません。上の矢印だけが、個数に比例した速さで回ります。')});draw();
+}
+
+/* 2. 不等式 */
+$('tb').innerHTML=[['個数が1つに決まっている',state(n=>+(n===0))],['となりの個数が少し混ざる',state(n=>n===0?1:n===1?.25:0)],
+  ['5つの個数が均等に混ざる',state(n=>+(Math.abs(n)<=2))],['冒頭の図の60%',coherent(9*.36)]].map(([t,c])=>{
+  const s=stats(c),a=s.dn*s.dp,b=s.dn*s.ds,r=Math.abs(s.cos)/2,ok=a>=.5-1e-6,ok2=b>=r-1e-4;
+  return `<tr><td style="text-align:left">${t}</td><td>${num(a,3)}</td><td class="${ok?'':'ng'}">${ok?'はい':'いいえ'}</td><td>${num(b,3)}</td><td>${num(r,3)}</td><td class="${ok2?'':'ng'}">${ok2?'はい':'いいえ'}</td></tr>`}).join('');
+
+/* 3. 振り子 (時間とエネルギーの単位をそろえた形: q'=p, p'=-sin q) */
+{
+  let q=0,p=1.2,run=!still,v=false,last=0;
+  const X=a=>160+a/Math.PI*140,Y=b=>140-b*40,wrap=a=>a-TAU*Math.round(a/TAU);
+  const ener=()=>p*p/2-Math.cos(q);
+  let bg=line(20,Y(0),300,Y(0),C.line,1.5)+line(X(0),15,X(0),265,C.line,1.5);
+  for(const e of [-.6,.2,1,2,3.4])for(const s of [1,-1]){const a=[];const m=e<1?Math.acos(-e):Math.PI;
+    for(let j=0;j<=90;j++){const u=-m+2*m*j/90;a.push([X(u),Y(s*Math.sqrt(Math.max(0,2*(e+Math.cos(u)))))])}
+    bg+=path(a,e===1?C.ink:C.line,e===1?3:1.5)}
+  bg+=[-180,0,180].map(d=>text(X(rad(d)),290,deg(d),`text-anchor="${d<0?'start':d?'end':'middle'}"`)).join('');
+  function mean(){const e=ener();if(e<=1.0001)return 0;let t=0;const K=2000;for(let j=0;j<K;j++)t+=TAU/K/Math.sqrt(2*(e+Math.cos((j+.5)*TAU/K)));return TAU/t*Math.sign(p)}
+  function draw(){
+    const x=160+100*Math.sin(q),y=140+100*Math.cos(q),u=wrap(q);
+    $('pA').innerHTML=circ(160,140,100,`fill="none" stroke="${C.line}" stroke-width="1.5" stroke-dasharray="4 5"`)+line(160,140,160,240,C.line,1.5)+line(160,140,x,y,C.L,6)+circ(160,140,5,`fill="${C.ink}"`)+circ(x,y,16,`fill="${C.L}"`)+text(160,285,'φ = 0','text-anchor="middle"');
+    $('pB').innerHTML=bg+circ(X(u),Y(p),9,`fill="${C.F}"`);
+    $('pi').textContent=num(Math.sin(q));$('pv').textContent=num(p);
+  }
+  function info(){const o=ener()>1.0001,edge=Math.abs(ener()-1)<1e-4;$('pav').textContent=num(mean());
+    say('pm',edge?'ちょうど境目です。真上に近づいて、いつまでも着きません。':o?'回り続けています。電圧の平均が残り、電流は行ったり来たりします。これが交流ジョセフソン効果です。'
+      :ener()<-.9999?'止まっています。電流も電圧もありません。':'谷の中で揺れています。電圧はプラスとマイナスに振れ、平均するとゼロです。')}
+  function reset(){q=0;p=+$('pp').value;$('ppo').textContent=num(p);draw();info()}
+  function loop(t){if(!v||!run)return;let dt=Math.min(.05,(t-last)/1000||0)*2;last=t;
+    for(let i=0;i<10;i++){const h=dt/10;p-=Math.sin(q)*h/2;q+=p*h;p-=Math.sin(q)*h/2}draw();requestAnimationFrame(loop)}
+  const label=()=>$('pgo').textContent=run?'止める':'動かす';
+  $('pgo').onclick=()=>{run=!run;label();if(run){last=0;requestAnimationFrame(loop)}};
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{$('pp').value=b.dataset.p;reset()});
+  on('pp',reset);label();reset();
+  new IntersectionObserver(e=>{const n=e[e.length-1].isIntersecting;if(n&&!v){v=true;last=0;requestAnimationFrame(loop)}else if(!n)v=false}).observe($('pA'));
+}
+
+/* 4. 2本の矢印 */
+{
+  const X=d=>350+d/720*265,Y=v=>235-v*180;
+  let I=[],B=[];for(let d=0;d<=720;d+=4){const c=Math.abs(Math.cos(rad(d/2)));I.push([X(d),Y(c)]);B.push([X(d),Y(c*c)])}
+  function draw(){
+    const d=+$('sx').value,t=rad(d),c=Math.cos(t/2),k=78,x=100,y=150;
+    $('sq').innerHTML=circ(x+k,y,k,`fill="none" stroke="${C.line}" stroke-width="1.5" stroke-dasharray="4 5"`)+arrow(x,y,k,0,C.L,6)+arrow(x+k,y,k*Math.cos(t),k*Math.sin(t),C.R,6)
+      +arrow(x,y,k+k*Math.cos(t),k*Math.sin(t),C.F,9)+circ(x,y,5,`fill="${C.ink}"`)
+      +line(350,Y(0),615,Y(0),C.ink,1.5)+path(B,C.sub,2.5,'stroke-dasharray="7 5"')+path(I,C.F,4)
+      +circ(X(d),Y(c*c),7,`fill="${C.sub}"`)+circ(X(d),Y(Math.abs(c)),8,`fill="${C.F}"`)
+      +[0,360,720].map(t=>text(X(t),262,deg(t),`text-anchor="${t===720?'end':'middle'}"`)).join('')
+      +line(350,22,372,22,C.F,4)+text(378,28,'最大電流')+line(480,22,502,22,C.sub,2.5,'stroke-dasharray="7 5"')+text(508,28,'明るさ');
+    $('sxo').textContent=deg(d);$('sf').innerHTML=num(d/360)+' <small>Φ₀</small>';$('si').textContent=Math.round(Math.abs(c)*100)+'%';$('sb').textContent=Math.round(c*c*100)+'%';
+    const e=d%360;
+    say('sm',e===0?'2本の矢印が同じ向きです。電流は最大、スリットなら最も明るい場所です。':e===180?'2本が正反対で、打ち消し合います。接合が2つあるのに、電圧ゼロの電流はまったく流せません。':'赤が、青と黄を足した合計です。電流は赤の長さ、明るさは赤の長さの2乗で決まります。');
+  }
+  on('sx',draw);draw();
+}
+
+/* 5. バンド */
+{
+  let key='',lv=[],r=1;
+  function draw(){
+    r=10**(+$('br').value/10);const g=+$('bg').value,k=$('br').value;
+    if(k!==key){key=k;lv=[0,1,2].map(m=>Array.from({length:81},(_,i)=>level(r,-1+i/40,m)))}
+    const lo=Math.min(...lv[0]),hi=Math.max(...lv[2]),X=u=>60+(u+1)/2*550,Y=e=>205-(e-lo)/(hi-lo)*185;
+    $('bE').innerHTML=line(60,215,610,215,C.ink,1.5)+line(X(g),12,X(g),215,C.F,2,'stroke-dasharray="7 5"')
+      +lv.map((a,m)=>path(a.map((e,i)=>[X(-1+i/40),Y(e)]),m?C.ink:C.F,m?3:5)).join('')
+      +[-1,-.5,0,.5,1].map(t=>text(X(t),238,num(t,1),'text-anchor="middle"')).join('')+text(335,270,'まわりの電荷','text-anchor="middle"')+text(20,120,'エネルギー','text-anchor="middle" transform="rotate(-90 20 120)" dominant-baseline="middle"');
+    const c=ground(r,g);drawPhase('bP',c);drawNumber('bN',c,4,250);
+    const w=lv[1].map((e,i)=>e-lv[0][i]),mx=Math.max(...w),mn=Math.min(...w),dv=(mx-mn)/(w.reduce((a,b)=>a+b)/81);
+    const h=60,an=(lv[2][h]-lv[1][h])/w[h]-1;
+    $('bro').textContent=r<9.95?r.toFixed(1):r.toFixed(0);$('bgo').textContent=num(g);
+    $('bd').innerHTML=dv>.001?(dv*100).toFixed(dv<.1?1:0)+'%':(()=>{const x=Math.floor(Math.log10(dv));return `約10<sup>−${-x}</sup>`})();
+    $('ba').textContent=(an>0?'+':'')+num(an*100,0)+'%';$('bn').textContent=num(stats(c).dn);
+    say('bm',r<2?'個数がほぼ決まり、位相は広がっています。バンドは大きく波打ち、周囲の電荷のふらつきをそのまま受けます。'
+      :r<15?'位相がそろい始め、バンドが平らになってきました。':'位相が谷底に集まり、個数はぼけています。バンドはほぼ水平で、電荷が動いても周波数が変わりません。トランズモンの領域です。');
+  }
+  on('br',draw);on('bg',draw);draw();
+}
+
+/* 6. 検出で位相が決まる */
+{
+  let c,hits,past=[];
+  const X=u=>30+u/(2*TAU)*580;
+  // 縞は2周期分を表示。x は 0〜4π
+  const next=()=>{let z=0,w=0;for(let j=0;j<360;j++){const p=j*TAU/360,d=density(c,p)*TAU/360;z+=d*Math.cos(p);w+=d*Math.sin(p)}return [z,w]};
+  const prob=([z,w],x)=>1+z*Math.cos(x)+w*Math.sin(x);
+  function detect(){const f=next();let x;do x=Math.random()*2*TAU;while(Math.random()*2>prob(f,x));
+    hits.push([x,Math.random()]);
+    // 左から来た場合と右から来た場合の重ね合わせ
+    const a=Math.cos(x),b=-Math.sin(x),s=hits.length%2; // ずれ±1/2を整数の目盛りに収める
+    const o=s?-1:0,at=i=>c[i]||[0,0];
+    c=normalize(c.map((_,i)=>{const [p,q]=at(i-o),[u,v]=at(i-1-o);return [p+u*a-v*b,q+u*b+v*a]}));}
+  function draw(){
+    const f=next(),n=hits.length,r=Math.hypot(...f),B=28,bin=Array(B).fill(0);hits.forEach(([x])=>bin[Math.min(B-1,Math.floor(x/(2*TAU)*B))]++);
+    const top=Math.max(4,...bin);
+    let h=bin.map((v,i)=>v?`<rect x="${31+i*580/B}" y="${120-90*v/top}" width="${580/B-2}" height="${90*v/top}" fill="${C.line}"/>`:'').join('');
+    const pts=[];for(let j=0;j<=160;j++){const x=j/160*2*TAU;pts.push([X(x),120-45*prob(f,x)])}
+    h+=line(30,120,610,120,C.ink,1.5)+path(pts,C.F,3)+hits.map(([x,y],i)=>circ(X(x),132+y*40,i===n-1?7:4,`fill="${i===n-1?C.F:C.ink}"`)).join('');
+    $('xS').innerHTML=h;drawPhase('xP',c,past);drawNumber('xN',c,10,250);
+    $('x1').disabled=$('x10').disabled=n>=60;
+    say('xm',n===0?'まだ検出していません。位相の差は完全にばらばらで、原子はどこにでも同じ確率で現れます。'
+      :n===1?'1個目は、まったくの偶然の位置に現れました。それだけで、次の原子はその近くに現れやすくなりました。'
+      :n<10?`${n}個検出しました。位相の差が絞られ、個数の偏りがぼけていきます。`
+      :`${n}個検出しました。縞がはっきりしました。位相の差は ${deg(Math.atan2(f[1],f[0])*180/Math.PI)} 付近です。${n>=60?'やり直すと、別の値になります。':''}`);
+  }
+  function fresh(){if(hits&&hits.length>=10){const f=next();past.push(Math.atan2(f[1],f[0]))}c=state(n=>+(n===0));hits=[];draw()}
+  const go=k=>{for(let i=0;i<k&&hits.length<60;i++)detect();draw()};
+  $('x1').onclick=()=>go(1);$('x10').onclick=()=>go(10);$('x0').onclick=fresh;fresh();
+}
+</script>
+</body>
+</html>
