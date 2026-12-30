@@ -6,6 +6,7 @@
 - `josephson/` … ジョセフソン電流
 - `spin-statistics/` … スピンと統計
 - `quantum-supercomputer/` … 量子スーパーコンピュータのつくり方
+- `s-parameter/` … Sパラメータ
 - `symmetry/` … 結晶の対称性(ノイマンの原理とキュリーの原理)
 
 ## 教材を増やすとき
