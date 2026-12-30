@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英語はかたまりで話す | manabu</title>
+<meta name="description" content="英語の決まった言い回し80個を、うしろに続く形、言い切る強さ、頼み方の遠さから、触って身につける教材。練習つき">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62;--Fbg:#f7d3e1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.row{padding:14px 18px;border-top:1px solid var(--line)}
+.lab>.row:first-child{border-top:0}
+.row>p{margin:0 0 8px;font-weight:700;line-height:1.5}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input[type=search]{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:9px 14px;border:2px solid var(--ink);border-radius:0;background:var(--panel);color:var(--ink)}
+button,select{cursor:pointer}
+input[type=search]{width:100%;max-width:22em;font-size:1rem;font-weight:400;-webkit-appearance:none}
+button:hover:not(:disabled),button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:disabled{cursor:default}
+.btns button:disabled:not(.ok):not(.ng){opacity:.4}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+label.sl{display:block;font-weight:700;line-height:1.5}
+input[type=range]{width:100%;height:34px;margin:4px 0 0;accent-color:var(--L);cursor:pointer}
+.en{font-size:clamp(1.2rem,3.2vw,1.55rem);line-height:1.8;padding:18px;margin:0;max-width:none;font-weight:700;overflow-wrap:break-word}
+.gap{display:inline-block;min-width:3.2em;height:1.2em;border-bottom:3px solid var(--ink);vertical-align:-.15em}
+mark{background:var(--Rbg);color:inherit;padding:.1em .2em;margin:0 -.1em}
+mark.b{background:var(--Lbg)}mark.f{background:var(--Fbg)}
+.ok{color:var(--L);border-color:var(--L)}.ng{color:var(--F);border-color:var(--F)}
+.read{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.15rem;line-height:1.5;display:block}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;line-height:1.75}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+.top{display:flex;justify-content:space-between;gap:12px;padding:12px 18px 0;color:var(--sub);font-weight:700}
+.plugs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plugs li{display:grid;grid-template-columns:8.5em 1fr;gap:4px 16px;padding:10px 18px;line-height:1.6}
+.plugs li+li{border-top:1px solid var(--line)}
+.plugs b{font-size:1.1rem}.plugs small{grid-column:2;color:var(--sub);font-size:.92rem;line-height:1.55}
+.plugs .bad b{text-decoration:line-through;text-decoration-thickness:2px;font-weight:400}
+.ch{display:grid;gap:10px;padding:0 18px 18px}
+.ch.two{grid-template-columns:1fr 1fr}
+.ch button{text-align:left;font-size:1.05rem;padding:12px 14px}
+.ch small{display:block;font-size:.92rem;font-weight:400;line-height:1.6;color:var(--ink);margin-top:2px}
+.talk{list-style:none;margin:0;padding:18px;display:grid;gap:12px}
+.talk li{max-width:88%;padding:10px 14px;line-height:1.6;background:var(--Rbg)}
+.talk li.me{justify-self:end;background:var(--Lbg)}
+.talk b{display:block;font-size:1.08rem}.talk small{color:var(--ink);font-size:.92rem}
+.set{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.set label{font-weight:700;display:flex;gap:8px;align-items:center}
+.bar{height:14px;background:var(--line);margin:.4em 0}.bar i{display:block;height:100%;background:var(--L)}
+.note{color:var(--sub);font-size:.95rem}
+.list details{border-top:1px solid var(--line)}
+.list details:last-child{border-bottom:1px solid var(--line)}
+.list summary{cursor:pointer;padding:12px 0;line-height:1.5}
+.list summary b{font-size:1.1rem;margin-right:.8em}
+.list .in{padding:0 0 16px 1.1em}
+.list .in p{margin:0 0 .6rem}
+.ex{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:8px 0;line-height:1.55}
+.ex span{display:block}.ex button{padding:6px 12px}
+svg{display:block;width:100%;height:auto}
+svg text{font:700 22px "Zen Kaku Gothic New","Hiragino Sans",sans-serif;fill:var(--ink)}
+#bm{transition:transform .25s}
+[hidden]{display:none!important}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.ch.two{grid-template-columns:1fr}.read>div{padding:10px 14px}.read strong{font-size:1rem}
+.plugs li{grid-template-columns:1fr;gap:0}.plugs small{grid-column:1}
+.set label{width:100%}.set select{flex:1;min-width:0}
+svg text{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){#bm{transition:none}}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>1語ずつ作ると、<wbr>間に合わない。</h1>
+<p>会話では、相手が話し終えてから次の人が話し出すまで、平均0.2秒ほどしかありません。ところが、言う単語を1つ用意するだけでも0.6秒ほどかかります。</p>
+<p>窓を開けたいので、まわりの人に許可をとってください。まず1語ずつ、次にかたまりで作ります。<b>選んだ回数と時間を比べてください。</b></p>
+<div class="lab">
+<div class="top"><span id="hn"></span><span id="ho"></span></div>
+<p class="en" id="hs" lang="en"></p>
+<div class="row"><div class="btns" id="hc" lang="en"></div></div>
+<p class="say" id="hm" aria-live="polite"></p>
+<div class="row" id="hx" hidden><button id="hnext"></button></div>
+</div>
+<p>かたまりで持っていれば、考えるのは「何をしたいか」だけです。ある調査では、話し言葉のおよそ59%、書き言葉のおよそ52%が、こうした決まった組み合わせでできていました。数え方で大きく変わる数字ですが、少なくはありません。</p>
+<p>ただし、丸暗記だけでは使えません。かたまりのうしろに何を続けるか。どのくらい強く聞こえるか。誰に言うのか。この3つを順に確かめます。</p>
+</header>
+
+<section id="form">
+<h2>かたまりは、次に来る形まで決めている</h2>
+<p>かたまりの終わりには差し込み口があり、合う形が決まっています。1つ選んで、5つの形を差し込んでみてください。</p>
+<div class="lab">
+<div class="row"><p>かたまり</p><div class="btns" id="fb" lang="en"></div></div>
+<ul class="plugs" id="fp"></ul>
+<p class="say" id="fm" aria-live="polite"></p>
+</div>
+<p>一つずつ覚えなくても、かなりの部分は最後の1語でわかります。</p>
+<p class="key">最後が前置詞なら、名詞か -ing。</p>
+<p>まぎらわしいのは <span lang="en">to</span> です。<span lang="en">I used to</span> の <span lang="en">to</span> は動詞の原形を呼ぶ印で、<span lang="en">I'm used to</span> の <span lang="en">to</span> は「~に」という前置詞です。見た目が同じでも、差し込み口が違います。迷ったら、うしろに <span lang="en">it</span> を置いてみます。<span lang="en">I'm used to it.</span> は言えるので前置詞です。</p>
+</section>
+
+<section id="strong">
+<h2>言い切る強さは、根拠に合わせる</h2>
+<p>同じ内容でも、前に付けるかたまりで強さが変わります。強いほど良いわけではありません。根拠より強く言えば疑われ、弱く言えば伝わりません。2つのつまみで、つり合わせてください。</p>
+<div class="lab">
+<div class="row"><div class="btns" id="sb"></div></div>
+<svg viewBox="0 0 640 210" role="img" aria-labelledby="st"><title id="st">根拠と言い方の強さを比べる天びん</title>
+<path d="M320 92l-34 100h68z" fill="var(--ink)"/>
+<g id="bm"><path d="M70 88h500v8H70z" fill="var(--ink)"/><g id="wl"></g><g id="wr"></g></g></svg>
+<div class="row"><label class="sl" for="s1">手元の根拠:<span id="s1t"></span></label><input type="range" id="s1" min="0" max="4" value="2"></div>
+<div class="row"><label class="sl" for="s2">言い方の強さ</label><input type="range" id="s2" min="0" max="4" value="4"></div>
+<p class="en" id="ss" lang="en" aria-live="polite" style="border-top:1px solid var(--line)"></p>
+<p class="say" id="sm" aria-live="polite"></p>
+</div>
+<p><span lang="en">prove</span> は「例外が1つもない」という主張です。実験科学の発表で <span lang="en">suggest</span> がよく使われるのは、遠慮しているからではなく、1つの実験で言える範囲がそこまでだからです。</p>
+</section>
+
+<section id="ask">
+<h2>頼み方は、逃げ道の数で決まる</h2>
+<p>丁寧な頼み方は、長い飾りではありません。部品を1つ足すたびに、相手が断りやすくなっています。右へ動かして、何が足されるか見てください。そのあと、頼む場面を変えてみてください。</p>
+<div class="lab">
+<div class="row"><p>頼む場面</p><div class="btns" id="ab"></div></div>
+<div class="row"><label class="sl" for="a1">遠回しにする</label><input type="range" id="a1" min="0" max="4" value="0"></div>
+<p class="en" id="as" lang="en" aria-live="polite" style="border-top:1px solid var(--line)"></p>
+<div class="read"><div><span>足した部品</span><strong id="ap"></strong></div><div><span>相手に残る逃げ道</span><strong id="ae"></strong></div></div>
+<p class="say" id="am" aria-live="polite"></p>
+</div>
+<p>過去形の <span lang="en">could</span> や <span lang="en">was</span> は、昔の話をしているのではありません。今の現実から一歩離すことで、頼みごとを「仮の話」にしています。</p>
+<p>そして、<b>丁寧すぎても外れます</b>。親しい友人に塩を取ってもらうのに <span lang="en">I was wondering if...</span> と言うと、怒っているか、ふざけているように聞こえます。</p>
+<h3>mind への返事は逆になる</h3>
+<p>隣の人に聞かれました。座ってもらってかまいません。どう答えますか。</p>
+<div class="lab">
+<p class="en" lang="en"><mark class="b">Do you mind if I</mark> sit here?</p>
+<div class="row"><div class="btns" id="mb" lang="en"></div></div>
+<p class="say" id="mm" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="mean">
+<h2>部品の意味を足しても、届かないとき</h2>
+<p>知っている単語ばかりなのに、意味がずれるかたまりがあります。まず、意味を予想してください。</p>
+<div class="lab">
+<div class="top"><span id="gn"></span><span id="go"></span></div>
+<p class="en" id="gs" lang="en"></p>
+<div class="ch" id="gc"></div>
+<p class="say" id="gm" aria-live="polite"></p>
+<div class="row" id="gx" hidden><button id="gnext"></button></div>
+</div>
+<p>ずれ方は2通りです。<b>単語に、あまり習わない意味がある</b>場合(<span lang="en">help、stand、mind</span>)は、その意味を1つ知れば納得できます。<b>全体がたとえ</b>の場合(<span lang="en">offline、on the same page</span>)は、元の絵を思い浮かべると残ります。</p>
+</section>
+
+<section id="talk">
+<h2>会話の中で選ぶ</h2>
+<p>ここまでの3つを、まとめて使います。返事を選ぶと、相手にどう聞こえるかが3つとも出ます。どれも文法としては正しい英語です。違うのは、その場に合うかどうかです。</p>
+<div class="lab">
+<div class="row"><p>場面</p><div class="btns" id="tb"></div></div>
+<ol class="talk" id="tl"></ol>
+<div class="row" style="border:0;padding-bottom:10px"><p id="tq" style="margin:0"></p></div>
+<div class="ch" id="tc"></div>
+<div class="row" id="tx" hidden><button id="tnext"></button></div>
+</div>
+</section>
+
+<section id="practice">
+<h2>80個を、思い出して言う</h2>
+<p>読んで「わかる」と、口から「出る」は別です。何度も読み返すより、思い出そうとするほうが、1週間後まで残りやすいことが実験で確かめられています。日本語を見て、<b>答えを開く前に声に出してください</b>。</p>
+<div class="lab">
+<div class="row set">
+<label>やり方<select id="qk"><option value="say">思い出して言う</option><option value="pick">4つから選ぶ</option></select></label>
+<label>場面<select id="qs"><option value="">全部</option><option value="d">日常</option><option value="b">仕事</option><option value="a">学会</option></select></label>
+<label>はたらき<select id="qf"><option value="">全部</option></select></label>
+</div>
+<div id="play" style="border-top:2px solid var(--ink)"></div>
+</div>
+<div id="record" aria-live="polite"></div>
+<p class="note">言えたものは、1日後、3日後、7日後、16日後と、間をあけてもう一度出ます。言えなかったものは、同じ回の最後にもう一度出て、次の回でも先に出ます。</p>
+</section>
+
+<section id="all">
+<h2>したいことから探す</h2>
+<p>80個を、場面ではなく「何をしたいか」で並べました。日常の <span lang="en">I'd say</span> と学会の <span lang="en">Our results suggest</span> は、どちらも言い切らないための道具です。</p>
+<div class="lab">
+<div class="row"><p>したいこと</p><div class="btns" id="lf"></div></div>
+<div class="row"><p><label for="lq">英語か日本語で探す</label></p><input type="search" id="lq" autocomplete="off"></div>
+</div>
+<p id="lc" class="note" aria-live="polite"></p>
+<div class="list" id="ll"></div>
+</section>
+
+<section id="limits">
+<h2>この教材が省いていること</h2>
+<p>強さや丁寧さの順番は、選びやすくするためのめやすです。実際の聞こえ方は、声の調子、相手との関係、地域によって変わります。ここではアメリカ英語を中心にしています。</p>
+<p>80個は、使用頻度の順位から選んだものではありません。「かたまりなら速く処理できる」という研究結果も、母語話者でははっきりしていますが、学習者では習熟度によって分かれています。</p>
+<p>読み上げは、使っている端末の音声です。学習の記録は、このブラウザの中だけに保存されます。別の端末には引き継がれません。</p>
+<p>選んだ表現でAIに会話を作らせたり、別の音声で聞いたりしたいときは、元になったアプリの <a href="https://k-ohki.github.io/english-chunks/">English Chunks</a> が使えます。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://doi.org/10.3389/fpsyg.2015.00731">Levinson &amp; Torreira (2015)</a> 会話の間は約0.2秒、単語の用意は約0.6秒以上</li>
+<li><a href="https://www.holgerdiessel.uni-jena.de/Grammar%20and%20Language%20Use%204.pdf">Erman &amp; Warren (2000) の集計の紹介</a> 決まった組み合わせの割合(イェーナ大学の講義資料)</li>
+<li><a href="https://doi.org/10.1017/S0267190512000074">Conklin &amp; Schmitt (2012)</a> かたまりの処理の速さ。母語話者と学習者の違い</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">Roediger &amp; Karpicke (2006)</a> 思い出す練習と、読み返しの比較</li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script src="./chunks.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const FN={soft:'言い切らない',counter:'角を立てずに打ち消す',ask:'頼む・許可をとる',offer:'誘う・提案する',self:'気持ちや好みを言う',story:'いきさつを話す',flow:'話を進める',check:'確かめる・知らせる',tie:'お礼・あいさつ'};
+const SC={d:'日常',b:'仕事',a:'学会'};
+const FORM={base:'動詞の原形',ing:'-ing',clause:'主語+動詞',noun:'名詞',adj:'形容詞',fix:'そのまま使う'};
+function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+// 1つだけ選べるボタンの列
+function pick(box,items,start,onPick){
+  const bs=items.map((t,i)=>el('button',{textContent:t,onclick:()=>choose(i)}));
+  const choose=i=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));onPick(i)};
+  box.replaceChildren(...bs);choose(start);
+}
+// {かたまり} に色をつける。blank なら空所にする
+const mark=(s,blank)=>s.split(/(\{[^}]*\})/).filter(Boolean).map(t=>{
+  if(t[0]!=='{')return t;
+  if(!blank)return el('mark',{className:'b'},t.slice(1,-1));
+  return /[a-z]/i.test(t)?el('span',{className:'gap',ariaLabel:'空所',role:'img'}):t.slice(1,-1);
+});
+const plain=s=>s.replace(/[{}]/g,'');
+
+/* 読み上げ。使えない端末ではボタンを出さない */
+const Voice={
+  on:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,
+  say(text,b){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(plain(text).replace(/ — /g,'. '));
+    u.lang='en-US';u.rate=.92;
+    u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error)){b.textContent='音声を出せません';b.disabled=true}};
+    this.u=u;speechSynthesis.speak(u);
+  },
+  btn(text){return this.on?[el('button',{textContent:'聞く',ariaLabel:'英文を聞く',onclick:e=>this.say(text,e.currentTarget)})]:[]},
+};
+
+/* 1. 導入: 1語ずつと、かたまりで */
+{
+  const R=[
+    {name:'1語ずつ',s:[['Do','Are','Does'],['you','I','we'],['mind','think','matter'],['if','that','when'],['I','me','my'],['open','opening','opens'],['the','at','to'],['window?','air?','wind?']]},
+    {name:'かたまりで',s:[['Do you mind if I','I was gonna','Make sure you'],['open the window?','order pizza?','call you later?']]},
+  ];
+  let r=0,i=0,miss=0,t0=0;const res=[];
+  function load(){i=0;miss=0;t0=0;$('hx').hidden=true;$('hm').textContent=r?'今度は、かたまりを選びます。':'「窓を開けてもいい?」と聞きます。最初の1語は?';draw()}
+  function draw(){
+    const q=R[r];
+    $('hc').parentNode.hidden=i===q.s.length;$('hn').textContent=q.name;$('ho').textContent=`${q.s.length}回のうち ${i}回選んだ`;
+    $('hs').replaceChildren(...q.s.slice(0,i).flatMap(x=>[r?el('mark',{className:'b'},x[0]):x[0],' ']),...(i<q.s.length?[el('span',{className:'gap'})]:[]));
+    $('hc').replaceChildren(...(i<q.s.length?shuffle(q.s[i]).map(w=>el('button',{textContent:w,onclick:e=>tap(w,e.currentTarget)})):[]));
+  }
+  function tap(w,b){
+    if(!t0)t0=performance.now();
+    if(w!==R[r].s[i][0]){miss++;b.disabled=true;$('hm').textContent='この文には合いません。別の語を選んでください。';return}
+    i++;$('hm').textContent=i<R[r].s.length?'続けてください。':'';
+    if(i===R[r].s.length)end();
+    draw();
+    if(i<R[r].s.length)$('hc').firstChild.focus({preventScroll:true});
+  }
+  function end(){
+    res[r]=(performance.now()-t0)/1000;
+    const f=x=>x.toFixed(1);
+    $('hm').textContent=r?`最初の選択から完成まで ${f(res[1])}秒。1語ずつのときは ${f(res[0])}秒でした。選ぶ回数は、8回から2回に減りました。`:`完成。最初の1語を選んでから ${f(res[0])}秒かかりました。${miss?`選び直しは${miss}回。`:''}相手は、もう次の話をしているかもしれません。`;
+    $('hnext').textContent=r?'もう一度':'次は、かたまりで作る';$('hx').hidden=false;
+  }
+  $('hnext').onclick=()=>{r=1-r;load()};
+  load();
+}
+
+/* 2. うしろに続く形 */
+{
+  const P=[['動詞の原形','walk'],['to + 原形','to walk'],['-ing','walking'],['主語+動詞','we walk'],['名詞','a long walk']];
+  // o: 合う形の番号。w: 合わない形への補足
+  const Q=[
+    {p:'I used to',o:[0],m:'「前は歩いていた(今は違う)」。to は動詞の原形を呼ぶ印なので、原形だけが入ります。',w:{2:'-ing が続くのは I\'m used to。意味も「慣れている」に変わります。'}},
+    {p:'I\'m used to',o:[2,4],m:'「歩くのに慣れている」。この to は前置詞なので、名詞の仲間だけが入ります。',w:{0:'原形が続くのは I used to。「前は歩いていた」になります。'}},
+    {p:'I can\'t wait',o:[1],m:'「歩くのが待ちきれない」。動詞は to で、名詞は for でつなぎます。',w:{4:'for を足せば言えます。I can\'t wait for a long walk.'}},
+    {p:'I don\'t feel like',o:[2,4],m:'「歩く気分じゃない」。like は「~のような」という前置詞です。',w:{0:'like のあとに原形は置けません。'}},
+    {p:'I\'d rather',o:[0],m:'「歩くほうがいい」。would は助動詞なので、can や will と同じく原形が続きます。',w:{1:'助動詞のあとに to は要りません。',3:'ほかの人の行動を望むときは過去形にします。I\'d rather we walked.'}},
+    {p:'How about',end:'?',o:[2,3,4],m:'「歩くのはどう?」。about は前置詞ですが、会話では主語+動詞もそのまま続けられます。',w:{0:'主語を足して How about we walk? とすれば言えます。'}},
+    {p:'Make sure',o:[1,3],m:'「必ず歩こう、歩いて」。自分や相手が守ることを、to か文で続けます。',w:{4:'名詞は続きません。of を足した make sure of は「~を確かめる」です。'}},
+    {p:'I\'m thinking of',o:[2,4],m:'「歩こうかなと思っている」。of は前置詞なので、名詞の仲間が入ります。',w:{1:'I\'m thinking to walk とは言いません。日本語の「~しようと」につられやすい形です。'}},
+  ];
+  pick($('fb'),Q.map(q=>q.p),0,i=>{
+    const q=Q[i];
+    $('fp').replaceChildren(...P.map(([name,w],k)=>{
+      const ok=q.o.includes(k);
+      return el('li',{className:ok?'':'bad'},el('span',{className:ok?'ok':'ng'},(ok?'○ ':'× ')+name),
+        el('b',{lang:'en'},q.p+' ',el('mark',{className:ok?'b':'f'},w),q.end||'.'),...(q.w[k]?[el('small',{},q.w[k])]:[]));
+    }));
+    $('fm').textContent=q.m;
+  });
+}
+
+/* 3. 言い切る強さ */
+{
+  const S=[
+    {name:'学会で',e:['思いつきだけ','1回だけ、そう見えた','比べる実験を1つした','くり返しても同じ結果','別の方法でも同じ結果'],
+     v:[['I\'m not entirely sure, but I think ','sleep improves memory.'],['One possible explanation is that ','sleep improves memory.'],['Our results suggest that ','sleep improves memory.'],['Our results show that ','sleep improves memory.'],['Our results prove that ','sleep improves memory.']],max:3},
+    {name:'友人との会話で',e:['なんとなく','前も月曜は休みだった','店のサイトに月曜定休とある','店の前に「本日休業」と貼ってある','店の人に今聞いた'],
+     v:[['I\'m not sure, but maybe ','it\'s closed today.'],['I\'d say ','it\'s probably closed today.'],['I\'m pretty sure ','it\'s closed today.'],['','It\'s closed today.'],['','It\'s definitely closed today.']],max:4},
+  ];
+  let k=0;
+  function draw(){
+    const q=S[k],e=+$('s1').value,v=+$('s2').value,d=v-e,[a,b]=q.v[v];
+    $('s1t').textContent=q.e[e];
+    $('bm').setAttribute('transform',`rotate(${d*3.2} 320 92)`);
+    const box=(x,n,c,t)=>{const s=30+n*10;return `<path d="M${x-s/2} ${88-s}h${s}v${s}h${-s}z" fill="${c}"/><text x="${x}" y="124" text-anchor="middle">${t}</text>`};
+    $('wl').innerHTML=box(140,e,'#b87900','根拠');$('wr').innerHTML=box(500,v,'#1c4fd6','言い方');
+    $('ss').replaceChildren(...(a?[el('mark',{className:'b'},a.trim()),' ']:[]),b);
+    let m;
+    if(!k&&v===4)m='prove は、どの根拠でも言いすぎです。実験をいくら重ねても、例外がないことまでは示せません。';
+    else if(!k&&e===4&&v===3)m='つり合いました。複数の方法で確かめたなら、show と言えます。';
+    else if(d===0)m='つり合いました。聞き手は、言われた強さのまま受け取れます。';
+    else if(d>=2)m='言いすぎです。「本当に?」と根拠を聞かれたら、答えに困ります。';
+    else if(d===1)m='少し強めです。根拠を一緒に言えば通ります。';
+    else if(d===-1)m='少し控えめです。慎重な人に聞こえます。';
+    else m='弱すぎます。確かなことまで、あやふやに聞こえます。';
+    $('sm').textContent=m;
+    $('s1').setAttribute('aria-valuetext',q.e[e]);$('s2').setAttribute('aria-valuetext',a+b);
+  }
+  $('s1').oninput=$('s2').oninput=draw;
+  pick($('sb'),S.map(s=>s.name),0,i=>{k=i;draw()});
+}
+
+/* 4. 頼み方 */
+{
+  const A=[
+    ['','なし(命令)','ない。従うか、逆らうか'],
+    ['Can you ','質問にする','「できない」と答えられる'],
+    ['Could you ','過去形にする','仮の話なので、断っても角が立ちにくい'],
+    ['Would it be possible to ','主語から相手を外す','「事情があって無理」と言える'],
+    ['I was wondering if you could ','自分の考えごとにする','質問ですらない。聞き流すこともできる'],
+  ];
+  const C=[
+    {n:'友人に、塩を取ってもらう',v:'pass me the salt',v3:'get the salt',lo:1,hi:2},
+    {n:'同僚に、資料を送ってもらう',v:'send me the file',v3:'get the file',lo:1,hi:3},
+    {n:'取引先に、締め切りを延ばしてもらう',v:'extend the deadline',lo:3,hi:4},
+    {n:'よく知らない教授に、原稿を読んでもらう',v:'read my draft',v3:'get your comments on my draft',lo:3,hi:4},
+  ];
+  let c=0;
+  function draw(){
+    const q=C[c],i=+$('a1').value,a=A[i],s=i===3?q.v3||q.v:i?q.v:q.v[0].toUpperCase()+q.v.slice(1);
+    $('as').replaceChildren(...(a[0]?[el('mark',{className:'b'},a[0].trim()),' ']:[]),s+(i&&i<4?'?':'.'));
+    $('ap').textContent=a[1];$('ae').textContent=a[2];
+    $('am').textContent=i<q.lo?(i?'この相手と頼みごとには、近すぎます。断りにくく、押しつけに聞こえます。':'命令に聞こえます。Please を付けても、断れない形なのは変わりません。')
+      :i>q.hi?'この相手と頼みごとには、遠すぎます。小さな頼みなのに身構えさせます。'
+      :'ちょうどよい遠さです。'+(q.lo>2?'負担が大きいので、理由も一言添えるとさらに頼みやすくなります。':'');
+    $('a1').setAttribute('aria-valuetext',a[1]);
+  }
+  $('a1').oninput=draw;
+  pick($('ab'),C.map(x=>x.n),0,i=>{c=i;draw()});
+}
+{
+  const M=[['Yes.','「はい、気にします」になり、座らないでほしいと伝わります。笑顔なら察してもらえることもありますが、危ない答えです。'],['No, go ahead.','正解。「気にしません、どうぞ」。go ahead まで言えば、No の誤解も起きません。'],['Sure.','会話ではよく使われ、「どうぞ」と通じます。mind の質問への答えとしては理屈に合わないので、No, go ahead. のほうが確実です。']];
+  $('mb').replaceChildren(...M.map(([t,m],i)=>{const b=el('button',{textContent:t});b.onclick=()=>{for(const x of $('mb').children)x.setAttribute('aria-pressed',x===b);$('mm').textContent=m;$('mm').className='say'+(i===1?' ok':i?'':' ng')};return b}));
+  $('mm').textContent='mind は「気にする、いやだと思う」です。';
+}
+
+/* 5. 意味のずれ */
+{
+  const G=[
+    ['I {can\'t help} laughing.',['つい笑ってしまう','笑うのを手伝えない','笑っても助けにならない'],'help には「避ける」という意味があります。「笑うのを避けられない」で「つい笑ってしまう」です。'],
+    ['Let\'s {take this offline}.',['この件は、会議の外で話しましょう','ネットの接続を切りましょう','紙の資料に変えましょう'],'会議という「つながった場」から外す、というたとえです。対面の会議でも使います。'],
+    ['I\'m {willing to} help.',['手伝ってもかまわない','手伝うのが楽しみだ','手伝うつもりだった'],'will は「意志」です。断らないという意志を示すだけで、うれしいとは言っていません。うれしさを伝えるなら I\'d be happy to help.'],
+    ['Are we {on the same page}?',['認識は合っていますか','同じ意見ですか','資料は全員にありますか'],'全員が本の同じページを見ている絵です。そろえるのは理解で、賛成かどうかは別の話です。'],
+    ['{I\'m supposed to} be on a diet.',['ダイエット中のはずなんだけどね','ダイエット中だと思われている','ダイエットしたいと思っている'],'suppose の「思う」から、「そう思われている=そうする決まりだ」に変わりました。決まりだけを言うので、守れていない含みが出ます。'],
+    ['Are you {down for} coffee?',['コーヒー、行かない?','コーヒーで落ち込んだの?','コーヒーは少なめがいい?'],'「下」や「落ち込む」の意味からは出てきません。be down for で「~に乗り気だ」という、くだけた言い方です。乗るなら I\'m down. と返します。'],
+  ];
+  let n=0,right=0;
+  function load(){
+    const [s,o]=G[n];
+    $('gn').textContent=`${n+1} / ${G.length} 問目`;$('go').textContent=n?`${right}問正解`:'';
+    $('gs').replaceChildren(...mark(s));$('gm').textContent='';$('gm').hidden=true;$('gx').hidden=true;
+    $('gc').replaceChildren(...shuffle(o).map(t=>el('button',{textContent:t,onclick:e=>answer(t,e.currentTarget)})));
+  }
+  function answer(t,b){
+    const [,o,why]=G[n],ok=t===o[0];if(ok)right++;
+    for(const c of $('gc').children){c.disabled=true;if(c.textContent===o[0])c.className='ok'}
+    if(!ok)b.className='ng';
+    $('gm').hidden=false;$('gm').textContent=(ok?'正解。':'')+why;$('go').textContent=`${right}問正解`;
+    $('gnext').textContent=n<G.length-1?'次の問題':'最初から';$('gx').hidden=false;$('gnext').focus({preventScroll:true});
+  }
+  $('gnext').onclick=()=>{n=(n+1)%G.length;if(!n)right=0;load()};
+  load();
+}
+
+/* 6. 会話。o の g: 2=よく合う 1=通じるが惜しい 0=外れる。先頭が会話の続きに使われる */
+{
+  const T=[
+    {n:'友人の誘いを断る',t:[
+      {y:['There\'s a party tonight. Are you down?','今夜パーティーがあるんだけど、来る?'],q:'疲れているので、今夜は行きたくない。',o:[
+        ['{I don\'t feel like} going out tonight.','今夜は出かける気分じゃないな。',2,'今夜の気分だけを言っています。友人もパーティーも否定していません。'],
+        ['I don\'t want to go.','行きたくない。',1,'通じますが、誘いそのものを突き返したように響きます。'],
+        ['{I can\'t stand} parties.','パーティーは大嫌い。',0,'嫌悪が強すぎます。次から誘われなくなります。']]},
+      {y:['Oh, are you mad at me?','え、怒ってる?'],q:'誤解を消したい。',o:[
+        ['{It\'s not like} I\'m mad. I\'m just {kind of} tired.','怒ってるわけじゃないよ。ちょっと疲れてるだけ。',2,'誤解を消してから、本当の理由を続けています。kind of で重さも減らしています。'],
+        ['No.','違う。',1,'答えにはなりますが、短すぎて本当に怒っているように聞こえます。'],
+        ['{Just because} I\'m tired {doesn\'t mean} I\'m mad.','疲れてるからって、怒ってるとは限らない。',0,'相手の決めつけを正す言い方なので、かえって怒って聞こえます。']]},
+      {y:['Got it. Get some rest!','わかった。ゆっくり休んで!'],q:'別の日に会いたいと伝える。',o:[
+        ['Thanks! {How about} we get dinner on Friday?','ありがとう! 金曜にご飯はどう?',2,'日を決めて誘い直すと、断ったのが今夜だけだと伝わります。'],
+        ['{Let me know when} you\'re free.','空いているときを教えて。',1,'感じは良いですが、相手任せなので社交辞令にも聞こえます。'],
+        ['{I\'m willing to} meet on Friday.','金曜なら会ってもかまわない。',0,'「会ってあげてもいい」と聞こえます。willing は負担を引き受けるときの語です。']]}]},
+    {n:'会議で反対する',t:[
+      {y:['I think we should launch in March.','3月に公開すべきだと思います。'],q:'3月は早すぎると思う。相手は取引先。',o:[
+        ['{I see your point, but} we need more time for testing.','おっしゃることはわかりますが、試験にもっと時間が必要です。',2,'受け止めてから、理由で反対しています。'],
+        ['{I\'m not entirely sure, but} maybe March is early.','確かではありませんが、3月は早いかもしれません。',1,'角は立ちませんが、反対していることが伝わりません。'],
+        ['That\'s wrong. March is too early.','それは間違いです。3月は早すぎます。',0,'案ではなく、相手の判断力を否定したように聞こえます。']]},
+      {y:['OK. So what do you suggest?','なるほど。では、どうしますか?'],q:'4月に延ばす案を出す。',o:[
+        ['{What if we} moved it to April?','4月にずらしたらどうでしょう?',2,'仮の話として出しています。moved と過去形なので、相手も直しやすくなります。'],
+        ['{Would it be possible to} move it to April?','4月にずらすことは可能でしょうか?',1,'丁寧ですが、これは提案ではなくお願いです。案を聞かれた場面では、少し弱く響きます。'],
+        ['{Make sure} we move it to April.','必ず4月にずらしてください。',0,'提案ではなく指示になっています。']]},
+      {y:['April could work. Can your team finish by then?','4月ならいけそうです。それまでに終わりますか?'],q:'すぐには答えられない。',o:[
+        ['Let me check and {I\'ll get back to you} by tomorrow.','確認して、明日までにご連絡します。',2,'いつ答えるかを約束しています。'],
+        ['{I\'ll get back to you.}','折り返しご連絡します。',1,'期限がないので、断りの前触れにも聞こえます。'],
+        ['{I\'d say} yes.','たぶん大丈夫かな。',0,'見積もりの言い方です。相手は約束と受け取るかもしれません。']]}]},
+    {n:'学会で質問に答える',t:[
+      {y:['Did you consider the effect of age on the... um, second group?','年齢の影響は考えましたか。その、2番目の群で。'],q:'質問の意味に、少し自信がない。',o:[
+        ['{If I understand your question correctly,} you\'re asking about age in the control group?','ご質問は、対照群の年齢についてということでしょうか。',2,'自分の理解を言って確かめています。違っていれば、相手がすぐ直せます。'],
+        ['{Could you repeat the question}, please?','もう一度質問をお願いできますか?',1,'問題ありません。ただ、同じ言葉がもう一度来るだけかもしれません。'],
+        ['What do you mean?','どういう意味ですか?',0,'言い方によっては、質問がおかしいと責めているように聞こえます。']]},
+      {y:['Yes, exactly.','はい、そのとおりです。'],q:'その分析は、まだしていない。',o:[
+        ['{We haven\'t looked into} that {yet}, but we have the age data.','まだ調べていませんが、年齢のデータはあります。',2,'していないことを認め、できる見通しまで示しています。'],
+        ['{That\'s beyond the scope of} this study.','それは本研究の範囲を超えています。',1,'正しい答えですが、これだけだと話を打ち切ったように聞こえます。'],
+        ['I don\'t know.','わかりません。',0,'正直ですが、調べていないのか、考えていないのかがわかりません。']]},
+      {y:['Do you expect a difference?','差は出ると思いますか?'],q:'小さな差が出ると思うが、根拠は弱い。',o:[
+        ['{I\'m not entirely sure, but} I\'d expect a small one.','確かではありませんが、小さな差は出ると思います。',2,'根拠の弱さを示しながら、考えははっきり言っています。'],
+        ['{One possible explanation is that} there is a small difference.','考えられる説明の1つは、小さな差があることです。',1,'これは、すでに出た結果を説明する言い方です。予想には合いません。'],
+        ['{Our results suggest that} there is a difference.','結果から、差があると考えられます。',0,'まだ調べていないので、「結果」がありません。']]}]},
+  ];
+  const G=['× 外れる','△ 通じるが惜しい','○ よく合う'];
+  let k=0,i=0;
+  const line=(me,en,ja)=>el('li',{className:me?'me':''},el('b',{lang:'en'},...mark(en)),el('small',{},ja));
+  function start(){i=0;$('tl').replaceChildren();turn()}
+  function turn(){
+    const q=T[k].t[i];
+    $('tl').append(line(0,...q.y));
+    $('tq').textContent=q.q;$('tx').hidden=true;
+    $('tc').replaceChildren(...shuffle(q.o).map(o=>{const b=el('button',{},el('span',{lang:'en'},plain(o[0])),el('small',{},o[1]));b._o=o;b.onclick=()=>answer(b);return b}));
+  }
+  function answer(b){
+    for(const c of $('tc').children){const o=c._o;c.disabled=true;c.className=o[2]===2?'ok':c===b&&!o[2]?'ng':'';c.append(el('small',{},el('b',{},G[o[2]]+'。'),o[3]))}
+    $('tnext').textContent=i<T[k].t.length-1?'「○」の返事で続ける':'この会話を最初から';$('tx').hidden=false;$('tnext').focus({preventScroll:true});
+  }
+  $('tnext').onclick=()=>{const q=T[k].t[i];if(++i>=T[k].t.length){start();return}$('tl').append(line(1,q.o[0][0],q.o[0][1]));turn()};
+  pick($('tb'),T.map(t=>t.n),0,x=>{k=x;start()});
+}
+
+/* 7. 練習 */
+const Store={
+  key:'manabu-chunks',data:{},
+  load(){try{const d=JSON.parse(localStorage.getItem(this.key));if(d&&typeof d==='object'&&!Array.isArray(d))this.data=d}catch{}},
+  save(){try{localStorage.setItem(this.key,JSON.stringify(this.data))}catch{}},
+};
+Store.load();
+{
+  const DAY=864e5,WAIT=[0,1,3,7,16],SIZE=10;
+  const PAIR=[[1,214,208,206],[4,5],[13,29],[17,111],[16,25],[106,107,219,102],[31,33,36],[30,210],[19,120],[10,9],[101,203]]; // 意味が近く、4択に並べない組
+  let queue=[],total=0,done=0,good=0,mode='say',again=new Set();
+  const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+  const rec=c=>{const r=Store.data[c.id];return r&&Number.isFinite(r.b)&&Number.isFinite(r.d)?r:null};
+  const pool=()=>CHUNKS.filter(c=>(!$('qs').value||c.s===$('qs').value)&&(!$('qf').value||c.f===$('qf').value));
+  const due=c=>{const r=rec(c);return r&&r.d<=today()};
+  for(const k in FN)$('qf').append(el('option',{value:k,textContent:FN[k]}));
+  function start(){
+    const p=pool(),d=shuffle(p.filter(due)).sort((a,b)=>rec(a).b-rec(b).b),fresh=shuffle(p.filter(c=>!rec(c))),rest=shuffle(p.filter(c=>rec(c)&&!due(c)));
+    queue=[...d,...fresh,...rest].slice(0,SIZE);total=queue.length;done=good=0;again=new Set();mode=$('qk').value;
+    total?ask():$('play').replaceChildren(el('p',{className:'say',style:'border:0'},'この組み合わせに合うものがありません。場面か、はたらきを変えてください。'));
+    record();
+  }
+  function grade(c,ok){
+    if(!again.has(c.id)){
+      const r=rec(c),b=ok?Math.min(WAIT.length-1,(r?r.b:0)+(!r||due(c)?1:0)):0;
+      // 予定日より前に言えたときは、次の日を変えない
+      if(!ok||!r||due(c)){const d=new Date(today());d.setDate(d.getDate()+WAIT[b]);Store.data[c.id]={b,d:d.getTime()};Store.save()}
+      done++;if(ok)good++;else again.add(c.id);
+    }
+    if(!ok)queue.push(c);
+    record();
+  }
+  const head=c=>el('div',{className:'top'},el('span',{},`${SC[c.s]} / ${FN[c.f]}`),el('span',{},again.has(c.id)?'もう一度':`${done+1} / ${total}`));
+  // 1つ目の例文を基本にし、慣れたら別の例文も出す
+  const example=c=>c.x[rec(c)&&rec(c).b>=2?Math.floor(Math.random()*3):0];
+  function show(c,x,extra){
+    return [el('p',{className:'en',lang:'en',style:'padding-top:6px'},...mark(x[0])),el('p',{className:'say'},el('span',{lang:'en'},c.p),el('br'),`${c.m}。${c.n}`),el('div',{className:'row'},el('div',{className:'btns'},...extra,...Voice.btn(x[0])))];
+  }
+  function ask(){
+    if(!queue.length)return finish();
+    const c=queue.shift();mode==='say'?say(c):choose(c);
+  }
+  function say(c){
+    const x=example(c),body=el('div'),hint=el('p',{className:'say',lang:'en',hidden:true});
+    const open=el('button',{textContent:'答えを開く'}),h=el('button',{textContent:'頭文字を見る'});
+    h.onclick=()=>{hint.textContent=plain(x[0]).replace(/[A-Za-z’']+/g,w=>w[0]+'_'.repeat(Math.max(0,w.length-1)).replace(/_/g,'·'));hint.hidden=false;h.disabled=true};
+    open.onclick=()=>{
+      const yes=el('button',{textContent:'言えた'}),no=el('button',{textContent:'言えなかった'});
+      yes.onclick=()=>{grade(c,true);ask()};no.onclick=()=>{grade(c,false);ask()};
+      body.replaceChildren(...show(c,x,[yes,no]));yes.focus({preventScroll:true});
+    };
+    body.append(hint,el('div',{className:'row'},el('div',{className:'btns'},open,h)));
+    $('play').replaceChildren(head(c),el('p',{className:'en'},x[1]),body);
+  }
+  function choose(c){
+    const x=c.x[0],near=new Set([c.id,...PAIR.filter(p=>p.includes(c.id)).flat()]);
+    const ok=CHUNKS.filter(d=>!near.has(d.id)&&d.f!==c.f),fix=c.t[0]==='fix';
+    // 形だけでは決まらないように、同じ形が続くものを優先する
+    const same=shuffle(ok.filter(d=>fix?d.t[0]==='fix':d.t.some(t=>c.t.includes(t)))),other=shuffle(ok.filter(d=>!same.includes(d)));
+    const list=shuffle([c,...[...same,...other].slice(0,3)]),foot=el('div');
+    const bs=list.map(d=>{const b=el('button',{},el('span',{lang:'en'},d.p));b.onclick=()=>{
+      const right=d===c;
+      bs.forEach((e,i)=>{e.disabled=true;if(list[i]===c)e.className='ok';e.append(el('small',{},list[i].m))});if(!right)b.className='ng';
+      grade(c,right);
+      const next=el('button',{textContent:queue.length?'次へ':'結果を見る',onclick:ask});
+      foot.replaceChildren(...show(c,x,[next]));next.focus({preventScroll:true});
+    };return b});
+    $('play').replaceChildren(head(c),el('p',{className:'en',lang:'en',style:'padding-bottom:6px'},...mark(x[0],true)),el('p',{style:'padding:0 18px'},x[1]),el('div',{className:'ch two'},...bs),foot);
+  }
+  function finish(){
+    const more=pool().some(c=>due(c)||!rec(c));
+    $('play').replaceChildren(el('p',{className:'en'},`${total}個のうち ${good}個は、1回目で${mode==='say'?'言えました':'選べました'}。`),
+      el('p',{className:'say'},more?'言えなかったものは、次の回で先に出ます。':'今日のぶんは終わりです。続けると、まだ予定日ではないものを復習します。'),
+      el('div',{className:'row'},el('button',{textContent:'次の10個',onclick:start})));
+  }
+  function record(){
+    const seen=CHUNKS.filter(rec),d=CHUNKS.filter(due).length,firm=seen.filter(c=>rec(c).b>=3).length;
+    if(!seen.length){$('record').replaceChildren();return}
+    $('record').replaceChildren(el('h3',{},'これまでの記録'),el('div',{className:'bar'},el('i',{style:`width:${firm/CHUNKS.length*100}%`})),
+      el('p',{},`80個のうち ${seen.length}個に挑戦し、${firm}個は間をあけて3回続けて言えました。今日、復習の日が来ているのは ${d}個です。`),
+      el('p',{},el('button',{textContent:'記録を消す',onclick:()=>{if(confirm('学習の記録をすべて消しますか?')){Store.data={};Store.save();start()}}})));
+  }
+  for(const id of ['qk','qs','qf'])$(id).onchange=start;
+  start();
+}
+
+/* 8. 一覧 */
+{
+  const keys=['',...Object.keys(FN)];let f='';
+  function draw(){
+    const q=$('lq').value.trim().toLowerCase().replace(/[’‘]/g,"'");
+    const list=CHUNKS.filter(c=>(!f||c.f===f)&&(!q||[c.p,c.m,c.n,...c.x.flat().map(plain)].join(' ').toLowerCase().includes(q)));
+    $('lc').textContent=list.length?`${list.length}個。押すと例文が開きます。`:'見つかりません。別の言葉で探すか、「全部」を選んでください。';
+    $('ll').replaceChildren(...list.map(c=>{
+      const d=el('details',{},el('summary',{},el('b',{lang:'en'},c.p),c.m));
+      d.addEventListener('toggle',()=>{
+        if(!d.open||d.childElementCount>1)return;
+        d.append(el('div',{className:'in'},el('p',{},c.n),el('p',{className:'note'},`${SC[c.s]} / ${FN[c.f]} / うしろの形: ${c.t.map(t=>FORM[t]).join('、')}`),
+          ...c.x.map(x=>el('div',{className:'ex'},el('div',{},el('span',{lang:'en'},...mark(x[0])),el('span',{className:'note'},x[1])),...Voice.btn(x[0])))));
+      });
+      return d;
+    }));
+  }
+  $('lq').oninput=draw;
+  pick($('lf'),keys.map(k=>k?`${FN[k]}(${CHUNKS.filter(c=>c.f===k).length})`:'全部'),0,i=>{f=keys[i];draw()});
+}
+</script>
+</body>
+</html>

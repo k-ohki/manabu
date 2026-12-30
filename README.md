@@ -12,6 +12,7 @@
 - `symmetry/` … 結晶の対称性(ノイマンの原理とキュリーの原理)
 - `toeic-part5/` … TOEIC Part 5(短文穴埋め)。問題は `questions.js` に追加する
 - `distillation/` … AIの蒸留攻撃を英語で読む(英語教材)
+- `chunks/` … 英語はかたまりで話す(決まった言い回し80個)。表現は `chunks.js` に追加する
 
 ## 教材を増やすとき
 
