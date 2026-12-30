@@ -4,6 +4,7 @@
 
 - `index.html` … 教材を選ぶメニュー
 - `josephson/` … ジョセフソン電流
+- `spin-statistics/` … スピンと統計
 - `microwave/` … マイクロ波を基板で学ぶ
 
 ## 教材を増やすとき
