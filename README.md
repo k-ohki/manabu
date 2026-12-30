@@ -10,6 +10,7 @@
 - `s-parameter/` … Sパラメータ
 - `microwave/` … マイクロ波を基板で学ぶ
 - `symmetry/` … 結晶の対称性(ノイマンの原理とキュリーの原理)
+- `toeic-part5/` … TOEIC Part 5(短文穴埋め)。問題は `questions.js` に追加する
 
 ## 教材を増やすとき
 
