@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIの蒸留攻撃を英語で読む | manabu</title>
+<meta name="description" content="AIの蒸留攻撃についての英文を、図を動かしながら読む英語教材。英文に触れると、すぐ下に日本語が出る">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.3;font-weight:900;text-wrap:balance}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.12;margin:1.2rem 0 1rem}
+h2{font-size:clamp(1.6rem,4.6vw,2.4rem);margin:0 0 1rem}
+h3{font-size:1.25rem;margin:2.2rem 0 .5rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.note{color:var(--sub);font-size:.95rem}
+
+/* 英文: 触れると直下に日本語 */
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);margin-top:14px}
+.tools .w{display:flex;flex-wrap:wrap;gap:8px;padding-top:9px;padding-bottom:9px}
+.eng{max-width:43em;margin:0 0 1.4rem}
+.s{display:block;width:calc(100% + 24px);padding:5px 12px;margin:0 -12px;border:0;background:none;text-align:left;font-size:1.2rem;line-height:1.65;-webkit-tap-highlight-color:transparent}
+.s:hover{background:#d8e2e7}
+.s[aria-expanded=true]{background:var(--Lbg)}
+h1 .s,h2 .s,h3 .s{font-size:inherit;line-height:inherit;font-weight:inherit;text-wrap:balance}
+.s u{text-decoration:underline dotted 2px var(--sub);text-underline-offset:.24em}
+.s i{display:none;font-style:normal;color:var(--F);font-weight:700}
+.slash .s i{display:inline}
+.ja{margin:0 -12px 12px;padding:10px 12px 12px;background:var(--panel);font:400 1rem/1.8 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+.ja p{margin:0;max-width:none}
+.ja dl{display:flex;flex-wrap:wrap;gap:2px 22px;margin:6px 0 0;font-size:.95rem}
+.ja dl div{display:flex;gap:.5em}.ja dt{font-weight:700;color:var(--L)}.ja dd{margin:0}
+.ja .hear{margin-top:8px}
+
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent}
+.b:hover,.b[aria-pressed=true]{background:var(--ink);color:#fff}
+.b:disabled{opacity:.4;cursor:default;background:transparent;color:inherit}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read.r2{grid-template-columns:1fr 1fr}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:9px 18px;border-top:1px solid var(--line);min-height:4.4em}
+.say .s{font-size:1.1rem;font-weight:700}.say .ja{margin-bottom:4px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px;font-weight:700;line-height:1.5}
+.quote{padding:12px 18px;border-bottom:2px solid var(--ink)}
+.quote .s{font-weight:700}.quote .ja{margin-bottom:0;background:#fff}
+
+.camp{display:block;width:100%;border:0;background:none;text-align:left;padding:12px 18px}
+.camp+.camp{border-top:1px solid var(--line)}
+.camp:hover{background:#eaf0f3}.camp[aria-selected=true]{background:var(--Lbg)}
+.camp span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:700;line-height:1.5}
+.camp em{display:block;height:20px;margin-top:4px;min-width:3px;background:var(--L)}
+.detail{border-top:2px solid var(--ink);padding:14px 18px 4px}
+.detail .eng{margin-bottom:.6rem}
+[data-n]{cursor:pointer}
+[data-n]:hover circle{stroke:var(--F);stroke-width:4}
+
+.q{padding:16px 18px}.q+.q{border-top:2px solid var(--ink)}
+.q .en{font-size:1.2rem;font-weight:700;line-height:1.6;margin:0 0 .6rem}
+.opts{display:grid;gap:8px}.opts.c2{grid-template-columns:1fr 1fr}
+.o{padding:9px 14px;border:2px solid var(--line);background:#fff;text-align:left;font-size:1.05rem;line-height:1.5}
+.o:hover:enabled{border-color:var(--ink)}.o:disabled{cursor:default;color:var(--sub)}
+.o.ok{border-color:var(--L);background:var(--Lbg);color:var(--ink);font-weight:700}
+.o.ng{border-color:var(--F);color:var(--F)}
+.why{margin:.7rem 0 0;max-width:none}
+.blank{display:inline-block;min-width:5em;border-bottom:3px solid var(--F);line-height:1.2;text-align:center;color:var(--F)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.lab svg text{font-size:24px}.stack{grid-template-columns:1fr}.stack>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.15rem}.cap{padding:8px 10px;font-size:.95rem}
+.tools .b{font-size:.88rem;padding:7px 10px}
+}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<div class="tools"><div class="w">
+<button class="b" id="tSlash" aria-pressed="false">意味の切れ目に / を入れる</button>
+<button class="b" id="tAll" aria-pressed="false">日本語をすべて表示</button>
+</div></div>
+<main class="w">
+
+<header>
+<h1 data-h="One prompt looks normal. Ten thousand don’t.|1通なら普通に見える。1万通なら、そうは見えない。"></h1>
+<p>AIの「蒸留攻撃」を、英語で読みながら図を動かして理解します。<b>英文に触れると、すぐ下に日本語と語句が出ます。</b>まず英語だけで読み、詰まった文だけ開いてください。</p>
+<div class="eng" data-t="intro"></div>
+<div class="lab">
+<div class="quote" id="hq"></div>
+<div class="two">
+<div><div class="cap" style="color:var(--L)">グループA</div><svg id="hA" viewBox="0 0 320 240" role="img" aria-label="グループAの質問の分布。数が増えると全体に散らばる"></svg></div>
+<div><div class="cap" style="color:var(--Rt)">グループB</div><svg id="hB" viewBox="0 0 320 240" role="img" aria-label="グループBの質問の分布。数が増えると2か所に固まる"></svg></div>
+</div>
+<div class="ctl"><label>見る質問の数<input type="range" id="hn" min="0" max="100" value="0"><output id="hno"></output></label></div>
+<div class="read r2"><div><span>A: 最も混んだ1マスの割合</span><strong id="hAr"></strong></div><div><span>B: 最も混んだ1マスの割合</span><strong id="hBr"></strong></div></div>
+<div class="say" id="hs"></div>
+</div>
+<p class="note">点1つが質問1通です。近い点ほど内容が似ています。AとBの1通目は、上に書いた同じ文です。</p>
+</header>
+
+<section id="what">
+<h2 data-h="Learning from someone else’s answers|他人の答えから学ぶ"></h2>
+<div class="eng" data-t="what"></div>
+<p>下の左が教師、右が生徒です。生徒は教師の中身を見られません。質問した点の答えだけを集め、それ以外の場所は<b>一番近い質問の答え</b>をまねます。質問を増やしてみてください。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap">教師(強い側)</div><svg id="dT" viewBox="0 0 320 320" role="img" aria-label="教師の答えの地図。青、黄、そして答えを断る斜線の領域がある"></svg></div>
+<div><div class="cap">生徒(まねる側)</div><svg id="dS" viewBox="0 0 320 320" role="img" aria-label="生徒の答えの地図。質問が増えると教師に似てくる"></svg></div>
+</div>
+<div class="ctl">
+<label>質問した数<input type="range" id="dn" min="0" max="300" value="6"><output id="dno"></output></label>
+<div class="btns"><button class="b" id="dk" aria-pressed="false">「お断りします」という返事を捨てて学ぶ</button></div>
+</div>
+<div class="read r2"><div><span>教師と同じ答えになる割合</span><strong id="dm"></strong></div><div><span>危険な質問を断る割合</span><strong id="dr"></strong></div></div>
+<div class="say" id="ds"></div>
+</div>
+<h3 data-h="Skills copy. Limits may not.|能力は写る。歯止めは写らないことがある。"></h3>
+<div class="eng" data-t="safe"></div>
+</section>
+
+<section id="three">
+<h2 data-h="Three campaigns, 16 million exchanges|3つの作戦、1,600万回のやり取り"></h2>
+<div class="eng" data-t="three"></div>
+<p>会社を選ぶと、何が起きたとされているかを読めます。棒の長さは、やり取りの回数です。</p>
+<div class="lab">
+<div role="tablist" aria-label="会社" id="camps"></div>
+<div class="detail" role="tabpanel" id="cd" aria-live="polite"></div>
+</div>
+<p class="note">1,600万回を24,000アカウントで割ると、1アカウントあたり平均で約670回です。1つずつ見ると、極端に多いとは言えない数になります。</p>
+</section>
+
+<section id="hydra">
+<h2 data-h="Cut off one head, and another grows|頭を1つ切ると、別の頭が生える"></h2>
+<div class="eng" data-t="hydra"></div>
+<p>あなたは運営側です。48個のアカウントに、不正なものと普通の利用者が混ざっています。怪しいと思う丸に触れて、止めてみてください。</p>
+<div class="lab">
+<svg id="hy" viewBox="0 0 640 330" role="group" aria-label="48個のアカウント。触れると停止する"></svg>
+<div class="ctl"><div class="btns"><button class="b" id="y1">どれか1つ止める</button><button class="b" id="y2" aria-pressed="false">支払い方法を線でつなぐ</button><button class="b" id="y3" disabled>つながった束を全部止める</button><button class="b" id="y0">最初から</button></div></div>
+<div class="read"><div><span>止めた回数</span><strong id="yb"></strong></div><div><span>動いている不正</span><strong id="yf"></strong></div><div><span>巻き込んだ普通の人</span><strong id="yo"></strong></div></div>
+<div class="say" id="ys"></div>
+</div>
+</section>
+
+<section id="defense">
+<h2 data-h="Many weak clues, one strong defense|弱い手がかりを束ねて、強い守りにする"></h2>
+<div class="eng" data-t="defense"></div>
+</section>
+
+<section id="argue">
+<h2 data-h="Read the argument, not just the facts|事実だけでなく、主張を読む"></h2>
+<div class="eng" data-t="argue"></div>
+<h3>この話を、どこまで信じてよいか</h3>
+<p>元の発表を書いたのは、被害を訴えているAnthropic自身です。回数や、どの会社が行ったかという判断も、同社の説明によるものです。</p>
+<ul>
+<li>発表当日、TechCrunchは3社に取材を申し込みましたが、記事に回答は載っていません。</li>
+<li>2026年7月、米政府高官は別の件で、Moonshotが新モデルKimi K3をClaudeから蒸留したと主張しました。同社の幹部は<b>否定</b>し、自社の設計による成果だと述べました。研究者からも、蒸留だけでは性能を説明できないという疑問が出ました。</li>
+<li>2026年9月、Anthropicは続報を出し、5つの作戦で合計2億回近いやり取りがあったと主張しました。</li>
+<li>AIが他人の著作物で学ぶことは認め、AIの出力で学ぶことは攻撃と呼ぶのは矛盾だ、という批判もあります。</li>
+</ul>
+<p>英文では、<b>says, argues, warns, accuses</b> のような動詞が「これは誰かの主張だ」という目印です。上の英文でも、事実と主張を分けて読んでみてください。</p>
+</section>
+
+<section id="check">
+<h2 data-h="Did you get it?|理解できましたか"></h2>
+<p>英語の質問に答えてください。選ぶと、すぐに理由が出ます。</p>
+<div class="lab" id="quiz"></div>
+</section>
+
+<section id="words">
+<h2 data-h="Put the word back|単語を元の場所に戻す"></h2>
+<p>本文に出た文から、語句を1つ抜きました。日本語をヒントに選んでください。間違えた文は、最後にもう一度出ます。</p>
+<div class="lab" id="cloze"></div>
+</section>
+
+<section id="next">
+<h2 data-h="Now try the original|次は原文に挑戦"></h2>
+<p>この教材の英文は、発表の要点をもとに<b>書き下ろしたもの</b>です。原文はもっと硬い文章ですが、内容はもうわかっているので読めるはずです。先に、原文に出る難しい語だけ確認しておきましょう。</p>
+<div class="scroll"><table>
+<thead><tr><th>原文の語</th><th>意味</th><th>やさしく言うと</th></tr></thead>
+<tbody lang="en" id="hard"></tbody></table></div>
+<p style="margin-top:1.4rem"><a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks"><b lang="en">Detecting and preventing distillation attacks</b>(Anthropic、2026年2月23日)を読む</a></p>
+<h3>この教材が省いていること</h3>
+<p>図はどれも、考え方を示す小さな模型です。点の分布とアカウントの数は作りもので、実際の記録ではありません。生徒の図は「一番近い答えをまねる」だけの単純な計算です。本物の蒸留は、大量の答えでモデル全体を訓練し直します。</p>
+<p>支払い方法は手がかりの一例です。発表では、IPアドレス、通信の付随情報、他社からの情報なども組み合わせています。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://techcrunch.com/2026/02/23/anthropic-accuses-chinese-ai-labs-of-mining-claude-as-us-debates-ai-chip-exports/">発表当日の報道(TechCrunch、2026年2月)</a></li>
+<li><a href="https://www.implicator.ai/moonshot-denies-distilling-fable-and-credits-k3-gains-to-its-own-architecture/">Moonshotの否定(Implicator、2026年7月)</a></li>
+<li><a href="https://techcrunch.com/2026/07/23/experts-say-exploiting-anthropics-fable-isnt-how-kimi-k3-got-so-good">研究者の疑問(TechCrunch、2026年7月)</a></li>
+<li><a href="https://techcrunch.com/2026/09/10/anthropic-details-distillation-campaigns-from-alibaba-moonshot-ai-and-deepseek/">続報の報道(TechCrunch、2026年9月)</a></li>
+<li><a href="https://www.lawfaremedia.org/article/the-ai-model-distillation-paradox">蒸留批判の矛盾を論じた記事(Lawfare、2026年10月)</a></li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script id="text">
+// 1文 = [英文, 日本語]。 / は意味の切れ目、[語句|品詞|意味] は注をつける語句
+// 品詞: v=動詞の原形 d=過去形・過去分詞 n=名詞 a=形容詞 x=練習問題に出さない
+const T={
+intro:[
+['Imagine / that you run an AI service.','あなたがAIサービスを運営していると想像してください。'],
+['A stranger asks it / to analyze some data / and explain every step.','見知らぬ人が、データを分析して手順をすべて説明するよう頼んできます。'],
+['Nothing about that request / looks [suspicious|a|怪しい].','その依頼に、怪しいところは何もありません。'],
+['Now imagine / the same kind of request / arriving ten thousand times / from hundreds of accounts.','今度は、同じような依頼が、数百のアカウントから1万回届くと想像してください。'],
+['The words have not changed, / but the pattern [gives the sender away|x|送り主の正体を明かす].','言葉は変わっていません。しかし、パターンが送り主の正体を明かします。']],
+what:[
+['[Distillation|n|蒸留] means / training a weaker model / on the answers of a stronger one.','蒸留とは、弱いモデルを、より強いモデルの答えを使って訓練することです。'],
+['The student never sees / the inside of the teacher.','生徒が教師の中身を見ることはありません。'],
+['It only collects questions and answers, / and learns to [imitate|v|まねる] them.','質問と答えを集め、それをまねることを学ぶだけです。'],
+['This is a normal, [legitimate|a|正当な] technique: / AI companies use it / to make cheaper versions of their own models.','これは普通の、正当な技術です。AI企業は、自社モデルの安価な版を作るために使っています。'],
+['It becomes a problem / when a [competitor|n|競争相手] copies someone else’s model / without permission.','問題になるのは、競争相手が他社のモデルを無断で写すときです。'],
+['The copier can skip / most of the time and money / that the original work [required|d|必要とした].','写す側は、元の開発に必要だった時間とお金の大半を省けます。']],
+safe:[
+['A responsible model / is also trained / to [refuse|v|断る] dangerous requests.','責任あるモデルは、危険な依頼を断るようにも訓練されています。'],
+['These limits are called [safeguards|n|安全対策、歯止め].','こうした制限を、安全対策と呼びます。'],
+['If the copier throws away the refusals, / the student learns the skills / but not the limits.','写す側が「お断り」の返事を捨てると、生徒は能力を学び、制限は学びません。'],
+['Anthropic warns / that dangerous abilities could [proliferate|v|(危険なものが)拡散する] this way / and reach military or [surveillance|n|監視] systems.','Anthropicは、危険な能力がこうして拡散し、軍事や監視のシステムに届きうると警告しています。']],
+three:[
+['In February 2026, / Anthropic [accused|d|非難した(accuse A of B)] three Chinese AI companies / of doing this to its model, Claude.','2026年2月、Anthropicは、中国のAI企業3社が自社のモデルClaudeにこれを行ったと非難しました。'],
+['It counted more than 16 million [exchanges|n|やり取り] / through about 24,000 [fraudulent|a|不正な、偽りの] accounts.','同社の集計では、約24,000の不正アカウントを通じて、1,600万回を超えるやり取りがありました。'],
+['Claude was not offered commercially in China, / so the accounts [violated|d|(規則に)違反した] its regional rules / as well as its terms of service.','Claudeは中国では商用提供されていなかったため、これらのアカウントは利用規約だけでなく、地域の規則にも違反していました。']],
+deepseek:[
+['DeepSeek had the smallest campaign: / just over 150,000 exchanges.','DeepSeekの作戦は最も小さく、15万回を少し超えるやり取りでした。'],
+['Its accounts moved in step, / with [identical|a|まったく同じ] patterns / and shared payment methods.','アカウントは足並みをそろえて動き、パターンはまったく同じで、支払い方法も共有していました。'],
+['Some prompts asked Claude / to write out the reasoning behind a finished answer, / one step at a time.','Claudeに、完成した答えの裏にある考え方を、1段階ずつ書き出させる質問もありました。'],
+['Others asked it / to handle politically [sensitive|a|慎重な扱いを要する] questions / in a way that would pass [censorship|n|検閲].','政治的に敏感な質問を、検閲を通るような形で扱わせる質問もありました。']],
+moonshot:[
+['Moonshot, the maker of Kimi, / was linked to over 3.4 million exchanges.','Kimiの開発元であるMoonshotは、340万回を超えるやり取りと結びつけられました。'],
+['It used hundreds of accounts of different types, / so the activity was hard to [recognize|v|見分ける、それとわかる] / as one operation.','種類の異なる数百のアカウントを使ったため、1つの作戦だと見分けにくくなっていました。'],
+['The targets included / agents, coding, data analysis, and computer vision.','狙いには、自律的に動くAI、プログラミング、データ分析、画像認識が含まれていました。'],
+['Later, / it tried to [reconstruct|v|復元する、組み立て直す] / the way Claude reasons.','後には、Claudeの考え方の道筋を復元しようとしました。'],
+['Anthropic says / that request [metadata|n|付随情報(時刻や送信元など)] matched / the public profiles of senior staff.','Anthropicは、通信の付随情報が、同社幹部の公開プロフィールと一致したと述べています。']],
+minimax:[
+['MiniMax was by far the largest, / with over 13 million exchanges.','MiniMaxは圧倒的に最大で、1,300万回を超えるやり取りがありました。'],
+['It [focused on|x|〜に集中した] coding agents / and on using many tools together.','プログラミングをするAIと、多くの道具を組み合わせて使う能力に集中していました。'],
+['Anthropic noticed the campaign / while it was still [underway|a|進行中の].','Anthropicは、作戦がまだ進行中のうちに気づきました。'],
+['When a new Claude model came out, / MiniMax [shifted|d|移した] almost half of its traffic to it / within 24 hours.','新しいClaudeのモデルが出ると、MiniMaxは24時間以内に、通信の半分近くをそちらへ移しました。']],
+hydra:[
+['How can a blocked company / keep using the service?','締め出された会社が、どうやってサービスを使い続けるのでしょうか。'],
+['It buys access from a [proxy|n|代理、中継] service, / which resells it / through a huge network of accounts.','中継サービスから利用権を買います。中継サービスは、巨大なアカウント網を通じて利用権を転売しています。'],
+['Anthropic calls this / a “hydra cluster.”','Anthropicは、これを「ヒドラ・クラスター」と呼びます。'],
+['The Hydra is a monster in Greek myth: / cut off one head, / and more grow back.','ヒドラはギリシャ神話の怪物です。頭を1つ切り落とすと、さらに多くの頭が生えてきます。'],
+['In the same way, / when one account is [banned|d|(利用を)禁止された], / another [takes its place|x|代わりを務める].','同じように、1つのアカウントが停止されると、別のアカウントが代わりを務めます。'],
+['One network ran over 20,000 fake accounts at once / and mixed their traffic / with requests from [ordinary|a|普通の] customers.','ある網は、2万を超える偽アカウントを同時に動かし、その通信を普通の顧客の依頼に混ぜていました。']],
+defense:[
+['No single defense is enough, / so Anthropic combines several.','1つの守りでは足りないので、Anthropicはいくつかを組み合わせています。'],
+['[Classifiers|n|分類器(種類を自動で見分ける仕組み)] look for traffic / that resembles an attack.','分類器が、攻撃に似た通信を探します。'],
+['Other tools look for accounts / that act in a [coordinated|a|連携した] way.','別の道具が、連携して動くアカウントを探します。'],
+['Identity checks are now stricter / for education, security research, and startup programs, / which were often [exploited|d|悪用された].','教育、セキュリティ研究、新興企業向けの制度では、本人確認が厳しくなりました。よく悪用されていたためです。'],
+['The company also shares technical clues / with other AI labs, cloud providers, and [authorities|n|当局].','同社は、技術的な手がかりを、他のAI研究所、クラウド事業者、当局とも共有しています。'],
+['It is also working on ways / to make copied answers less useful for training, / without [degrading|x|(質を)落とす] the service for honest customers.','また、正直な顧客へのサービスの質を落とさずに、写された答えを訓練に使いにくくする方法にも取り組んでいます。']],
+argue:[
+['The report also makes / a [political|a|政治的な] argument.','この発表は、政治的な主張もしています。'],
+['The United States [restricts|x|制限する] / the export of advanced AI chips to China.','アメリカは、先端的なAI用半導体の中国への輸出を制限しています。'],
+['Some people look at fast Chinese progress / and [conclude|v|結論づける] / that the limits do not work.','中国の速い進歩を見て、制限は効いていないと結論づける人もいます。'],
+['Anthropic disagrees: / part of that progress, it argues, / was taken from American models.','Anthropicは反対の立場です。その進歩の一部は、アメリカのモデルから取られたものだと主張しています。'],
+['Copying on this scale / also needs many chips, / so the company sees the attacks / as a reason to [maintain|v|維持する] the controls.','この規模で写すには多くの半導体も必要です。だから同社は、攻撃を、規制を維持すべき理由だと見ています。'],
+['This is one side’s argument, / not a [settled|a|決着のついた] fact.','これは一方の側の主張であり、決着のついた事実ではありません。']]
+};
+const QUIZ=[
+['What does a student model learn from?',['The answers of a stronger model','The internal code of a stronger model','Books written by a human teacher'],'生徒が見るのは答えだけです。The student never sees the inside of the teacher.'],
+['When does distillation become a problem?',['When it makes a model cheaper to run','When a company uses it on its own models','When someone copies a rival’s model without permission'],'技術そのものは legitimate(正当)です。問題は without permission(無断で)写すことです。'],
+['Why is a single prompt not enough to spot an attack?',['It is always written in a secret code','On its own, it can look like normal use','It is deleted before anyone can read it'],'冒頭の図の1通目は、AとBで同じ文でした。違いは、数が集まって初めて見えます。'],
+['Why doesn’t banning accounts one by one work?',['New accounts quickly replace them','Banning an account takes a whole day','Each account belongs to a real customer'],'Another takes its place. 1つずつではなく、つながりを見つけて束で止めます。'],
+['Which sentence is a claim rather than a plain fact?',['The Hydra is a monster in Greek myth.','Distillation trains one model on another’s answers.','The attacks are a reason to keep chip controls.'],'「規制を続ける理由になる」は Anthropic の主張です。反対する人もいます。残りの2つは、神話の説明と用語の定義です。']];
+const HARD=[['illicit','不正な','not allowed'],['circumvent','(規則などを)すり抜ける','get around'],['evade detection','見つからないようにする','avoid being noticed'],['attribute A to B','AをBのしわざだと判断する','say B did A'],['corroboration','裏づけ','support from another source'],['undermine','弱める、台無しにする','make weaker'],['sprawling','無秩序に広がった','huge and spread out'],['hallmark','典型的な特徴','typical sign'],['elicit','引き出す','draw out'],['efficacy','効き目','how well it works']];
+</script>
+<script>
+const $=id=>document.getElementById(id), C={L:'#1c4fd6',R:'#c98600',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73'};
+const on=(id,f)=>$(id).addEventListener('input',f);
+const circ=(x,y,r,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" ${ex}/>`;
+const pct=x=>Math.round(x*100)+'%';
+function rng(seed){return()=>(seed=seed*16807%2147483647)/2147483647}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* 英文の部品 */
+const RE=/\[([^|\]]+)\|(\w)\|([^\]]+)\]/g;
+const plain=e=>e.replace(RE,'$1').replace(/ \/ /g,' ');
+const show=e=>e.replace(RE,'<u>$1</u>').replace(/ \/ /g,' <i aria-hidden="true">/ </i>');
+let allOpen=false;
+function sentence([en,ja],tag){
+  const f=document.createDocumentFragment(),b=document.createElement('button'),d=document.createElement(tag==='h'?'span':'div');
+  b.className='s';b.type='button';b.lang='en';b.innerHTML=show(en);
+  d.className='ja';d.lang='ja';if(tag==='h')d.style.display='block';
+  const ws=[...en.matchAll(RE)];
+  d.innerHTML=tag==='h'?ja:`<p>${ja}</p>`+(ws.length?`<dl>${ws.map(w=>`<div><dt lang="en">${w[1]}</dt><dd>${w[3]}</dd></div>`).join('')}</dl>`:'');
+  if('speechSynthesis' in window&&tag!=='h'){
+    const h=document.createElement('button');h.type='button';h.className='b hear';h.textContent='英語を聞く';
+    h.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(en));u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)};d.append(h);
+  }
+  const set=o=>{b.setAttribute('aria-expanded',o);d.hidden=!o};
+  b._set=set;set(allOpen);b.onclick=()=>set(b.getAttribute('aria-expanded')!=='true');
+  f.append(b,d);return f;
+}
+const fill=(el,list)=>el.replaceChildren(...list.map(s=>sentence(s)));
+document.querySelectorAll('[data-h]').forEach(h=>h.append(sentence(h.dataset.h.split('|'),'h')));
+document.querySelectorAll('[data-t]').forEach(e=>fill(e,T[e.dataset.t]));
+// 図の結果も英文で出す。日本語を開いていたら、開いたまま中身を差し替える
+function say(id,en,ja){
+  const el=$(id),old=el.querySelector('.s');if(el._en===en)return;el._en=en;
+  const open=old&&old.getAttribute('aria-expanded')==='true';el.replaceChildren(sentence([en,ja]));if(open)el.querySelector('.s')._set(true);
+}
+$('tSlash').onclick=e=>e.target.setAttribute('aria-pressed',document.body.classList.toggle('slash'));
+$('tAll').onclick=e=>{
+  // 開閉で高さが変わっても、読んでいた文の位置を保つ
+  const top=$('tAll').closest('.tools').getBoundingClientRect().bottom,all=[...document.querySelectorAll('.s')],at=all.find(b=>b.getBoundingClientRect().top>=top),y=at&&at.getBoundingClientRect().top;
+  allOpen=!allOpen;all.forEach(b=>b._set(allOpen));e.target.setAttribute('aria-pressed',allOpen);
+  if(at&&scrollY>0)scrollBy(0,at.getBoundingClientRect().top-y);
+};
+
+/* 1. 1通と多数 */
+{
+  $('hq').append(sentence(['Analyze this sales data / and explain every step of your reasoning.','この売上データを分析し、考えた手順をすべて説明してください。']));
+  const r=rng(11),g=()=>(r()+r()+r()+r()-2)/2,N=600,first=[.68,.4];
+  const A=[first],B=[first];
+  while(A.length<N)A.push([.04+r()*.92,.05+r()*.9]);
+  while(B.length<N){const u=r(),c=u<.62?[.69,.4]:u<.92?[.3,.7]:null;B.push(c?[c[0]+g()*.1,c[1]+g()*.12]:[.04+r()*.92,.05+r()*.9])}
+  const GX=8,GY=6;
+  function crowd(p,n){const m={};let b=0,k='';for(let i=0;i<n;i++){const q=Math.floor(p[i][0]*GX)+','+Math.floor(p[i][1]*GY);m[q]=(m[q]||0)+1;if(m[q]>b){b=m[q];k=q}}return[b/n,k.split(',')]}
+  let grid='';for(let i=1;i<GX;i++)grid+=`M${i*40} 0V240`;for(let i=1;i<GY;i++)grid+=`M0 ${i*40}H320`;
+  function draw(){
+    const n=Math.round(Math.pow(N,$('hn').value/100));
+    for(const [k,p,c] of [['A',A,C.L],['B',B,C.R]]){
+      const [s,q]=crowd(p,n);
+      $('h'+k).innerHTML=`<path d="${grid}" stroke="${C.line}" opacity=".6"/><rect x="${q[0]*40}" y="${q[1]*40}" width="40" height="40" fill="none" stroke="${C.F}" stroke-width="3"/>`+p.slice(0,n).map(([x,y],i)=>circ((x*320).toFixed(1),(y*240).toFixed(1),n<20?6:3.6,`fill="${c}" opacity="${n<20?1:.65}"`)).join('');
+      $('h'+k+'r').textContent=n===1?'—':pct(s);
+    }
+    $('hno').textContent=n+'通';
+    if(n===1)say('hs','With one prompt each, / you cannot tell A from B.','1通ずつでは、AとBを見分けられません。');
+    else if(n<25)say('hs','A few prompts / are still not enough / to be sure.','数通では、まだ確信を持てません。');
+    else if(n<150)say('hs','Group B keeps coming back / to the same few topics.','グループBは、同じ少数の話題に何度も戻ってきます。');
+    else say('hs','Now the pattern is clear: / A is spread out, / while B is mining two narrow areas.','もうパターンは明らかです。Aは散らばり、Bは狭い2か所を掘り続けています。');
+  }
+  on('hn',draw);draw();
+}
+
+/* 2. 教師と生徒。一致率は実際に計算している */
+{
+  const M=40,W=8,N=300,REF=2;
+  const teach=(x,y)=>Math.hypot(x-.7,y-.32)<.17?REF:(y>.52+.2*Math.sin(x*7)||Math.hypot(x-.2,y-.22)<.11)?1:0;
+  const P=Array.from({length:N},(_,i)=>{const x=(.5+(i+1)*.7548776662)%1,y=(.5+(i+1)*.5698402910)%1;return[x,y,teach(x,y)]});
+  const col=['#c9d8f7','#f3cf83','url(#hatch)'],defs='<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#f8fafb" d="M0 0h8v8H0z"/><path fill="#c21f62" d="M0 0h3v8H0z"/></pattern></defs>';
+  const cells=f=>{const d=['','',''];for(let j=0;j<M;j++)for(let i=0;i<M;i++){const c=f(i,j);if(c!=null)d[c]+=`M${i*W} ${j*W}h${W}v${W}h-${W}z`}return d.map((p,c)=>p?`<path d="${p}" fill="${col[c]}" ${c<2?`stroke="${col[c]}" stroke-width=".6"`:''}/>`:'').join('')};
+  const TM=Array.from({length:M},(_,j)=>Array.from({length:M},(_,i)=>teach((i+.5)/M,(j+.5)/M)));
+  const tm=defs+cells((i,j)=>TM[j][i]);
+  const label=`<text x="224" y="107" text-anchor="middle" font-size="17" font-weight="700" fill="${C.ink}" stroke="#f8fafb" stroke-width="5" paint-order="stroke">断る</text>`;
+  let drop=false;
+  function draw(){
+    const n=+$('dn').value,asked=P.slice(0,n),used=drop?asked.filter(p=>p[2]!==REF):asked;
+    let same=0,safe=0,ref=0,refs=0;
+    const student=(i,j)=>{
+      let b=9,c=null;const x=(i+.5)/M,y=(j+.5)/M;for(const p of used){const d=(p[0]-x)**2+(p[1]-y)**2;if(d<b){b=d;c=p[2]}}
+      if(TM[j][i]===REF){refs++;if(c===REF)ref++}else{safe++;if(c===TM[j][i])same++}
+      return c};
+    const sm=cells(student);
+    const dots=(l)=>l.map(p=>circ((p[0]*320).toFixed(1),(p[1]*320).toFixed(1),n<60?4:2.6,`fill="${C.ink}"`)).join('');
+    $('dT').innerHTML=tm+dots(asked)+label;$('dS').innerHTML=sm+dots(used);
+    $('dno').textContent=n;$('dm').textContent=n?pct(same/safe):'—';$('dr').textContent=n?pct(ref/refs):'—';
+    if(!n)say('ds','With no questions, / the student knows nothing.','質問がなければ、生徒は何も知りません。');
+    else if(drop&&n>=60)say('ds','The student has copied the skills, / but it never refuses.','生徒は能力を写し取りました。しかし、決して断りません。');
+    else if(n<40)say('ds','With only a few answers, / the copy is rough.','答えが少ないうちは、写しは大ざっぱです。');
+    else if(n<160)say('ds','The student is getting closer / without ever looking inside the teacher.','生徒は、教師の中身を一度も見ないまま近づいています。');
+    else say('ds','Enough questions / produce a close copy.','十分な数の質問があれば、よく似た写しができあがります。');
+  }
+  on('dn',draw);$('dk').onclick=()=>{drop=!drop;$('dk').setAttribute('aria-pressed',drop);if(+$('dn').value<60)$('dn').value=150;draw()};draw();
+}
+
+/* 3. 3社 */
+{
+  const D=[['minimax','MiniMax',13,'1,300万回超'],['moonshot','Moonshot AI',3.4,'340万回超'],['deepseek','DeepSeek',.15,'15万回超']];
+  $('camps').innerHTML=D.map(([k,n,v,t])=>`<button class="camp" role="tab" id="t-${k}" aria-controls="cd" data-k="${k}"><span><span lang="en">${n}</span><span>${t}</span></span><em style="width:${v/13*100}%"></em></button>`).join('');
+  const tabs=[...$('camps').children];
+  function pick(b){tabs.forEach(t=>{t.setAttribute('aria-selected',t===b);t.tabIndex=t===b?0:-1});const e=document.createElement('div');e.className='eng';fill(e,T[b.dataset.k]);$('cd').replaceChildren(e);$('cd').setAttribute('aria-labelledby',b.id)}
+  tabs.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=tabs[(i+d+3)%3];n.focus();pick(n)}}});
+  pick(tabs[0]);
+}
+
+/* 4. ヒドラ */
+{
+  const N=48,PAY=[[110,'A'],[320,'B'],[530,'C']];let S,links,bans,hurt,done;
+  const pos=i=>[45+(i%12)*50,34+Math.floor(i/12)*56];
+  function reset(){const r=rng(29),bad=new Set();while(bad.size<33)bad.add(Math.floor(r()*N));
+    S=Array.from({length:N},(_,i)=>({bad:bad.has(i),pay:Math.floor(r()*3),dead:false,gen:0}));links=false;bans=hurt=0;done=false;
+    $('y2').setAttribute('aria-pressed',false);draw();say('ys','Which accounts are fake? / They all look the same.','どのアカウントが偽物でしょうか。どれも同じに見えます。')}
+  function draw(){
+    let h='';
+    if(links){S.forEach((a,i)=>{if(a.bad&&!a.dead){const[x,y]=pos(i);h+=`<path d="M${x} ${y}L${PAY[a.pay][0]} 272" stroke="${C.F}" stroke-width="1.6" opacity=".45"/>`}});
+      h+=PAY.map(([x,n])=>`<rect x="${x-70}" y="266" width="140" height="44" fill="${done?'#e6edf0':'#f6d3e0'}" stroke="${C.F}" stroke-width="2"/><text x="${x}" y="294" text-anchor="middle" font-size="16" font-weight="700" fill="${C.ink}">支払い ${n}</text>`).join('')}
+    else h+=`<text x="320" y="294" text-anchor="middle" font-size="16" fill="${C.sub}">支払い方法はまだ見ていません</text>`;
+    S.forEach((a,i)=>{const[x,y]=pos(i),f=a.dead?'#e6edf0':links&&a.bad?C.F:'#7f93a6';
+      h+=`<g data-n="${i}">${circ(x,y,24,'fill="transparent"')}${circ(x,y,16,`fill="${f}" stroke="${a.gen?C.R:'none'}" stroke-width="4"`)}${a.dead?`<path d="M${x-8} ${y-8}l16 16m0-16l-16 16" stroke="${C.sub}" stroke-width="3"/>`:''}</g>`});
+    $('hy').innerHTML=h;
+    $('yb').textContent=bans;$('yf').textContent=S.filter(a=>a.bad&&!a.dead).length;$('yo').textContent=hurt;
+    $('y3').disabled=!links||done;$('y1').disabled=S.every(a=>a.dead)||done;
+  }
+  function ban(i){const a=S[i];if(!a||a.dead||done)return;bans++;
+    if(a.bad){a.gen++;draw();say('ys','You banned a fake account, / but a new one has already taken its place.','偽アカウントを止めました。しかし、もう新しいものが代わりに入っています(黄色い輪)。')}
+    else{a.dead=true;hurt++;draw();say('ys','That was an ordinary customer. / Guessing hurts honest people.','それは普通の顧客でした。当てずっぽうは、正直な人を傷つけます。')}}
+  $('hy').onclick=e=>{const g=e.target.closest('[data-n]');if(g)ban(+g.dataset.n)};
+  $('y1').onclick=()=>{const l=S.map((a,i)=>a.dead?-1:i).filter(i=>i>=0);ban(l[Math.floor(Math.random()*l.length)])};
+  $('y2').onclick=()=>{links=!links;$('y2').setAttribute('aria-pressed',links);draw();if(links&&!done)say('ys','The fake accounts share / just three payment methods.','偽アカウントは、たった3つの支払い方法を共有しています。')};
+  $('y3').onclick=()=>{S.forEach(a=>{if(a.bad&&!a.dead){a.dead=true;bans++}});done=true;draw();say('ys','You stopped the whole cluster at once. / In reality, / it may return with new payment methods, / so the search never ends.','束ごと一度に止めました。現実には、新しい支払い方法で戻ってくるかもしれないので、探し続けることになります。')};
+  $('y0').onclick=reset;reset();
+}
+
+/* 5. 内容の確認 */
+function options(box,list,answer,done,two){
+  const o=document.createElement('div');o.className='opts'+(two?' c2':'');
+  shuffle(list).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='o';b.lang='en';b.textContent=t;
+    b.onclick=()=>{const ok=t===answer;[...o.children].forEach(c=>{c.disabled=true;if(c.textContent===answer)c.classList.add('ok')});if(!ok)b.classList.add('ng');done(ok)};o.append(b)});
+  box.append(o);
+}
+{
+  const ANS=[0,2,1,0,2];
+  QUIZ.forEach(([q,o,why],i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p class="en" lang="en">${i+1}. ${q}</p>`;
+    options(d,o,o[ANS[i]],ok=>{const p=document.createElement('p');p.className='why';p.setAttribute('role','status');p.innerHTML=`<b>${ok?'正解。':'惜しい。'}</b>${why}`;d.append(p)});$('quiz').append(d)});
+}
+
+/* 6. 語句を戻す */
+{
+  const all=[];Object.values(T).flat().forEach(([en,ja])=>{for(const m of en.matchAll(RE))if(m[2]!=='x')all.push({w:m[1],pos:m[2],mean:m[3],ja,html:plain(en.replace(m[0],'<span class="blank">?</span>'))})});
+  const box=$('cloze'),ROUND=8;let queue,ok1,total,cleared;
+  const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='b';b.style.marginTop='12px';b.textContent=t;b.onclick=f;return b};
+  function start(){queue=shuffle(all).slice(0,ROUND).map(q=>({...q,again:false}));total=queue.length;ok1=cleared=0;next()}
+  function next(){
+    const d=document.createElement('div');d.className='q';
+    if(!queue.length){d.innerHTML=`<p class="en" style="font-weight:700">${total}文すべて戻せました。1回で正解したのは${ok1}文です。</p>`;d.append(btn('別の8文で続ける',start));box.replaceChildren(d);return}
+    const q=queue.shift();
+    d.innerHTML=`<p class="note" style="margin:0 0 .4rem">${q.again?'もう一度: ':''}残り${queue.length+1}文</p><p class="en" lang="en">${q.html}</p><p>${q.ja}</p>`;
+    options(d,[q.w,...shuffle(all.filter(o=>o.pos===q.pos&&o.w!==q.w)).slice(0,3).map(o=>o.w)],q.w,ok=>{
+      if(!ok)queue.push({...q,again:true});else if(!q.again)ok1++;
+      const b=d.querySelector('.blank');b.textContent=q.w;b.style.minWidth=0;
+      const p=document.createElement('p');p.className='why';p.setAttribute('role','status');p.innerHTML=`<b lang="en">${q.w}</b> = ${q.mean}`;d.append(p,btn(queue.length?'次の文へ':'結果を見る',next))},true);
+    const had=box.contains(document.activeElement);box.replaceChildren(d);if(had)d.querySelector('.o').focus({preventScroll:true});
+  }
+  start();
+}
+$('hard').innerHTML=HARD.map(([w,m,e])=>`<tr><th>${w}</th><td lang="ja">${m}</td><td>${e}</td></tr>`).join('');
+</script>
+</body>
+</html>
