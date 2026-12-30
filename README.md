@@ -4,6 +4,7 @@
 
 - `index.html` … 教材を選ぶメニュー
 - `josephson/` … ジョセフソン電流
+- `quantum-supercomputer/` … 量子スーパーコンピュータのつくり方
 
 ## 教材を増やすとき
 

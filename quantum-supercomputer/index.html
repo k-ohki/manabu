@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>量子スーパーコンピュータのつくり方 | manabu</title>
+<meta name="description" content="役に立つ量子計算機に、なぜ数百万個の量子ビットと普通のスーパーコンピュータが要るのかを、動かして理解する教材">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+b.l{color:var(--L)}b.r{color:var(--Rt)}b.f{color:var(--F)}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;min-height:4.6em}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px 0;font-weight:700;line-height:1.5}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+pre{margin:0;padding:18px;overflow-x:auto;font:400 14.5px/1.75 ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;tab-size:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.num td,.num th{text-align:right;padding:7px 18px}
+.bar{padding:12px 18px 4px}.bar p{margin:0;line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:700;max-width:none}
+.bar i{display:block;height:20px;margin-top:4px;min-width:3px}
+.note{color:var(--sub);font-size:.95rem}
+[data-q]{cursor:pointer}[data-q]:focus-visible{outline:none;stroke:var(--F);stroke-width:5}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tight .say{min-height:0}#code{max-width:560px;margin:0 auto}.nb{white-space:nowrap}
+dl{margin:1.6rem 0;border-top:2px solid var(--ink);max-width:44em}dl div{display:grid;grid-template-columns:9em 1fr;gap:0 20px;padding:10px 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.lab>svg text{font-size:24px!important}.two{grid-template-columns:1fr}.two>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.1rem}
+dl div{grid-template-columns:1fr}.apps{font-size:.8rem;line-height:1.6}.apps th,.apps td{padding-right:8px}
+}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>数百個から、<wbr>数百万個へ。</h1>
+<p>いまの量子計算機が持つ量子ビットは数百個ほどです。ところが、役に立つ化学計算には数百万から1億個が要ると見積もられています。なぜそれほど要るのか。どうすれば減らせるのか。</p>
+<p>題材は、空気中の窒素を肥料の原料に変える酵素の中心部、<b>FeMoco</b>(フェモコ)のエネルギー計算です。部品の質を切り替えて、必要な冷凍機の台数を見てください。</p>
+<div class="lab">
+<svg id="hero" viewBox="0 0 640 262" role="img" aria-label="必要な冷凍機の台数を四角の数で示した図"></svg>
+<div class="ctl"><div class="btns" id="hb"><button data-v="0">いまの装置</button><button data-v="1">いまの質のまま増やす</button><button data-v="2">目標の質</button><button data-v="3">理想の質</button></div></div>
+<div class="read"><div><span>量子ビット</span><strong id="hq"></strong></div><div><span>冷凍機</span><strong id="hf"></strong></div><div><span>計算時間</span><strong id="ht"></strong></div></div>
+<p class="say" id="hs" aria-live="polite"></p>
+</div>
+<p class="note">四角1つが冷凍機1台で、量子ビット16万個入り(論文が提案する設計)。台数は、論文の必要数を16万で割ったものです。</p>
+<p>数を減らす鍵は、数そのものではなく<b>質</b>でした。以下では、この図の理由を順に解いていきます。</p>
+</header>
+
+<section id="fragile">
+<h2>なぜ、数百個では役に立たないのか</h2>
+<p>量子ビットは壊れやすく、2つを組み合わせる操作は、現状でおよそ300回に1回失敗します。1回だけなら小さな数字です。しかし計算は、失敗せずに最後まで続けなければなりません。</p>
+<p>同じ計算を200回試したとします。青が、最後まで無傷だった回です。</p>
+<div class="lab">
+<svg id="runs" viewBox="0 0 640 222" role="img" aria-label="200回の試行のうち、無傷で終わった割合"></svg>
+<div class="ctl">
+<label>操作の回数<input type="range" id="fn" min="0" max="120" value="20"><output id="fno"></output></label>
+<div class="btns" id="fb"><button data-v="0.003">失敗率 0.3%(現状)</button><button data-v="0.0005">0.05%(目標)</button><button data-v="0.00029">0.029%(理想)</button></div>
+</div>
+<p class="say" id="fs" aria-live="polite"></p>
+</div>
+<p>FeMocoの計算では、中心となる操作(Tゲート)だけで<b>約7700億回</b>です。部品を10倍良くしても、まったく届きません。部品の改良とは別の手が要ります。</p>
+</section>
+
+<section id="vote">
+<h2>壊れる部品から、壊れないものをつくる</h2>
+<p>手がかりは多数決です。同じ情報を何個かに持たせ、多いほうを正しいとみなします。半分以上が同時に壊れない限り、答えは守られます。</p>
+<div class="lab">
+<svg id="maj" viewBox="0 0 640 330" role="img" aria-label="1個の失敗率に対する、多数決の失敗率のグラフ"></svg>
+<div class="ctl">
+<label>1個の失敗率<input type="range" id="mp" min="1" max="70" value="20"><output id="mpo"></output></label>
+<label>多数決の人数<input type="range" id="mn" min="1" max="31" step="2" value="5"><output id="mno"></output></label>
+</div>
+<p class="say" id="ms" aria-live="polite"></p>
+</div>
+<p>人数を増やすと、いつも良くなるわけではありません。<b>境目より良い部品なら、増やすほど良くなる。境目より悪い部品なら、増やすほど悪くなる。</b>この境目を「しきい値」と呼びます。</p>
+<p>単純な多数決のしきい値は50%です。量子計算機では、確認する作業そのものも失敗するため、ずっと厳しく、1%前後になります。現状の0.3%は、その内側に入ったばかりです。</p>
+</section>
+
+<section id="patch">
+<h2>見てはいけないものを、どう確かめるか</h2>
+<p>量子ビットには多数決がそのまま使えません。複製ができず、値を見ると壊れてしまうからです。そこで、値の代わりに<b>「隣どうしが食い違っていないか」</b>だけを調べます。</p>
+<p>下は「表面符号」という並べ方です。丸が情報を持つ量子ビット、黄色い面が検査役です。検査役は、触れている丸のうち誤りが<b>奇数個</b>のときに光ります。丸を押して誤りを起こしてください。</p>
+<div class="lab">
+<svg id="code" viewBox="120 10 400 390" role="group" aria-label="25個の量子ビットと検査役。量子ビットを押すと誤りが起きる"></svg>
+<div class="ctl"><div class="btns"><button id="c1">3個の列</button><button id="c2">端から端まで</button><button id="c3">でたらめに起こす</button><button id="c4">復号器に直させる</button><button id="c0">消す</button></div></div>
+<p class="say" id="cm" aria-live="polite"></p>
+</div>
+<p>列をつくると、光るのは両端だけです。途中は2個ずつ触れて打ち消し合います。検査の結果から誤りの場所を推理する計算を<b>復号</b>と呼びます。</p>
+<p>端から端までつながると、どこも光りません。気づかれないまま、守っていた情報が書き換わります。だから、一辺を長くするほど安全です。この一辺の長さが<b>符号距離 d</b> で、(d−1)/2 個までの誤りは必ず直せます。</p>
+<p class="key">1個を守るのに使う量子ビット = <span class="nb">2d² − 1</span></p>
+<p class="note">内訳は、情報を持つものが d² 個、検査役が d²−1 個。守られた1個を「論理量子ビット」、部品のほうを「物理量子ビット」と呼びます。薄い灰色の面は、もう1種類の誤り(位相の反転)を調べる検査役です。</p>
+</section>
+
+<section id="lambda">
+<h2>すべてを左右する、1つの数</h2>
+<p>一辺を2つ伸ばすと、論理量子ビットの失敗率は<b>何分の1</b>になるか。この倍率をΛ(ラムダ)と呼びます。現状は約2.3、目標は9.3、理想は18です。</p>
+<p>求められる失敗率は、計算の大きさで決まります。Λを動かし、必要な一辺がどう変わるかを見てください。</p>
+<div class="lab">
+<svg id="lam" viewBox="0 0 640 340" role="img" aria-label="符号距離に対する失敗率のグラフ。Λが大きいほど急に下がる"></svg>
+<div class="ctl">
+<label>Λ(質の高さ)<input type="range" id="ll" min="18" max="130" value="37"><output id="llo"></output></label>
+<div class="btns" id="lb"><button data-v="2.34">現状 2.34</button><button data-v="9.3">目標 9.3</button><button data-v="18">理想 18</button></div>
+<div class="btns" id="la"><button data-v="0">FeMoco</button><button data-v="1">電子の格子模型</button><button data-v="2">ペプチドのNMR</button></div>
+</div>
+<div class="read"><div><span>必要な一辺 d</span><strong id="ld"></strong></div><div><span>1個を守る数</span><strong id="lp"></strong></div><div><span>情報の保持だけで</span><strong id="lt"></strong></div></div>
+<p class="say" id="lm" aria-live="polite"></p>
+</div>
+<p>部品の失敗率は6分の1になっただけです(0.3%から0.05%)。それでも1個を守る数は、約2万個から約3千個へ下がります。Λは<b>くり返し掛け算される</b>ので、少しの改良が大きく効きます。</p>
+<p>冒頭の必要数は、ここで出る数よりさらに多くなっています。論理量子ビットを動かす通路と、Tゲートの材料をつくる「工場」が加わるからです。</p>
+<p class="note">線は論文の当てはめ式 μd²Λ<sup>−(d+1)/2</sup> です。途中のμは3点から補間しました。必要な失敗率は「1% ÷(論理量子ビット数 × Tゲート数)」という、この教材での簡単な目安です。FeMocoで論文が実際に選んだ一辺は、107、39、31でした。</p>
+</section>
+
+<section id="quality">
+<h2>質を上げるには、何を直すのか</h2>
+<p>論文が部品の性能を1つずつ変えて調べたところ、最も効くのは<b>操作の正確さ</b>でした。寿命や読み出しの改良は、それよりずっと効きにくい。ただし、全部を同時に良くすると、個別の効果の合計を超えて伸びます。</p>
+<h3>平均が同じでも、ばらつくと負ける</h3>
+<p>もう1つの敵が、ばらつきです。平均の寿命を100マイクロ秒に固定したまま、ばらつきだけを変えてみます。</p>
+<div class="lab">
+<svg id="tail" viewBox="0 0 640 262" role="img" aria-label="200個の量子ビットの寿命。濃い青ほど長く、赤は30マイクロ秒未満"></svg>
+<div class="ctl"><label>ばらつき<input type="range" id="tv" min="0" max="100" value="71"><output id="tvo"></output></label></div>
+<div class="read"><div><span>平均の寿命</span><strong>100 μs</strong></div><div><span>30 μs未満</span><strong id="tb"></strong></div><div><span>壊れやすさの平均</span><strong id="ta"></strong></div></div>
+<p class="say" id="tm" aria-live="polite"></p>
+</div>
+<p>長寿命の1個は、短命の1個を埋め合わせられません。必要なのは傑作ではなく、<b>そろった量産品</b>です。</p>
+<h3>だから、半導体工場でつくる</h3>
+<p>超伝導量子ビットの心臓部は<a href="../josephson/">ジョセフソン接合</a>です。いまの標準的な製法では、型に使った樹脂の残りかすが接合のそばに残り、寿命の短い「はずれ」を生みます。論文は、次のように変えることを提案しています。</p>
+<dl>
+<div><dt>接合のつくり方</dt><dd>樹脂をはがす方式をやめ、真空を破らずに積んで削る方式にする</dd></div>
+<div><dt>基板</dt><dd>最新の半導体装置が使える直径300mmのウェハーへ。1枚に約2万個を並べる</dd></div>
+<div><dt>配線</dt><dd>同軸ケーブルの束を、配線専用のウェハーに置き換える。150個用の冷凍機は約500万ドルで、そのうち約400万ドルが配線代とされる</dd></div>
+<div><dt>冷凍機</dt><dd>2万個の部品を8枚並べて、1台に16万個。それを光などで何台もつなぐ</dd></div>
+</dl>
+</section>
+
+<section id="hpc">
+<h2>なぜ、普通のスーパーコンピュータが要るのか</h2>
+<p>HPC(高性能計算)とは、多数のCPUやGPUを束ねて大きな計算をすることです。量子計算機の置き換え相手に見えますが、この論文では<b>量子計算機の部品</b>です。</p>
+<p>理由は復号にあります。検査の結果は約0.5マイクロ秒ごとに出続け、2万個あたり毎秒150ギガビット以上になります。しかも要所では、復号が終わるまで次の操作を決められません。待つ間にも、検査の結果はたまります。</p>
+<div class="lab">
+<svg id="back" viewBox="0 0 640 290" role="img" aria-label="20回の待ち時間を棒で示した図"></svg>
+<div class="ctl"><label>復号にかかる時間<input type="range" id="bf" min="0.3" max="1.6" step="0.05" value="0.9"><output id="bfo"></output></label></div>
+<p class="say" id="bm" aria-live="polite"></p>
+</div>
+<p>1倍を境に、待ち時間は落ち着くか、際限なく伸びるかに分かれます。「少し遅い」では済まず、計算が止まります。追いついたうえで、1回の応答も10マイクロ秒程度に収めるのが論文の目標です。そのためGPUなどを量子装置のすぐ隣に置きます。</p>
+<h3>大きな問題を切り分ける</h3>
+<p>もう1つの役割は、1台に入らない計算を切り分け、小さな量子計算の結果を普通の計算機でつなぎ直すことです。「回路編み」と呼びます。ただし、代償があります。</p>
+<div class="lab tight">
+<svg id="knit" viewBox="0 0 640 170" role="img" aria-label="2つに分けた量子回路と、切った線"></svg>
+<div class="ctl"><label>切る場所の数<input type="range" id="kn" min="0" max="10" value="2"><output id="kno"></output></label></div>
+<p class="say" id="km" aria-live="polite"></p>
+</div>
+<p>1か所切るごとに、必要な試行が9倍になります。そこで論文は、左右のつながりが弱い場所を探して切る方法を示しました。32量子ビットの試験では、真ん中で切る場合に比べ、手間が中央値で15分の1になっています。</p>
+<h3>量子を待たずに使えるもの</h3>
+<p>論文の後半は、0と1の間をでたらめに揺れる素子「pビット」を使う専用計算機も扱います。量子ではなく、普通の部品で動きます。最適化や機械学習で必要な「くじ引き」を高速に行い、量子計算機が本当に勝ったかを確かめる比較相手にもなります。</p>
+</section>
+
+<section id="apps">
+<h2>結局、どこまで現実的なのか</h2>
+<div class="scroll"><table class="apps">
+<thead><tr><th>計算</th><th>いまの質</th><th>目標の質</th><th>理想の質</th></tr></thead>
+<tr><th>p-ベンザイン<br>(26軌道)</th><td>5500万個<br>5.4日</td><td>470万個<br>1.3日</td><td>260万個<br>24時間</td></tr>
+<tr><th>FeMoco<br>(76軌道)</th><td>1億2000万個<br>1.4年</td><td>1300万個<br>122日</td><td>770万個<br>97日</td></tr>
+<tr><th>ペプチドのNMR<br>(マストパランX)</th><td>4800万個<br>12年</td><td>370万個<br>2.9年</td><td>160万個<br>2.3年</td></tr>
+</table></div>
+<p style="margin-top:1.2rem">質を上げると、個数は1桁ほど減ります。一方、時間は個数ほどには縮みません。順番に行う操作の数は、部品を良くしても変わらないからです。時間を縮めるには、<b>計算手順そのものの改良</b>が要ります。</p>
+</section>
+
+<section id="limits">
+<h2>割り引いて読むところ</h2>
+<p>これは完成した装置の報告ではなく、設計案と見積もりです。著者自身も、課題のすべてを解決したわけではなく、今後の改訂を見込むと書いています。</p>
+<ul>
+<li>「目標」「理想」の数値は、そこまで部品が良くなると仮定した場合のものです。「理想」は、Λが目標の約2倍になるように置いた架空の値です。</li>
+<li>冷凍機どうしのつなぎ目には、誤り率およそ6%以下と十分な速さの両方が要ります。著者は、いまの光接続では野心的な目標だとしています。</li>
+<li>必要数は計算手順で大きく変わります。同じFeMocoでも、別の手順を使った研究は4日程度と見積もっています。</li>
+<li>HPE、Qolab、Quantum Machinesなど、関連する装置や部品を手がける企業が研究を支援しています。</li>
+</ul>
+<p>この教材の図も単純化しています。「数百個では役に立たない」の図は、1回でも失敗すれば終わりとみなします。表面符号の図は検査役が失敗しない場合、ばらつきの図は対数正規分布を仮定した場合です。待ち時間の図は仕組みを示す模型で、論文の測定値ではありません。</p>
+<h3>参考資料</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2411.10406">How to Build a Quantum Supercomputer: Scaling from Hundreds to Millions of Qubits(Mohseni ほか、2024年投稿、2026年3月改訂の第3版)</a></li>
+<li><a href="../josephson/">ジョセフソン電流(この教材集)</a></li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script>
+const $=id=>document.getElementById(id), C={B:'#1c4fd6',Bl:'#c9d8f7',Y:'#e39a00',Yl:'#f8e2b2',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73'};
+const line=(x1,y1,x2,y2,c,w=2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const circ=(x,y,r,ex='')=>`<circle cx="${x}" cy="${y}" r="${r}" ${ex}/>`;
+const rect=(x,y,w,h,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${ex}/>`;
+const text=(x,y,s,ex='')=>`<text x="${x}" y="${y}" font-size="16" fill="${C.ink}" ${ex}>${s}</text>`;
+const on=(id,f)=>$(id).addEventListener('input',f);
+const press=(id,test)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',test(b.dataset.v)));
+const pick=(id,f)=>$(id).addEventListener('click',e=>{const v=e.target.dataset.v;if(v!=null)f(+v)});
+// 1234567 → 約120万
+function jp(n){
+  if(n<1e4)return Math.round(n).toLocaleString('ja-JP');
+  const [u,s]=n>=1e12?[1e12,'兆']:n>=1e8?[1e8,'億']:[1e4,'万'],x=n/u;
+  return (x<10?+x.toFixed(1):+x.toPrecision(2)).toLocaleString('ja-JP')+s;
+}
+const sup=n=>'10<sup>'+(n<0?'−':'')+Math.abs(n)+'</sup>';
+// 毎回同じ並びになる乱数
+function rng(seed){return()=>(seed=seed*16807%2147483647)/2147483647}
+function shuffled(n,seed){const r=rng(seed),a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* 1. 冷凍機の台数 */
+{
+  const S=[
+    {n:0,q:'数百個',f:'1台',t:'実行できない',m:'1台の冷凍機の、ごく一部しか埋まりません。FeMocoの計算は始められません。'},
+    {n:1.2e8,q:'1億2000万個',t:'1.4年',m:'部品の質を変えずに数だけ増やすと、冷凍機が750台。現実的とは言いにくい規模です。'},
+    {n:1.3e7,q:'1300万個',t:'122日',m:'部品の質を目標まで上げると、台数は約9分の1、時間は約4分の1になります。'},
+    {n:7.7e6,q:'770万個',t:'97日',m:'さらに質を上げると、台数はもう4割減ります。時間の短縮はわずかです。'}];
+  function draw(v){
+    const s=S[v],n=s.n?Math.ceil(s.n/1.6e5):1;let h='';
+    for(let i=0;i<n;i++){const x=16+(i%45)*13.55,y=16+Math.floor(i/45)*13.55;
+      h+=rect(x,y,10.5,10.5,s.n?`fill="${C.B}"`:`fill="none" stroke="${C.ink}" stroke-width="1.5"`)}
+    if(!s.n)h+=text(40,27,'ほぼ空の1台');
+    $('hero').innerHTML=h;$('hq').textContent=s.q;$('hf').textContent=s.f||n+'台';$('ht').textContent=s.t;$('hs').textContent=s.m;
+    press('hb',x=>+x===v);
+  }
+  pick('hb',draw);draw(1);
+}
+
+/* 2. 操作を重ねる */
+{
+  let p=.003;const o=shuffled(200,11);
+  function draw(){
+    const n=Math.round(10**(+$('fn').value/10)),ok=Math.exp(n*Math.log1p(-p)),k=Math.round(ok*200);let h='';
+    for(let i=0;i<200;i++)h+=rect(16+(i%20)*30.5,14+Math.floor(i/20)*19.8,27,16,`fill="${o[i]<k?C.B:C.F}" opacity="${o[i]<k?1:.3}"`);
+    $('runs').innerHTML=h;$('fno').textContent=jp(n)+'回';press('fb',v=>+v===p);
+    $('fs').textContent=`200回のうち、無傷は${k}回。`+(k===0?(n>1e10?'1回も成功しません。FeMocoに要る回数は、このあたりです。':'もう、ほとんど成功しません。'):k>180?'これくらいの長さなら、ほぼ成功します。':'操作を増やすと、急に減っていきます。')+`平均すると、約${jp(1/p)}回に1回失敗します。`;
+  }
+  on('fn',draw);pick('fb',v=>{p=v;draw()});draw();
+}
+
+/* 3. 多数決 */
+function majorityFail(p,n){let s=0,c=1;for(let k=0;k<=n;k++){if(k>n/2)s+=c*p**k*(1-p)**(n-k);c=c*(n-k)/(k+1)}return s}
+{
+  const X=p=>70+p/.7*540,Y=v=>270-v*245;
+  const curve=(n,c,w,ex='')=>{let d='';for(let i=0;i<=70;i++)d+=(i?'L':'M')+X(i/100).toFixed(1)+' '+Y(majorityFail(i/100,n)).toFixed(1);return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${ex}/>`};
+  function draw(){
+    const p=$('mp').value/100,n=+$('mn').value,q=majorityFail(p,n);
+    $('maj').innerHTML=rect(70,25,X(.5)-70,245,`fill="${C.Bl}" opacity=".45"`)+text(82,48,'増やすと良くなる','font-weight="700" style="fill:#1c4fd6"')
+      +line(70,270,610,270,C.ink,1.5)+line(70,25,70,270,C.ink,1.5)+curve(1,C.sub,2,'stroke-dasharray="6 5"')+curve(n,C.B,4)
+      +line(X(p),270,X(p),Y(q),C.F,2,'stroke-dasharray="4 4"')+circ(X(p),Y(q),8,`fill="${C.F}"`)
+      +[0,25,50].map(t=>text(X(t/100),294,t+'%','text-anchor="middle"')).join('')+text(610,294,'70%','text-anchor="end"')+text(340,322,'1個の失敗率','text-anchor="middle"')
+      +text(60,276,'0','text-anchor="end"')+text(60,37,'1','text-anchor="end"');
+    $('mpo').textContent=$('mp').value+'%';$('mno').textContent=n+'個';
+    const pc=q*100,qs=pc<.001?'0.001%未満':pc.toPrecision(2)*1+'%';
+    $('ms').textContent=`多数決の失敗率は${qs}。`+(n===1?'1個だけなら、部品と同じです。':p<.5?'1個のとき(点線)より良くなりました。':p===.5?'ちょうど境目。何個に増やしても変わりません。':'1個のとき(点線)より悪くなりました。人数を増やすと、さらに悪化します。');
+  }
+  on('mp',draw);on('mn',draw);draw();
+}
+
+/* 4. 表面符号(一辺5)。検査役は12個なので、復号の答えを全通り先に求められる */
+{
+  const D=5,face=[];
+  for(let j=-1;j<D;j++)for(let i=-1;i<D;i++){
+    const q=[[i,j],[i+1,j],[i,j+1],[i+1,j+1]].filter(([a,b])=>a>=0&&a<D&&b>=0&&b<D).map(([a,b])=>b*D+a);
+    if(q.length<2)continue;
+    const z=(i+j+2)%2===0,tb=j===-1||j===D-1,lr=i===-1||i===D-1;
+    if(tb&&!z||lr&&z)continue;
+    face.push({i,j,q,z});
+  }
+  const Z=face.filter(f=>f.z),mask=Array.from({length:D*D},(_,q)=>Z.reduce((m,f,k)=>f.q.includes(q)?m|1<<k:m,0));
+  // 誤り0個から1個ずつ足して広げると、各検査結果に対する最少の直し方が決まる
+  const best=new Map([[0,[]]]);let edge=[0];
+  while(edge.length){const nx=[];for(const s of edge)mask.forEach((m,q)=>{const t=s^m;if(!best.has(t)){best.set(t,[...best.get(s),q]);nx.push(t)}});edge=nx}
+  let err=new Set(),fix=null,msg='';
+  const syn=set=>[...set].reduce((s,q)=>s^mask[q],0);
+  // 縦1列を横切った回数が奇数なら、守っていた情報が反転している
+  const flipped=set=>[...set].filter(q=>q%D===0).length%2===1;
+  const u=70,ox=180,oy=60,px=i=>ox+i*u,py=j=>oy+j*u;
+  function shape(f){
+    if(f.q.length===4)return `M${px(f.i)} ${py(f.j)}h${u}v${u}h${-u}Z`;
+    if(f.j===-1)return `M${px(f.i)} ${py(0)}a35 35 0 0 1 ${u} 0Z`;
+    if(f.j===D-1)return `M${px(f.i)} ${py(D-1)}a35 35 0 0 0 ${u} 0Z`;
+    if(f.i===-1)return `M${px(0)} ${py(f.j)}a35 35 0 0 0 0 ${u}Z`;
+    return `M${px(D-1)} ${py(f.j)}a35 35 0 0 1 0 ${u}Z`;
+  }
+  function draw(focus){
+    const s=syn(err);let k=0;
+    $('code').innerHTML=face.map(f=>{const lit=f.z&&(s>>k++&1);return `<path d="${shape(f)}" fill="${lit?C.Y:f.z?C.Yl:'#e3e9ed'}" stroke="#f8fafb" stroke-width="3"/>`
+        +(lit?text(px(f.i)+35,f.j===-1?py(0)-10:f.j===D-1?py(D-1)+24:py(f.j)+43,'!','text-anchor="middle" font-weight="900" style="font-size:24px"'):'')}).join('')
+      +Array.from({length:D*D},(_,q)=>{const e=err.has(q),x=px(q%D),y=py(Math.floor(q/D));
+        return circ(x,y,17,`fill="${e?C.F:'#fff'}" stroke="${C.ink}" stroke-width="2.5" data-q="${q}" tabindex="0" role="button" aria-pressed="${e}" aria-label="${Math.floor(q/D)+1}行${q%D+1}列"`)
+        +(fix&&fix.includes(q)?circ(x,y,25,`fill="none" stroke="${C.B}" stroke-width="5" pointer-events="none"`):'')}).join('');
+    const lit=s.toString(2).replace(/0/g,'').length;
+    $('cm').textContent=msg||(err.size===0?'誤りはありません。どこも光りません。':lit?`誤り${err.size}個に対して、${lit}か所が光っています。検査役に見えるのは、この光だけです。`
+      :flipped(err)?'誤りが端から端まで届きました。どこも光らないまま、守っていた情報が反転しています。':'どこも光りませんが、これは害のない組み合わせです。守っている情報は変わりません。');
+    if(focus!=null)$('code').querySelector(`[data-q="${focus}"]`).focus();
+  }
+  const set=a=>{err=new Set(a);fix=null;msg='';draw()};
+  const tog=(q,f)=>{err.has(q)?err.delete(q):err.add(q);fix=null;msg='';draw(f?q:null)};
+  $('code').addEventListener('click',e=>{const q=e.target.dataset.q;if(q!=null)tog(+q)});
+  $('code').addEventListener('keydown',e=>{const q=e.target.dataset.q;if(q!=null&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tog(+q,true)}});
+  $('c0').onclick=()=>set([]);$('c1').onclick=()=>set([11,12,13]);$('c2').onclick=()=>set([10,11,12,13,14]);
+  $('c3').onclick=()=>{let a;do a=Array.from({length:25},(_,q)=>q).filter(()=>Math.random()<.1);while(!a.length);set(a)};
+  $('c4').onclick=()=>{
+    if(!syn(err)){fix=null;msg=err.size?(flipped(err)?'光が1つもないので、復号器は何もしません。情報は反転したままです。':'光がないので何もしません。情報は無事です。'):'直すものがありません。先に誤りを起こしてください。';return draw()}
+    fix=best.get(syn(err));const all=new Set(err);fix.forEach(q=>all.has(q)?all.delete(q):all.add(q));
+    msg=`光り方を説明できる最少の${fix.length}個(青い輪)を反転させます。`+(flipped(all)?`実際の誤りは${err.size}個で、推理が外れました。守っていた情報が反転します。`:'守っていた情報は元どおりです。');draw();
+  };
+  set([12]);
+}
+
+/* 5. Λ */
+{
+  const P=[[2.34,.0038],[9.3,.019],[18,.04]],A=[['FeMoco',1789,7.7e11],['電子の格子模型(32×32)',2076,1.64e10],['ペプチドのNMR',195,6.7e12]];
+  let L=2.34,a=0;
+  const mu=l=>{if(l<=P[0][0])return P[0][1];const i=l<P[1][0]?0:1,[x,y]=P[i],[X,Y]=P[i+1],t=Math.log(l/x)/Math.log(X/x);return y*(Y/y)**t};
+  const lg=(l,d)=>Math.log10(mu(l))+2*Math.log10(d)-(d+1)/2*Math.log10(l);
+  const X=d=>70+(d-3)/117*540,Y=v=>30-v*11.5;
+  const curve=(l,c,w,ex='')=>{let s='';for(let d=3;d<=120;d+=1){const v=lg(l,d);if(v<-20.5)break;s+=(s?'L':'M')+X(d).toFixed(1)+' '+Y(Math.min(0,v)).toFixed(1)}return `<path d="${s}" fill="none" stroke="${c}" stroke-width="${w}" ${ex}/>`};
+  function draw(){
+    const [name,q,t]=A[a],need=Math.log10(.01/(q*t));let d=3;while(lg(L,d)>need)d+=2;
+    const n=2*d*d-1,inb=d<=120;
+    $('lam').innerHTML=[0,-5,-10,-15,-20].map(v=>line(70,Y(v),610,Y(v),C.line,1)+`<text x="60" y="${Y(v)+6}" font-size="16" fill="${C.ink}" text-anchor="end">${v?'10<tspan dy="-7" style="font-size:.7em">−'+-v+'</tspan>':'1'}</text>`).join('')
+      +P.map(p=>curve(p[0],C.sub,1.5,'stroke-dasharray="3 5"')).join('')+curve(L,C.B,4.5)
+      +line(70,Y(need),610,Y(need),C.F,2.5,'stroke-dasharray="7 5"')+text(78,Y(need)+24,'ここまで下げたい','font-weight="700" style="fill:#c21f62"')
+      +(inb?line(X(d),Y(need),X(d),Y(-20),C.F,1.5)+circ(X(d),Y(lg(L,d)),8,`fill="${C.F}"`):'')
+      +[3,40,80,120].map(v=>text(X(v),284,v,'text-anchor="middle"')).join('')+text(340,316,'一辺の長さ d','text-anchor="middle"');
+    $('llo').textContent=L.toFixed(L<10?2:1);$('ld').textContent=d;$('lp').textContent=jp(n)+'個';$('lt').textContent=jp(n*q)+'個';
+    $('lm').textContent=`${name}は、論理量子ビット${q.toLocaleString('ja-JP')}個。`+(inb?`一辺を2つ伸ばすたびに失敗率がおよそ${L.toFixed(1)}分の1になり、${d}で足ります。`:'下がり方が緩すぎて、必要な一辺が図の外に出ました。');
+    press('lb',v=>Math.abs(v-L)<.005);press('la',v=>+v===a);
+  }
+  on('ll',()=>{L=10**($('ll').value/100);draw()});
+  pick('lb',v=>{L=v;$('ll').value=Math.log10(v)*100;draw()});pick('la',v=>{a=v;draw()});draw();
+}
+
+/* 6. ばらつき: 平均100の対数正規分布 */
+{
+  // 正規分布の分位点(二分法で十分)
+  const cdf=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+  const z=Array.from({length:200},(_,i)=>{let a=-5,b=5;for(let k=0;k<40;k++){const m=(a+b)/2;cdf(m)<(i+.5)/200?a=m:b=m}return a}),o=shuffled(200,5);
+  function draw(){
+    const cv=$('tv').value/100,s=Math.sqrt(Math.log(1+cv*cv));let bad=0,h='';
+    for(let i=0;i<200;i++){const T=100*Math.exp(s*z[o[i]]-s*s/2),b=T<30;bad+=b;
+      h+=rect(16+(i%20)*30.5,14+Math.floor(i/20)*20,27,16.5,`fill="${b?C.F:C.B}" opacity="${b?1:Math.min(1,.12+T/200).toFixed(2)}"`)}
+    $('tail').innerHTML=h+rect(16,232,16,16,`fill="${C.F}"`)+text(40,246,'短命')+[.25,.6,1].map((v,i)=>rect(130+i*18,232,16,16,`fill="${C.B}" opacity="${v}"`)).join('')+text(192,246,'濃いほど長寿命');
+    $('tvo').textContent='±'+$('tv').value+' μs';$('tb').textContent=bad+'個';$('ta').textContent=(1+cv*cv).toFixed(2)+'倍';
+    $('tm').textContent=cv===0?'全部が同じ100マイクロ秒。これを基準にします。':`平均は同じなのに、壊れやすさは${(1+cv*cv).toFixed(2)}倍です。`+(Math.abs(cv-.71)<.005?'±71は、論文が現状の値としたばらつきです。':bad?'短命の量子ビットが足を引っ張っています。':'まだ短命のものは出ていません。');
+  }
+  on('tv',draw);draw();
+}
+
+/* 7. 復号の待ち行列: 待ち = 速さの比 ×(計算1回分 + 前回の待ちの間にたまった分) */
+{
+  function draw(){
+    const f=+$('bf').value,w=[];let x=0;for(let i=0;i<20;i++)w.push(x=f*(1+x));
+    const Y=v=>240-Math.min(v,20)*10.5;
+    $('back').innerHTML=line(40,240,610,240,C.ink,1.5)+w.map((v,i)=>rect(46+i*28,Y(v),22,240-Y(v),`fill="${f<1?C.B:C.F}"`)+(v>20?`<path fill="${C.F}" d="M${46+i*28} 26h22l-11-16Z"/>`:'')).join('')
+      +text(57,264,'1','text-anchor="middle"')+text(589,264,'20','text-anchor="middle"')+text(325,276,'復号を待つ回数(何回目か)','text-anchor="middle"');
+    $('bfo').textContent=f.toFixed(2)+'倍';
+    $('bm').textContent=`検査が出る速さの${f.toFixed(2)}倍の時間がかかる場合。`+(f<.995?`待ちは計算${(f/(1-f)).toFixed(1)}回分で頭打ちになります。`:f<1.005?'待ちが一定の幅で伸び続けます。':`20回目の待ちは計算${jp(w[19])}回分。待つ間にたまった分が、次の待ちを長くします。`);
+  }
+  on('bf',draw);draw();
+}
+
+/* 8. 回路を切る */
+{
+  function draw(){
+    const n=+$('kn').value;let h=rect(16,20,220,130,`fill="${C.Bl}"`)+rect(404,20,220,130,`fill="${C.Yl}"`)+text(126,91,'量子計算 A','text-anchor="middle" font-weight="700"')+text(514,91,'量子計算 B','text-anchor="middle" font-weight="700"');
+    for(let i=0;i<10;i++){const y=30+i*12.2;h+=i<n?line(236,y,300,y,C.F,3)+line(340,y,404,y,C.F,3):''}
+    $('knit').innerHTML=h;$('kno').textContent=n+'か所';
+    $('km').textContent=n?`試行の回数は 9の${n}乗、${jp(9**n)}倍。`+(n>3?'切る場所を増やすと、すぐに手に負えなくなります。':'これくらいなら、並列計算で補えます。'):'つながりがなければ、別々に計算するだけで済みます。';
+  }
+  on('kn',draw);draw();
+}
+</script>
+</body>
+</html>
