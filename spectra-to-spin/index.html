@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>線の数とスピン | manabu</title>
+<meta name="description" content="磁場をかけると、線が4本に割れる。奇数本しか出ないはずなのに。線の数を合わせるだけで、電子のスピンが要ることを、触って確かめる教材">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14263d;--sub:#4b5d73;--bg:#e6edf0;--panel:#f8fafb;--line:#b4c2cb;--L:#1c4fd6;--Lbg:#c9d8f7;--R:#e39a00;--Rt:#875800;--Rbg:#f8e2b2;--F:#c21f62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{padding-top:18px}
+a{color:var(--L);text-underline-offset:.2em}
+h1,h2,h3{line-height:1.35;font-weight:900;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(2.2rem,7.4vw,4.4rem);line-height:1.15;margin:1.6rem 0 1rem}
+h2{font-size:clamp(1.55rem,4.4vw,2.3rem);margin:0 0 1rem}
+h3{font-size:1.15rem;margin:2rem 0 .4rem}
+p{margin:0 0 1.1rem;max-width:40em}
+section{padding:clamp(56px,9vw,96px) 0 0}
+b.l{color:var(--L)}b.r{color:var(--Rt)}b.f{color:var(--F)}
+.lab{background:var(--panel);border:2px solid var(--ink);margin:1.6rem 0}
+.lab svg{display:block;width:100%;height:auto}
+.ctl{padding:14px 18px;border-top:2px solid var(--ink);display:grid;gap:10px}
+.ctl label{display:grid;grid-template-columns:11em 1fr 5em;gap:14px;align-items:center;font-weight:700}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.95rem;font-weight:700;line-height:1.4;padding:8px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--F);outline-offset:3px}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.read>div{padding:10px 18px}.read>div+div{border-left:1px solid var(--line)}
+.read span{display:block;font-size:.88rem;color:var(--sub);line-height:1.5}
+.read strong{font-size:1.4rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.say{padding:12px 18px;border-top:1px solid var(--line);font-weight:700;margin:0;max-width:none;min-height:4.6em}
+.two{display:grid;grid-template-columns:1fr 1fr}.two>*+*{border-left:1px solid var(--line)}
+.cap{padding:10px 18px 0;font-weight:700;line-height:1.5}
+.key{font-size:clamp(1.15rem,2.8vw,1.45rem);font-weight:700;line-height:1.7;padding-left:18px;border-left:6px solid var(--F);margin:1.6rem 0}
+pre{margin:0;padding:18px;overflow-x:auto;font:400 14.5px/1.75 ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;tab-size:2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+.num td,.num th{text-align:right;padding:7px 18px}
+.bar{padding:12px 18px 4px}.bar p{margin:0;line-height:1.5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:700;max-width:none}
+.bar i{display:block;height:20px;margin-top:4px;min-width:3px}
+.note{color:var(--sub);font-size:.95rem}
+[data-drag]{cursor:grab;touch-action:none}
+footer{padding:80px 0 60px}
+@media(max-width:620px){
+.lab>svg text{font-size:23px!important}.two{grid-template-columns:1fr}.two>*+*{border-left:0;border-top:1px solid var(--line)}
+.ctl label{grid-template-columns:1fr auto}.ctl label input{grid-column:1/-1;grid-row:2}
+.read>div{padding:10px}.read strong{font-size:1.1rem}
+#ev thead{display:none}#ev tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#ev td,#ev th{display:block;border:0;padding:2px 0}
+}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+.num th{white-space:nowrap}li{max-width:40em}
+.num th:first-child,.num td:first-child,.num .t{text-align:left}
+.row{display:grid;grid-template-columns:11em 1fr;gap:8px 14px;align-items:center;font-weight:700}
+@media(max-width:620px){.row{grid-template-columns:1fr}td,th{padding-right:10px}}
+</style>
+</head>
+<body>
+<nav class="w"><a href="../">教材メニューへ戻る</a></nav>
+<main class="w">
+
+<header>
+<h1>線が4本に割れた。<wbr>4本は、出てはいけない。</h1>
+<p>ナトリウムの明るい黄色い線に磁場をかけると、線が割れます。古典物理が予想する本数は3本です。実際に出るのは4本と6本でした。</p>
+<div class="lab">
+<svg id="hero" viewBox="0 0 640 230" role="img" aria-label="磁場をかけたときに分かれる線の位置。青はΔm=0、黄はΔm=±1の成分"></svg>
+<div class="ctl">
+<div class="btns" id="hk"><button data-v="n">古典の予想</button><button data-v="1">D₁ の観測</button><button data-v="2">D₂ の観測</button></div>
+<label>磁場<input type="range" id="hb" min="0" max="5" step="0.1" value="3"><output id="hbo"></output></label>
+</div>
+<div class="read"><div><span>線の本数</span><strong id="hn"></strong></div><div><span>いちばん外側のずれ</span><strong id="hw"></strong></div><div><span>真ん中の線</span><strong id="hc"></strong></div></div>
+<p class="say" id="hs" aria-live="polite"></p>
+</div>
+<p>3本と4本の差は、精度の問題ではありません。<b>本数が偶数になること自体</b>が、当時の理論では起こりえませんでした。この教材は、線の数と間隔を合わせるだけで、<b>電子に「スピン」と「g=2」が要る</b>ことが出てくる過程を順に辿ります。式は全部、このページが実際に計算しています。</p>
+<p class="note">D₁ は 589.59 nm、D₂ は 589.00 nm の線です。ずれの単位 cm⁻¹ は、波長ではなく振動数に比例した目盛で、分光では標準です。1テスラあたり 0.4669 cm⁻¹ が基準になります。</p>
+</header>
+
+<section id="balmer">
+<h2>すべては、意味のない数合わせから始まった</h2>
+<p>1885年、バーゼルの数学教師バルマーは、水素の4本の線の波長を眺めて、ある式に合うことを見つけました。物理的な動機はありません。<b>割り算を合わせただけ</b>です。</p>
+<p class="key">λ = B × m² / (m² − k)、m = 3, 4, 5, 6</p>
+<p>2つのつまみを動かして、観測された位置(下の黒い印)に合わせてください。</p>
+<div class="lab">
+<svg id="bal" viewBox="0 0 640 200" role="img" aria-label="計算した線の位置と、観測された4本の位置"></svg>
+<div class="ctl">
+<label>B (nm)<input type="range" id="bb" min="350" max="382" step="0.01" value="352"><output id="bbo"></output></label>
+<label>引く数 k<input type="range" id="bk" min="1" max="9" step="1" value="3"><output id="bko"></output></label>
+<div class="btns"><button id="bans">バルマーの答え</button></div>
+</div>
+<div class="read"><div><span>いちばん大きいずれ</span><strong id="bd"></strong></div><div><span>系列の限界</span><strong id="bl"></strong></div><div><span>合っているか</span><strong id="bo"></strong></div></div>
+<p class="say" id="bs" aria-live="polite"></p>
+</div>
+<p>k = 4、B = 364.56 nm で合います。m を 7 以上にすると、まだ誰も見ていない線が予言されます。バルマーはそれを書き、のちに見つかりました。</p>
+<p>1888年、リュードベリがこの形を全系列に広げました。</p>
+<p class="key">1 / λ = R × (1/n₁² − 1/n₂²)</p>
+<p>ここで <b>R は測っただけの数</b>です。109677 cm⁻¹。なぜその値なのか、誰も答えられませんでした。この宿題が25年続きます。</p>
+</section>
+
+<section id="bohr">
+<h2>測っただけの数が、他の定数から出た</h2>
+<p>1913年、ボーアは R を組み立てました。使ったのは3つの測定値だけです。電気素量 e、電子の e/m、プランク定数 h。</p>
+<p class="key">R = 2π² m e⁴ / h³ &nbsp;(m = e ÷ e/m)</p>
+<p>当時知られていた値を入れると、何が起きるか確かめてください。つまみを動かすと、線の位置そのものが動きます。</p>
+<div class="lab">
+<svg id="ryd" viewBox="0 0 640 210" role="img" aria-label="計算したリュードベリ定数から引いた線の位置と、観測位置の比較"></svg>
+<div class="ctl">
+<label>e &nbsp;(10⁻¹⁰ esu)<input type="range" id="re" min="4.2" max="5.2" step="0.005" value="4.7"><output id="reo"></output></label>
+<label>h &nbsp;(10⁻²⁷ erg s)<input type="range" id="rh" min="6" max="7.2" step="0.005" value="6.5"><output id="rho"></output></label>
+<label>e/m (10¹⁷ esu/g)<input type="range" id="rm" min="5" max="5.6" step="0.005" value="5.31"><output id="rmo"></output></label>
+<div class="btns" id="rp"><button data-v="1913">1913年に知られていた値</button><button data-v="now">現在の値</button></div>
+</div>
+<div class="read"><div><span>計算した R (10¹⁵/s)</span><strong id="rc"></strong></div><div><span>分光から得た R (10¹⁵/s)</span><strong>3.2898</strong></div><div><span>ずれ</span><strong id="rd"></strong></div></div>
+<p class="say" id="rs" aria-live="polite"></p>
+</div>
+<p>1913年の値では6%近くずれます。それでも決定的でした。<b>e も h も、当時その程度の精度でしか測れていなかった</b>からです。意味のなかった数が、まったく別の実験で測った3つの定数の組み合わせで書けた。これが理論を勝たせました。</p>
+<p>ただし、導出の中身は乱暴です。ボーアは「電子が n 番目の状態に落ちるとき、振動数 f の量子を n 個、各 hf/2 だけ放つ」と置きました。のちに教科書が書く「角運動量が ħ の整数倍」ではありません。ラザフォードはすぐ手紙を書いています。</p>
+<p class="key">電子は飛び移る<i>前</i>に、どの振動数で放射するかを決めていなければならない。どうやってそれを知るのか。</p>
+<p>答えはありませんでした。それでも R が出たので、理論は残りました。</p>
+</section>
+
+<section id="alpha">
+<h2>細かく見ると、1本ではなかった</h2>
+<p>分解能を上げると、水素の赤い線(Hα)は1本ではありません。ゾンマーフェルトは1916年、軌道を楕円まで広げ、さらに<b>相対論で質量が増える効果</b>を足して、この割れ方を計算しました。そこに新しい数が現れます。</p>
+<p class="key">α = e² / ħc ≒ 1 / 137</p>
+<p>分裂幅は α² に比例します。α を動かして、幅がどう変わるか見てください。</p>
+<div class="lab">
+<svg id="fs" viewBox="0 0 640 272" role="img" aria-label="水素のn=2の2つの準位と、分光器で見える線の形"></svg>
+<div class="ctl">
+<label>1/α<input type="range" id="fa" min="40" max="400" step="1" value="137"><output id="fao"></output></label>
+<label>分解能 λ/Δλ<input type="range" id="fr" min="3" max="7" step="0.05" value="5"><output id="fro"></output></label>
+</div>
+<div class="read"><div><span>α²</span><strong id="fv"></strong></div><div><span>n=2 の分裂幅</span><strong id="fw"></strong></div><div><span>見分けられるか</span><strong id="fo"></strong></div></div>
+<p class="say" id="fms" aria-live="polite"></p>
+</div>
+<p>1/137 のとき、幅は 0.365 cm⁻¹ になります。実測と合います。<b>α² ≒ 0.000053</b> という小ささが、「微細」構造という名前の由来です。</p>
+<p>この一致は見事でしたが、<b>理由は間違っていました</b>。ゾンマーフェルトは楕円の離心率の効果だと考えていました。正体はスピンです。なぜ間違ったまま数が合ったのかは、<a href="#dirac">あとの節</a>で判明します。</p>
+</section>
+
+<section id="lande">
+<h2>線の数を合わせると、半整数が出てくる</h2>
+<p>ここが本題です。磁場の中で準位がどう割れるかは、1つの数 g で決まります。</p>
+<p class="key">ずれ = g × m × (磁場の強さ)</p>
+<p>m は準位の「段」の番号で、−J から J まで1ずつです。電子を小さな電流の輪だと思えば g = 1 です。これが古典の予想でした。</p>
+<p>では、観測の4本と6本に合わせてみてください。つまみは2つだけです。<b>電子のスピン</b>をいくつと置くか、そして<b>スピンの g</b>をいくつにするかです。</p>
+<div class="lab">
+<svg id="lan" viewBox="0 0 640 366" role="img" aria-label="上下の準位が磁場で割れる様子と、予想される線、観測された線の比較"></svg>
+<div class="ctl">
+<div class="row"><span>合わせる相手</span><div class="btns" id="lt"><button data-v="1">D₁ (4本)</button><button data-v="2">D₂ (6本)</button></div></div>
+<div class="row"><span>電子のスピン</span><div class="btns" id="ls"><button data-v="0">0</button><button data-v="0.5">1/2</button></div></div>
+<label>スピンの g<input type="range" id="lg" min="0" max="3" step="0.05" value="1"><output id="lgo"></output></label>
+</div>
+<div class="read"><div><span>予想の本数</span><strong id="ln"></strong></div><div><span>位置のずれ</span><strong id="ld"></strong></div><div><span>一致</span><strong id="lo"></strong></div></div>
+<p class="say" id="lms" aria-live="polite"></p>
+</div>
+<p>気づくことが3つあります。</p>
+<ol>
+<li><b>g = 1 では、何をしても3本</b>です。スピンを 1/2 にしても変わりません。正常ゼーマン効果と呼ばれるものが、これです。</li>
+<li><b>スピン 0 では、何をしても3本</b>です。g をいくら動かしても、真ん中の線が消えません。m に 0 の段があるかぎり、ずれ 0 の線が必ず残るからです。</li>
+<li>スピンを 1/2 にすると m は ±1/2 になり、0 の段が消えます。<b>真ん中の線がなくなり、本数が偶数になれる</b>のは、このときだけです。</li>
+</ol>
+<p class="key">4本という偶数が、半整数を要求した。</p>
+<p>そして間隔を合わせると、g はちょうど <b>2</b> になります。1 ではなく 2 です。電流の輪としては説明がつきません。</p>
+<p>ランデは1921年、これをデータから見つけました。式は次のとおりです。</p>
+<p class="key">g = 1 + [ J(J+1) + S(S+1) − L(L+1) ] / [ 2J(J+1) ]</p>
+<p>この式で D 線の3つの準位を計算すると、g は <b>2</b>、<b>2/3</b>、<b>4/3</b> になります。観測と完全に合います。しかし当時、<b>半整数にも g=2 にも理由はありませんでした</b>。ただ合うというだけの数です。パウリはこの時期、コペンハーゲンの街でこう答えたと伝えられます。</p>
+<p class="key">異常ゼーマン効果を考えている人間が、どうして幸せそうな顔をしていられるのか。</p>
+</section>
+
+<section id="two">
+<h2>「2」は、別の場所からも要求された</h2>
+<p>同じころ、まったく別の事実からも 2 が出ていました。周期表です。電子が入れる席の数は 2, 8, 18, 32 と並びます。</p>
+<p>パウリは1925年、4つの番号 (n, l, m, もう1つ) が同じ席には電子が1個しか入らない、と置きました。最後の1つが<b>2通り</b>なら、席の数は計算できます。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th>n</th><th>l ごとの段の数</th><th>合計 × 2</th><th>実際の席</th></tr></thead><tbody id="shell"></tbody></table></div>
+<p>合います。パウリはこの「2通り」に模型を与えることを、はっきり拒みました。</p>
+<p class="key">古典的に記述できない二価性 (klassisch nicht beschreibbare Zweideutigkeit)</p>
+<p>1925年1月、クローニヒは素直に「電子が自転していれば」と考え、微細構造を計算しました。出た答えは実験の<b>ちょうど2倍</b>でした。パウリに見せたところ、別の理由で一蹴されます。その理由は定量的でした。</p>
+<p>球が磁石として μ<sub>B</sub> ぶんの強さを持つには、どれだけ速く回る必要があるか。半径を動かして確かめてください。</p>
+<div class="lab">
+<svg id="spn" viewBox="0 0 640 240" role="img" aria-label="自転する球の半径と、必要な赤道の速さ"></svg>
+<div class="ctl">
+<label>電子の半径<input type="range" id="sr" min="-13.7" max="-10.2" step="0.01" value="-12.55"><output id="sro"></output></label>
+<div class="btns" id="sp"><button data-v="cl">古典電子半径</button><button data-v="co">ħ/mc</button></div>
+</div>
+<div class="read"><div><span>必要な赤道の速さ</span><strong id="sv"></strong></div><div><span>光速の何倍</span><strong id="sx"></strong></div><div><span>可能か</span><strong id="so"></strong></div></div>
+<p class="say" id="sms" aria-live="polite"></p>
+</div>
+<p>古典電子半径では、赤道が<b>光速の171倍</b>で回る必要があります。速さを光速以下にするには、半径を170倍ほどに広げるしかありません。それは当時の散乱実験と合いませんでした。クローニヒは発表をやめます。</p>
+<p>同じ年の11月、ウーレンベックとハウトスミットが同じ着想を投稿しました。エーレンフェストは原稿を送ってしまったあとでローレンツから同じ反論を受け取り、2人にこう言ったと伝えられます。</p>
+<p class="key">君たちは十分に若いのだから、多少の馬鹿をやる余裕がある。</p>
+<p>つまり、<b>自転する球という絵は最初から成り立っていません</b>。生き残ったのは「2通りある」「g は 2」という数だけでした。</p>
+<p class="note">1周して向きが戻らないという、スピン 1/2 のもう1つの顔は<a href="../spin-statistics/#spin">スピンと統計の教材</a>で扱っています。</p>
+</section>
+
+<section id="thomas">
+<h2>では、クローニヒの2倍はどこから来たのか</h2>
+<p>電子から見ると、原子核のほうが回って見えます。動く電荷は磁場を作るので、電子のスピンはその磁場を感じます。素直に計算すると、分裂幅は実測の<b>2倍</b>になります。</p>
+<p>1926年、トーマスが見落としを指摘しました。<b>電子の静止系そのものが回っている</b>のです。速さを変える操作(ローレンツ変換)は、続けて2回行うと、単に速さを変えるだけでなく<b>向きも回る</b>という性質があります。</p>
+<p>円軌道に沿って矢印を運んでみてください。向きを変えずに運んでいるのに、1周すると戻りません。</p>
+<div class="lab">
+<div class="two">
+<div><div class="cap">運んでいる矢印</div><svg id="tA" viewBox="0 0 320 244" role="img" aria-label="円軌道に沿って運ばれる矢印"></svg></div>
+<div><div class="cap">出発点と比べる</div><svg id="tB" viewBox="0 0 320 244" role="img" aria-label="出発点の向きと、戻ってきた矢印の向きの差"></svg></div>
+</div>
+<div class="ctl">
+<label>速さ (v/c)<input type="range" id="tv" min="0" max="0.95" step="0.01" value="0.6"><output id="tvo"></output></label>
+<label>運んだ角度<input type="range" id="tt" min="0" max="720" step="5" value="360"><output id="tto"></output></label>
+</div>
+<div class="read"><div><span>γ</span><strong id="tg"></strong></div><div><span>矢印の回転</span><strong id="tr"></strong></div><div><span>1周あたり</span><strong id="tp"></strong></div></div>
+<p class="say" id="tms" aria-live="polite"></p>
+</div>
+<p>この回転の速さは、素直な計算で出た歳差の<b>ちょうど半分</b>で、向きは逆です。差し引くと半分が残ります。</p>
+<p class="key">2 − 1 = 1。因子2が消えた。</p>
+<div class="lab">
+<div class="bar"><p><span>素直な計算</span><span>0.730 cm⁻¹</span></p><i style="background:var(--R);width:100%"></i></div>
+<div class="bar"><p><span>トーマスの補正後</span><span>0.365 cm⁻¹</span></p><i style="background:var(--L);width:50%"></i></div>
+<div class="bar" style="padding-bottom:16px"><p><span>水素 n=2 の実測</span><span>0.365 cm⁻¹</span></p><i style="background:var(--F);width:50%"></i></div>
+</div>
+<p>原子の中では v/c は α、つまり 1/137 ほどです。上のつまみを 0.01 にすると、1周の回転は 0.02度 しかありません。それでも、スピンの歳差と同じ土俵で効くので、幅が2倍か等倍かを分けます。</p>
+<p>力学ではなく、<b>座標の取り替え方だけから出てくる効果</b>です。パウリは数か月抵抗したのち、受け入れました。</p>
+</section>
+
+<section id="dirac">
+<h2>1916年の式が、なぜ当たっていたのか</h2>
+<p>1928年、ディラックが相対論と量子論を両立させる式を書くと、2つのことが自動的に出ました。</p>
+<p>1つめ。磁石としての強さが、仮定なしに g = 2 になります。ランデが数合わせで入れた 2 です。</p>
+<p>2つめ。準位の式が厳密に解けます。そして展開すると、ゾンマーフェルトの式で <b>k を j + 1/2 に置き換えたもの</b>になりました。k も j + 1/2 も 1 から n までを走ります。<b>だから数が同じだったのです。</b></p>
+<p>下で切り替えてください。線の高さは、このページが両方の式から計算しています。</p>
+<div class="lab">
+<svg id="dia" viewBox="0 0 640 300" role="img" aria-label="水素n=2の微細構造。ゾンマーフェルト、ディラック、ラム以後の3通りの見方"></svg>
+<div class="ctl"><div class="btns" id="dk"><button data-v="s">ゾンマーフェルト 1916</button><button data-v="d">ディラック 1928</button><button data-v="l">1947年以後</button></div></div>
+<p class="say" id="dms" aria-live="polite"></p>
+</div>
+<p>12年間、誰も食い違いに気づけませんでした。<b>同じ数を出す式が2つあり、片方は理由が間違っていた</b>わけです。差が見えるには、もっと細かい測定が要りました。</p>
+<p>1947年、ラムとレザフォードは、どちらの式でも重なるはずの 2s と 2p が、約1000 MHz ずれていることを示します(現在の値は1057 MHz)。同じ年、クッシュとフォーリーは g が 2 より <b>0.12%ほど大きい</b>ことを測りました。翌1948年、シュウィンガーがその量を計算します。</p>
+<p class="key">(g − 2) / 2 = α / 2π = 0.001161</p>
+<p>ここで、最初の節で意味もなく出てきた α が、また現れます。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th>年</th><th>g の値</th><th class="t">出どころ</th></tr></thead><tbody id="gt"></tbody></table></div>
+<p>現在、この量は理論と実験が10桁以上一致していて、物理学でもっとも精密に検証された数です。</p>
+</section>
+
+<section id="history">
+<h2>当時の人は、納得できたのか</h2>
+<p>できていません。この教材の筋道は、あとから整理したものです。実際には<b>合う数が先に見つかり、意味は10年以上あとから追いつきました</b>。</p>
+<p>とくに、スピンという言葉が指すものは3回入れ替わっています。最初は「原子核と閉殻が持つ何か」、次に「電子の自転」、最後に「回転に対する2通りの応じ方」です。真ん中の絵だけが残り、しかもそれは誤りでした。</p>
+<table id="ev">
+<thead><tr><th>年</th><th>できごと</th><th>そのとき分かっていなかったこと</th></tr></thead>
+<tr><th>1885</th><td>バルマーが波長の式を見つけた</td><td>なぜその形なのか</td></tr>
+<tr><th>1913</th><td>ボーアが R を基本定数から出した</td><td>なぜ飛び移る前に振動数が決まるのか</td></tr>
+<tr><th>1916</th><td>ゾンマーフェルトが微細構造を説明し、α を導入した</td><td>合った理由(楕円ではなくスピンだった)</td></tr>
+<tr><th>1921</th><td>ランデが g 因子を当てはめで見つけた</td><td>なぜ半整数なのか、なぜ g=2 なのか</td></tr>
+<tr><th>1922</th><td>シュテルンとゲルラッハが銀原子を2本に分けた</td><td>見ていたのが軌道ではなくスピンだったこと</td></tr>
+<tr><th>1925</th><td>パウリが排他律を出し、クローニヒの自転模型を退けた</td><td>2通りの正体</td></tr>
+<tr><th>1925</th><td>ウーレンベックとハウトスミットが自転として発表した</td><td>因子2の出どころ</td></tr>
+<tr><th>1926</th><td>トーマスが歳差で因子2を解決した</td><td>g=2 の理由</td></tr>
+<tr><th>1928</th><td>ディラックの式から g=2 が自動的に出た</td><td>g が厳密には2でないこと</td></tr>
+<tr><th>1947</th><td>ラム、クッシュらが、ディラックからのずれを測った</td><td>—</td></tr>
+</table>
+<p style="margin-top:1.2rem">1922年の実験は、とくに皮肉です。当時は<b>軌道</b>角運動量の向きが量子化されている証拠と読まれました。ところが銀原子の基底状態は L = 0 で、軌道の角運動量はありません。見えていたのは純粋なスピンでした。スピンという概念ができる3年前の実験が、あとから意味を書き換えられたことになります。</p>
+</section>
+
+<section id="code">
+<h2>オブジェクトとして書く</h2>
+<p>下は、このページの図を<b>実際に動かしているコードそのもの</b>です。答えは書き込んでいません。定数を入れて、式を計算しているだけです。</p>
+<div class="lab"><pre id="src" tabindex="0" aria-label="モデルのコード"></pre></div>
+<p>これに値を入れた結果です。</p>
+<div class="lab scroll"><table class="num"><thead><tr><th>量</th><th>計算</th><th>測定</th></tr></thead><tbody id="chk"></tbody></table></div>
+<p>最後の2行が、12年間誰も気づかなかった一致です。ゾンマーフェルトの k に 1 と 2 を、ディラックの j に 1/2 と 3/2 を入れると、小数点以下4桁まで同じ値が出ます。式の形も、物理的な意味も、まったく違うのにです。</p>
+</section>
+
+<section id="limits">
+<h2>この説明が省いていること</h2>
+<p>Hα の実際の成分は7本です。この教材では、いちばん大きく効く n=2 の分裂だけを扱いました。分光器で2本に見えるのは、残りが近すぎて重なるためです。</p>
+<p>微細構造の式は α² までの近似です。α⁴ 以上の項があるので、ゾンマーフェルトとディラックの一致も厳密ではありません。表の桁を増やすと、10桁目あたりから食い違います。</p>
+<p>トーマスの節では、回転の<b>大きさ</b>が歳差の半分であることだけを示しました。符号が逆になること、つまり足すのではなく引くことは、計算していません。向きまで追うには、スピンの運動方程式を立てる必要があります。</p>
+<p>ボーアの節で使った1913年の値は、論文が引用していた値です。当時は e も h も、測る人によって数%違いました。現在の値での一致は6桁ですが、それは後年の測定の精度であって、1913年の議論の強さではありません。</p>
+<p>その6桁の一致も、核が動かないとした場合の話です。水素そのものの実測は 3.2881×10¹⁵ で、0.05% ずれます。核も電子といっしょに少し回るためで、ボーア自身が1914年に補正しました。この教材の比較相手 3.2898×10¹⁵ は、その補正を戻した値です。</p>
+<p>「スピン」の正体、つまり回転に対する2通りの応じ方そのものと、それが粒子の統計性を決める理由は、この教材では扱いません。<a href="../spin-statistics/">スピンと統計</a>が続きです。</p>
+<h3>参考資料</h3>
+<ul>
+<li>Mehra &amp; Rechenberg, <i>The Historical Development of Quantum Theory</i> (Springer) — この教材の筋道は、Vol. 1 Part 1(バルマーからゾンマーフェルトまで)、Part 2(異常ゼーマンからトーマスまで)、Vol. 6 Part 1(ディラック)の記述順に従っています。巻の対応は目安で、ページ番号は付けていません。</li>
+<li>朝永振一郎『スピンはめぐる』(みすず書房) — 同じ話題を、計算を省かずに追った日本語の本</li>
+<li><a href="https://ui.adsabs.harvard.edu/abs/1913PMag...26....1B">Bohr, On the Constitution of Atoms and Molecules (1913)</a></li>
+<li><a href="https://link.aps.org/doi/10.1103/PhysRev.74.250">Kusch &amp; Foley, The Magnetic Moment of the Electron (1948)</a></li>
+<li><a href="https://link.aps.org/doi/10.1103/PhysRev.72.241">Lamb &amp; Retherford, Fine Structure of the Hydrogen Atom (1947)</a></li>
+<li><a href="https://www.nature.com/articles/117514a0">Thomas, The Motion of the Spinning Electron (1926)</a></li>
+<li><a href="https://physicstoday.scitation.org/doi/10.1063/1.1650229">Friedrich &amp; Herschbach, Stern and Gerlach (Physics Today, 2003)</a> — 1922年の実験が読み替えられた経緯</li>
+<li><a href="https://www.lorentz.leidenuniv.nl/history/spin/goudsmit.html">Goudsmit, The discovery of the electron spin</a> — 本人の回想</li>
+</ul>
+</section>
+</main>
+<footer class="w"><a href="../">教材メニューへ戻る</a></footer>
+
+<script id="model">
+// ── リュードベリ定数を、基本定数だけから組み立てる(ボーア 1913) ──
+// e: 電気素量[esu]、eOverM: e/m[esu/g]、h: プランク定数[erg s]
+function rydberg(e, eOverM, h) {
+  const m = e / eOverM;                              // 電子の質量[g]
+  return 2 * Math.PI ** 2 * m * e ** 4 / h ** 3;     // 振動数[1/s]
+}
+
+// ── ランデの g 因子(1921)。gs は電子スピンの g ──
+function lande(L, S, J, gs) {
+  if (J === 0) return 0;
+  const d = 2 * J * (J + 1);
+  return (J*(J+1) + L*(L+1) - S*(S+1)) / d
+       + gs * (J*(J+1) + S*(S+1) - L*(L+1)) / d;
+}
+
+// ── 磁場で線が割れる位置。単位は μB·B。up/lo は [L, S, J] ──
+// pi は Δm=0 の成分で、偏光が違う
+function zeeman(up, lo, gs) {
+  const gu = lande(...up, gs), gl = lande(...lo, gs), seen = new Map();
+  for (let a = -up[2]; a <= up[2]; a++)
+    for (let b = -lo[2]; b <= lo[2]; b++) {
+      if (Math.abs(a - b) > 1) continue;
+      const s = +(a * gu - b * gl).toFixed(6);
+      if (!seen.has(s)) seen.set(s, a === b);
+    }
+  return [...seen].map(([shift, pi]) => ({ shift, pi })).sort((x, y) => x.shift - y.shift);
+}
+
+// ── 微細構造。単位は Rhc。a は α ──
+// k にゾンマーフェルトの方位量子数(1〜n)を入れると 1916年の式
+function sommerfeld(n, k, a) {
+  return -(1 / n ** 2) * (1 + a * a / n ** 2 * (n / k - 0.75));
+}
+// ディラックの厳密解(1928)。j は全角運動量
+function dirac(n, j, a) {
+  const K = j + 0.5, d = n - K + Math.sqrt(K * K - a * a);
+  return (Math.pow(1 + a * a / (d * d), -0.5) - 1) / (a * a / 2);
+}
+
+// ── 自転する球に必要な赤道の速さ。r は半径[cm]、返り値は v/c ──
+// 一様な球が角運動量 ħ/2 を持つ条件。ħ/mc = 3.8616e-11 cm
+function equator(r) { return 1.25 * 3.8616e-11 / r; }
+
+// ── ローレンツ変換を続けたときに残る回転(トーマス歳差)。1周あたり ──
+function thomas(beta) { return 360 * (1 / Math.sqrt(1 - beta * beta) - 1); }
+</script>
+<script>
+const $=id=>document.getElementById(id), C={L:'#1c4fd6',R:'#c98600',Rt:'#875800',Lbg:'#c9d8f7',F:'#c21f62',ink:'#14263d',line:'#b4c2cb',sub:'#4b5d73'};
+const rad=d=>d*Math.PI/180;
+const num=(x,n=2)=>{const s=Math.abs(x).toFixed(n);return (x<0&&+s!==0?'−':'')+s};
+const line=(x1,y1,x2,y2,c,w=2,ex='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const circ=(x,y,r,ex)=>`<circle cx="${x}" cy="${y}" r="${r}" ${ex}/>`;
+const text=(x,y,s,ex='')=>`<text x="${x}" y="${y}" font-size="16" fill="${C.ink}" ${ex}>${s}</text>`;
+const mid='text-anchor="middle"';
+// 数学の向き(上が正)の矢印 (dx,dy) を (x,y) から描く
+function arrow(x,y,dx,dy,c,w=6){
+  const l=Math.hypot(dx,dy); if(l<.5) return '';
+  const h=Math.min(w*2.6,l*.6), ux=dx/l, uy=-dy/l, ex=x+dx, ey=y-dy, bx=ex-ux*h, by=ey-uy*h, s=h*.52;
+  return line(x,y,bx+ux,by+uy,c,w)+`<path fill="${c}" d="M${ex} ${ey}L${bx-uy*s} ${by+ux*s}L${bx+uy*s} ${by-ux*s}Z"/>`;
+}
+const poly=(p,c,w,ex='')=>`<path d="M${p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const on=(id,f)=>$(id).addEventListener('input',f);
+const put=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
+const set=(id,s)=>{$(id).textContent=s};
+// 1つだけ選べるボタン列
+function choice(id,first,f){let v=first;const b=[...$(id).children];
+  const show=()=>b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));
+  b.forEach(x=>x.onclick=()=>{v=x.dataset.v;show();f()});show();return ()=>v}
+const ALPHA=1/137.035999, MUB=0.4668645;   // μB·B/hc [cm⁻¹/T]
+const FRAC=x=>{const s=x<0?'−':'',a=Math.abs(x);
+  if(a<1e-9)return '0';
+  for(const[n,d]of[[1,3],[1,2],[2,3],[1,1],[4,3],[3,2],[5,3],[2,1],[5,2]])if(Math.abs(a-n/d)<1e-6)return s+(d===1?n:n+'/'+d);
+  return num(x,2)};
+// 1.23×10⁻⁵ のように上付きで書く
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sci=(x,n=2)=>{const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;
+  return num(m,n)+'×10'+(e<0?'⁻':'')+String(Math.abs(e)).split('').map(d=>SUP[+d]).join('')};
+
+/* 乾板。cm⁻¹ のずれを並べて描く */
+function plate(w,y,h,half,lines){
+  let s=`<rect x="24" y="${y-h}" width="${w-48}" height="${h*2}" fill="#14263d" opacity=".05"/>`
+   +line(24,y+h,w-24,y+h,C.ink,1.5)+line(w/2,y-h,w/2,y+h,C.line,1.5,'stroke-dasharray="5 5"');
+  for(const L of lines){
+    const x=w/2+L.shift/half*(w/2-34);
+    s+=line(x,y-h+6,x,y+h,L.pi?C.L:C.R,L.w||3);
+  }
+  return s;
+}
+
+/* 1. ゼーマン(導入) */
+{
+  const obs={n:[[1,0,1],[0,0,0]],1:[[1,.5,.5],[0,.5,.5]],2:[[1,.5,1.5],[0,.5,.5]]};
+  function draw(){
+    const k=kind(),B=+$('hb').value,[up,lo]=obs[k],z=zeeman(up,lo,k==='n'?1:2);
+    const span=3.9,lines=z.map(o=>({shift:o.shift*B*MUB,pi:o.pi,w:4}));
+    const out=Math.max(...z.map(o=>Math.abs(o.shift)))*B*MUB, ctr=z.some(o=>Math.abs(o.shift)<1e-9);
+    $('hero').innerHTML=plate(640,118,52,span,lines)
+      +text(320,28,k==='n'?'古典の予想(3本)':k==='1'?'D₁ 589.59 nm':'D₂ 589.00 nm',mid+' font-weight="700"')
+      +text(320,190,'0',mid+` style="fill:${C.sub};font-size:14px"`)
+      +text(320,216,'← 振動数のずれ / cm⁻¹ →',mid+` style="fill:${C.sub}"`)
+      +text(36,216,'青 Δm=0',`style="fill:${C.L};font-size:14px"`)+text(604,216,'黄 Δm=±1','text-anchor="end" '+`style="fill:${C.R};font-size:14px"`);
+    set('hn',z.length+'本');set('hw',B?num(out,2)+' cm⁻¹':'0');set('hc',ctr?'ある':'ない');set('hbo',num(B,1)+' T');
+    put('hs',k==='n'?'電子をふつうの電流の輪とみなすと、どの線も3本に割れます。真ん中に1本、両側に1本ずつです。1897年にゼーマンが見つけ、ローレンツが説明しました。'
+      :k==='1'?'4本です。真ん中の線がありません。古典の予想では、ずれ0の線が必ず残ります。偶数本は説明できません。'
+      :'6本です。間隔は内側から 1/3、1、5/3 の比になっています。古典の 1 だけでは足りません。');
+  }
+  const kind=choice('hk','1',draw);on('hb',draw);draw();
+}
+
+/* 2. バルマー */
+{
+  const OBS=[656.28,486.13,434.05,410.17], LO=340, HI=700;
+  const X=l=>26+(l-LO)/(HI-LO)*588;
+  function draw(){
+    const B=+$('bb').value,k=+$('bk').value;
+    const mine=[];for(let m=3;m<=40;m++)if(m*m>k)mine.push(B*m*m/(m*m-k));
+    const d=Math.max(...OBS.map((o,i)=>Math.abs(o-mine[i])));
+    let s=`<rect x="26" y="24" width="588" height="96" fill="#14263d" opacity=".05"/>`;
+    s+=line(X(B),24,X(B),126,C.ink,1.5,'stroke-dasharray="4 4"')
+      +mine.map((l,i)=>l<HI&&l>LO?line(X(l),24,X(l),120,i<4?C.F:C.line,i<4?4:2):'').join('')
+      +OBS.map((l,i)=>line(X(l),132,X(l),160,C.ink,4)+text(X(l),182,['Hα','Hβ','Hγ','Hδ'][i],mid+' font-weight="700"')).join('')
+      +line(26,126,614,126,C.ink,1.5)
+      +text(26,18,'計算した線',`style="fill:${C.F}"`)+text(614,18,'m = 3, 4, 5 … 40','text-anchor="end" '+`style="fill:${C.sub}"`)
+      +text(X(B),182,'限界',mid+` style="fill:${C.sub};font-size:14px"`);
+    $('bal').innerHTML=s;
+    set('bbo',num(B,2));set('bko',k);set('bd',num(d,2)+' nm');
+    set('bl',num(B,1)+' nm');set('bo',d<0.2?'合った':d<3?'もう少し':'ずれている');
+    put('bs',d<0.2?'一致しました。k = 4、B = 364.56 nm です。灰色の線は m を 7 以上にしたときの予言で、のちに見つかりました。点線の 364.56 nm に向かって、際限なく詰まっていきます。'
+      :k!==4?`k が ${k} では、4本の間隔そのものが合いません。間隔は B では直せません。`
+      :'k は合っています。あとは B で全体をずらすだけです。');
+  }
+  $('bans').onclick=()=>{$('bb').value=364.56;$('bk').value=4;draw()};
+  on('bb',draw);on('bk',draw);draw();
+}
+
+/* 3. ボーアの組み立て */
+{
+  const OBS=[656.28,486.13,434.05,410.17], LO=340, HI=700, Robs=3.2898e15, c=2.99792458e10;
+  const X=l=>26+(l-LO)/(HI-LO)*588;
+  const PRE={'1913':[4.7,6.5,5.31],'now':[4.80320,6.62607,5.27281]};
+  function draw(){
+    const e=+$('re').value*1e-10,h=+$('rh').value*1e-27,em=+$('rm').value*1e17;
+    const R=rydberg(e,em,h), rel=(R-Robs)/Robs*100;
+    const mine=[3,4,5,6].map(n=>1/(R/c*(0.25-1/(n*n))*1e-7));
+    let s=`<rect x="26" y="24" width="588" height="86" fill="#14263d" opacity=".05"/>`;
+    s+=mine.map(l=>l<HI&&l>LO?line(X(l),24,X(l),110,C.F,4):'').join('')
+      +OBS.map((l,i)=>line(X(l),122,X(l),150,C.ink,4)+text(X(l),174,['Hα','Hβ','Hγ','Hδ'][i],mid+' font-weight="700"')).join('')
+      +line(26,116,614,116,C.ink,1.5)
+      +text(26,18,'e, h, e/m から引いた線',`style="fill:${C.F}"`)+text(614,18,'観測との比較','text-anchor="end" '+`style="fill:${C.sub}"`)
+      +text(320,200,'波長 / nm',mid+` style="fill:${C.sub}"`);
+    $('ryd').innerHTML=s;
+    set('reo',num(+$('re').value,3));set('rho',num(+$('rh').value,3));set('rmo',num(+$('rm').value,3));
+    set('rc',num(R/1e15,4));set('rd',(rel>0?'+':'−')+num(Math.abs(rel),1)+'%');
+    put('rs',Math.abs(rel)<0.1?'6桁で一致します。現在の値を入れた場合です。R はもう、測るだけの数ではありません。'
+      :Math.abs(rel)<8?'1913年の値では6%近くずれます。当時、e と h はこの程度の精度でしか測れていませんでした。ボーアは 3.1×10¹⁵ と書き、分光の 3.29×10¹⁵ と「満足すべき一致」としました。'
+      :'大きくずれています。e は4乗、h は3乗で効くので、わずかな違いが大きく出ます。これが当時の弱点でした。');
+  }
+  const pre=choice('rp','1913',()=>{const[a,b,d]=PRE[pre()];$('re').value=a;$('rh').value=b;$('rm').value=d;draw()});
+  on('re',draw);on('rh',draw);on('rm',draw);draw();
+}
+
+/* 4. 微細構造とα */
+{
+  const R=109737.3;
+  function draw(){
+    const a=1/+$('fa').value, res=Math.pow(10,+$('fr').value);
+    const w=Math.abs(sommerfeld(2,1,a)-sommerfeld(2,2,a))*R;   // cm⁻¹
+    const nu=1e7/656.28, lim=nu/res;                            // 分解能から出る線幅 cm⁻¹
+    const sep=w/lim, seen=sep>1.2;
+    // 左: 準位  右: 分光器で見える形
+    const Y=130, px=Math.min(168,w/0.8*168);
+    let s=text(26,26,'n = 2 の2つの準位','font-weight="700"')
+      +line(50,Y-px/2,250,Y-px/2,C.L,4)+line(50,Y+px/2,250,Y+px/2,C.R,4)
+      +line(158,Y-px/2,158,Y+px/2,C.line,1.5)
+      +text(262,Y-px/2+6,'k = 2',`style="fill:${C.L}"`)+text(262,Y+px/2+6,'k = 1',`style="fill:${C.Rt}"`)
+      +text(166,Y+6,num(w,3)+' cm⁻¹',`font-weight="700" style="fill:${C.F}"`);
+    const cx=470,sc=140/0.8,BASE=232;
+    const prof=[];for(let d=-0.8;d<=0.801;d+=0.008){
+      const g=x=>Math.exp(-2.77*((d-x)/lim)**2);
+      prof.push([cx+d*sc,BASE-(g(-w/2)+g(w/2))/2*150]);
+    }
+    s+=text(cx,26,'分光器で見える形',mid+' font-weight="700"')+line(cx-140,BASE,cx+140,BASE,C.ink,1.5)+poly(prof,C.F,3)
+      +text(cx,258,'← 1.6 cm⁻¹ →',mid+` style="fill:${C.sub};font-size:14px"`);
+    $('fs').innerHTML=s;
+    set('fao',$('fa').value);set('fro',sci(res,1));
+    set('fv',sci(a*a));set('fw',num(w,3)+' cm⁻¹');set('fo',seen?'見える':'1本に見える');
+    put('fms',+$('fa').value===137?'1/137 のとき、幅は 0.365 cm⁻¹ です。実測と合います。'+(seen?'見分けるには λ/Δλ が4万ほど要ります。1916年の分光器はそこに届いていました。':'ただし、この分解能では1本に見えます。')
+      :`α を変えると幅は α² に比例して動きます。いまの幅は 0.365 cm⁻¹ の ${num(w/0.3652,2)} 倍です。`);
+  }
+  on('fa',draw);on('fr',draw);draw();
+}
+
+/* 5. ランデの当てはめ */
+{
+  const TRUE={1:[-4/3,-2/3,2/3,4/3],2:[-5/3,-1,-1/3,1/3,1,5/3]};
+  function draw(){
+    const t=lt(),S=+ls(),gs=+$('lg').value;
+    const J=t==='1'?(S?0.5:1):(S?1.5:1), Jl=S?0.5:0;
+    const up=[1,S,J],lo=[0,S,Jl],z=zeeman(up,lo,gs),want=TRUE[t];
+    const gu=lande(...up,gs),gl=lande(...lo,gs);
+    const half=2.1,X=v=>320+v/half*282;
+    // 準位の扇。m のラベルは等間隔の枠に逃がし、細い線でつなぐ
+    const fan=(y,Jx,g,c,nm)=>{
+      const ms=[];for(let m=Jx;m>=-Jx;m--)ms.push(m);
+      let s=text(26,y+5,nm,`font-weight="700" style="fill:${c}"`)+line(140,y,250,y,C.line,2);
+      ms.forEach((m,i)=>{const yy=y-m*g*17, ly=y+(i-(ms.length-1)/2)*20;
+        s+=line(290,yy,414,yy,c,3)+line(414,yy,428,ly-4,C.line,1)
+          +text(434,ly+1,(m>0?'+':'')+FRAC(m),`style="fill:${C.sub};font-size:14px"`)});
+      return s};
+    let s=fan(74,J,gu,C.L,t==='1'?(S?'²P₁⁄₂':'¹P₁'):(S?'²P₃⁄₂':'¹P₁'))
+      +fan(196,Jl,gl,C.R,S?'²S₁⁄₂':'¹S₀')
+      +text(500,79,'g = '+num(gu,3),`font-weight="700" style="fill:${C.L}"`)
+      +text(500,201,'g = '+num(gl,3),`font-weight="700" style="fill:${C.Rt}"`);
+    s+=line(26,290,614,290,C.ink,1.5)+line(320,274,320,344,C.line,1.5,'stroke-dasharray="5 5"')
+      +z.map(o=>line(X(o.shift),274,X(o.shift),290,o.pi?C.L:C.R,4)).join('')
+      +want.map(v=>line(X(v),302,X(v),330,C.ink,4)).join('')
+      +text(26,270,'予想',`font-weight="700" style="fill:${C.F}"`)+text(26,324,'観測',`font-weight="700" style="fill:${C.sub}"`);
+    $('lan').innerHTML=s;
+    const d=z.length===want.length?Math.max(...want.map((v,i)=>Math.abs(v-z[i].shift))):NaN;
+    const ok=z.length===want.length&&d<1e-6;
+    set('lgo',num(gs,2));set('ln',z.length+'本');
+    set('ld',isNaN(d)?'本数が違う':num(d,3));set('lo',ok?'一致':'不一致');
+    put('lms',ok?`合いました。スピン 1/2、g = 2 です。準位の g は ${num(gu,3)} と ${num(gl,3)}、つまり ${FRAC(gu)} と ${FRAC(gl)} になります。`
+      :S===0?'スピンを0と置くと、m に 0 の段が残ります。ずれ0の線が必ず出るので、本数は必ず奇数です。4本にも6本にもなりません。'
+      :Math.abs(gs-1)<1e-9?'g = 1 では上下の準位の g が等しくなり、ずれは 0 と ±1 だけになります。3本です。これが正常ゼーマン効果です。'
+      :z.length===want.length?`本数は合いました。間隔がずれています。g を動かしてください。いまのずれは ${num(d,3)} です。`
+      :`本数が ${z.length} 本です。観測は ${want.length} 本です。`);
+  }
+  const lt=choice('lt','1',draw),ls=choice('ls','0',draw);on('lg',draw);draw();
+}
+
+/* 6. 殻の数とパウリの球 */
+{
+  $('shell').innerHTML=[1,2,3,4].map(n=>{
+    const t=[...Array(n)].map((_,l)=>2*l+1);
+    return `<tr><td>${n}</td><td>${t.join(' + ')} = ${t.reduce((a,b)=>a+b)}</td><td>${2*n*n}</td><td>${2*n*n}</td></tr>`}).join('');
+
+  const RE=2.8179e-13, LC=3.8616e-11;
+  function draw(){
+    const r=Math.pow(10,+$('sr').value), v=equator(r), ok=v<1;
+    const rad2=Math.max(18,Math.min(92,34+Math.log10(r/RE)*30));
+    let s=circ(150,120,rad2,`fill="${C.Lbg}" stroke="${C.ink}" stroke-width="2"`)
+      +line(150,120-rad2,150,120+rad2,C.line,1.5,'stroke-dasharray="4 4"')
+      +arrow(150,120-rad2,Math.min(110,24+Math.log10(Math.max(v,0.02))*40),0,ok?C.L:C.F,7)
+      +text(150,120+rad2+30,'半径 '+sci(r,1)+' cm',mid);
+    // 速さは log 目盛(0.01c 〜 1000c)
+    const BW=290,bx=330,lg=x=>Math.max(0,Math.min(1,(Math.log10(x)+2)/5));
+    s+=text(bx,40,'必要な赤道の速さ','font-weight="700"')
+      +text(bx,74,num(v,v<10?2:0)+' c',`font-weight="700" style="fill:${ok?C.L:C.F}"`)
+      +`<rect x="${bx}" y="${102}" width="${Math.max(2,BW*lg(v))}" height="34" fill="${ok?C.L:C.F}"/>`
+      +line(bx,136,bx+BW,136,C.ink,2)
+      +line(bx+BW*lg(1),94,bx+BW*lg(1),150,C.ink,2)+text(bx+BW*lg(1),174,'光速',mid)
+      +text(bx,210,ok?'光速以下':'光速を超えている',`font-weight="700" style="fill:${ok?C.L:C.F}"`);
+    $('spn').innerHTML=s;
+    set('sro',sci(r,1));
+    set('sv',v<1?num(v,2)+' c':num(v,0)+' c');set('sx',num(v,v<10?2:0)+'倍');set('so',ok?'可能':'不可能');
+    put('sms',Math.abs(r/RE-1)<0.02?'古典電子半径です。赤道は光速の171倍で回らなければなりません。この171倍は 1/α、つまり 137 と同じ桁です。偶然ではありません。'
+      :Math.abs(r/LC-1)<0.02?'ħ/mc まで広げても、まだ光速の1.25倍です。この半径は古典電子半径の137倍で、ここまで来てようやく「あと少し」になります。'
+      :ok?'ここまで広げれば光速以下です。しかし、これほど大きい電子は散乱の実験と合いませんでした。'
+      :'赤道が光速を超えます。自転する球という絵は、この時点で成り立ちません。');
+  }
+  const sp=choice('sp','cl',()=>{$('sr').value=Math.log10(sp()==='cl'?RE:LC).toFixed(2);draw()});
+  on('sr',draw);draw();
+}
+
+/* 7. トーマス歳差 */
+{
+  function draw(){
+    const b=+$('tv').value,th=+$('tt').value,g=1/Math.sqrt(1-b*b),rot=(g-1)*th;
+    const R=56,cx=160,cy=110,AL=42;
+    const ang=rad(th),px=cx+R*Math.sin(ang),py=cy-R*Math.cos(ang);
+    const arcs=[];for(let i=0;i<=Math.max(1,th);i+=4){const a=rad(i);arcs.push([cx+R*Math.sin(a),cy-R*Math.cos(a)])}
+    // 矢印の向き。ローレンツ変換だけで運ぶと、向きは rot だけ回る
+    const ax=Math.cos(rad(rot)),ay=Math.sin(rad(rot));
+    $('tA').innerHTML=circ(cx,cy,R,`fill="none" stroke="${C.line}" stroke-width="1.5" stroke-dasharray="4 5"`)
+      +(th>0?poly(arcs,C.Lbg,7):'')+(th>0?poly(arcs,C.L,2):'')
+      +circ(cx,cy,5,`fill="${C.ink}"`)+text(cx+12,cy+5,'核',`style="fill:${C.sub};font-size:14px"`)
+      +circ(cx,cy-R,8,`fill="${C.line}"`)
+      +arrow(px,py,AL*ax,AL*ay,C.F,7)+circ(px,py,8,`fill="${C.ink}"`)
+      +text(cx,232,'核のまわりを運ぶ',mid+` style="fill:${C.sub}"`);
+    $('tB').innerHTML=circ(cx,cy,88,`fill="none" stroke="${C.line}" stroke-width="1.5"`)
+      +arrow(cx,cy,84,0,C.line,7)+arrow(cx,cy,84*ax,84*ay,C.F,8)+circ(cx,cy,6,`fill="${C.F}"`)
+      +text(cx,232,rot<0.05?'ずれていない':'出発点から '+num(rot,1)+'° ずれた',mid+' font-weight="700"');
+    set('tvo',num(b,2));set('tto',th+'°');set('tg',num(g,3));
+    set('tr',num(rot,rot<1?3:1)+'°');set('tp',num(thomas(b),thomas(b)<1?3:1)+'°');
+    put('tms',b<0.02?'速さが0に近いと、回転もほぼ0です。原子の中の v/c は 1/137 ほどで、1周あたり 0.01度 しか回りません。'
+      :rot<0.05?'まだ運んでいません。右の灰色が出発点の向きです。'
+      :`向きを変えずに運んだのに、${num(rot,1)}度 回りました。速さを変える操作を続けると、回転が残るからです。これをトーマス歳差といいます。`);
+  }
+  on('tv',draw);on('tt',draw);draw();
+}
+
+/* 8. ディラック */
+{
+  const R=109737.3, LAMB=0.03528;   // 1057 MHz
+  function draw(){
+    const k=dk();
+    const e1=sommerfeld(2,1,ALPHA)*R, e2=sommerfeld(2,2,ALPHA)*R, w=e2-e1;
+    const SC=160/w, base=238, X1=146, X2=396;
+    const Y=e=>base-(e-e1)*SC;
+    const lv=(y,c,lab,sub)=>line(X1,y,X2,y,c,4)+text(X2+12,y+5,lab,`font-weight="700" style="fill:${c}"`)
+      +(sub?text(X1+6,y+23,sub,`style="fill:${C.sub};font-size:13px"`):'');
+    let s=text(26,28,{s:'ゾンマーフェルト 1916 — 楕円の離心率で割れる',d:'ディラック 1928 — 全角運動量で割れる',l:'ラム・レザフォード 1947 — 重なっていなかった'}[k],'font-weight="700"');
+    if(k==='s') s+=lv(Y(e2),C.L,'k = 2','円に近い軌道')+lv(Y(e1),C.R,'k = 1','細長い軌道')
+      +`<ellipse cx="76" cy="${Y(e2)}" rx="36" ry="30" fill="none" stroke="${C.L}" stroke-width="2"/>`
+      +`<ellipse cx="76" cy="${Y(e1)}" rx="44" ry="12" fill="none" stroke="${C.R}" stroke-width="2"/>`;
+    if(k==='d') s+=lv(Y(e2),C.L,'j = 3/2','2p₃⁄₂')+lv(Y(e1),C.R,'j = 1/2','2s₁⁄₂ と 2p₁⁄₂ が重なったまま');
+    if(k==='l'){const ya=Y(e1+LAMB),yb=Y(e1),bx=576;
+      s+=lv(Y(e2),C.L,'2p₃⁄₂','')
+        +line(X1,ya,X2,ya,C.F,4)+text(X2+12,ya-2,'2s₁⁄₂',`font-weight="700" style="fill:${C.F}"`)
+        +line(X1,yb,X2,yb,C.R,4)+text(X2+12,yb+20,'2p₁⁄₂',`font-weight="700" style="fill:${C.Rt}"`)
+        +line(X2,ya,bx,ya,C.line,1,'stroke-dasharray="3 3"')+line(X2,yb,bx,yb,C.line,1,'stroke-dasharray="3 3"')
+        +line(bx,ya,bx,yb,C.F,2)+line(bx-6,ya,bx+6,ya,C.F,2)+line(bx-6,yb,bx+6,yb,C.F,2)
+        +text(bx,yb+30,'1057 MHz',mid+` style="fill:${C.F};font-size:14px"`);}
+    s+=line(470,Y(e1),470,Y(e2),C.line,1.5)+line(464,Y(e1),476,Y(e1),C.line,1.5)+line(464,Y(e2),476,Y(e2),C.line,1.5)
+      +text(484,(Y(e1)+Y(e2))/2+5,num(w,3)+' cm⁻¹',`style="fill:${C.sub};font-size:14px"`)
+      +text(26,286,'水素 n = 2 の微細構造だけを拡大。準位の高さは式から計算',`style="fill:${C.sub};font-size:14px"`);
+    $('dia').innerHTML=s;
+    put('dms',k==='s'?'k は 1 から n までを走ります。細長い楕円ほど核に近づき、相対論で重くなるぶん深く落ちます。これが1916年の説明でした。'
+      :k==='d'?'準位の高さは、ゾンマーフェルトとまったく同じです。走る値も 1 から n までで同じ。違うのは意味だけで、j = 1/2 には s と p の2種類が重なっています。'
+      :'2s と 2p は重なっていませんでした。どちらの式でも出ない 0.035 cm⁻¹ のずれが、場の量子論への入口になります。');
+  }
+  const dk=choice('dk','s',draw);draw();
+  $('gt').innerHTML=[
+    ['1921','2','ランデが当てはめで入れた'],
+    ['1928','2','ディラックの式から自動的に出た'],
+    ['1948','2 + 0.12%','クッシュとフォーリーの測定'],
+    ['1948','2.002323','シュウィンガーの計算 (2 + α/π)'],
+  ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="t">${r[2]}</td></tr>`).join('');
+}
+
+/* 9. コードと検算 */
+$('src').textContent=$('model').textContent.trim();
+{
+  const R=109737.3,c=2.99792458e10;
+  const r13=rydberg(4.7e-10,5.31e17,6.5e-27), rnow=rydberg(4.80320e-10,5.27281e17,6.62607e-27);
+  const z1=zeeman([1,.5,.5],[0,.5,.5],2).map(o=>FRAC(o.shift)).join(', ');
+  const z2=zeeman([1,.5,1.5],[0,.5,.5],2).map(o=>FRAC(o.shift)).join(', ');
+  const rows=[
+    ['R (1913年の e, h, e/m)',num(r13/1e15,3)+'×10¹⁵','3.290×10¹⁵'],
+    ['R (現在の e, h, e/m)',num(rnow/1e15,4)+'×10¹⁵','3.2898×10¹⁵'],
+    ['g (²S₁⁄₂)',num(lande(0,.5,.5,2),3),'2'],
+    ['g (²P₁⁄₂)',num(lande(1,.5,.5,2),3),'2/3'],
+    ['g (²P₃⁄₂)',num(lande(1,.5,1.5,2),3),'4/3'],
+    ['D₁ の分裂',z1,'±2/3, ±4/3'],
+    ['D₂ の分裂',z2,'±1/3, ±1, ±5/3'],
+    ['自転する球の赤道 (古典電子半径)',num(equator(2.8179e-13),0)+' c','—'],
+    ['n=2 の微細構造 (ゾンマーフェルト k=1,2)',num((sommerfeld(2,2,ALPHA)-sommerfeld(2,1,ALPHA))*R,4)+' cm⁻¹','0.3652 cm⁻¹'],
+    ['n=2 の微細構造 (ディラック j=1/2,3/2)',num((dirac(2,1.5,ALPHA)-dirac(2,.5,ALPHA))*R,4)+' cm⁻¹','0.3652 cm⁻¹'],
+  ];
+  $('chk').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
