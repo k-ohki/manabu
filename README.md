@@ -2,6 +2,8 @@
 
 触って理解するための教材集。GitHub Pages で公開する静的サイト(ビルド不要)。
 
+**公開ページ:** https://k-ohki.github.io/manabu/
+
 - `index.html` … 教材を選ぶメニュー
 - `josephson/` … ジョセフソン電流
 - `phase-number/` … 位相と個数(ジョセフソン電流の続き。数学の構造)
